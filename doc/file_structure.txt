@@ -16,11 +16,11 @@ C:.
 |   |   
 |   \---mylogger
 |       +---FileContentIndex
-|       |       47c26bba-2b35-4bf4-9e60-bc582d25437b.vsidx
+|       |       28ea0d7d-fa24-415d-81d4-dd47198433a7.vsidx
+|       |       4b03346d-59a3-4b83-b30b-459e9c24b0c6.vsidx
 |       |       6dce721a-1aeb-4fc4-9a68-52be8bcb58e1.vsidx
 |       |       884a1286-17e6-470d-9053-18b09e6ec4c4.vsidx
-|       |       a6b81508-cd64-44c3-807f-956f98e8498d.vsidx
-|       |       bec5bfaa-89ba-464c-9c7b-5dd796229a01.vsidx
+|       |       ae8c0689-2a76-451d-81c8-1e9b18269f2c.vsidx
 |       |       
 |       \---v17
 |           |   Browse.VC.db
@@ -42,6 +42,9 @@ C:.
 |           |       |       
 |           |       +---6085e64b4c6112ff
 |           |       |       SMOKE_TEST.ipch
+|           |       |       
+|           |       +---9d9d30270bc6281b
+|           |       |       LOGPATH_TEST.ipch
 |           |       |       
 |           |       +---9fda9f091acd5bf2
 |           |       |       MYLOGGER.ipch
@@ -280,8 +283,10 @@ C:.
 |   |   |           MyLogger.lastbuildstate
 |   |   |           
 |   |   \---Release
+|   |       |   MyLogger.Build.CppClean.log
 |   |       |   MyLogger.exe.recipe
 |   |       |   mylogger.obj
+|   |       |   MyLogger.vcxproj.FileListAbsolute.txt
 |   |       |   
 |   |       \---MyLogger.tlog
 |   |               CL.command.1.tlog
@@ -322,7 +327,9 @@ C:.
 |   |       |   BlockBuffer.obj
 |   |       |   LogFormatter.obj
 |   |       |   LogPath.obj
+|   |       |   MyLoggerCore.Build.CppClean.log
 |   |       |   MyLoggerCore.lib.recipe
+|   |       |   MyLoggerCore.vcxproj.FileListAbsolute.txt
 |   |       |   Utf8.obj
 |   |       |   
 |   |       \---MyLoggerCore.tlog
@@ -367,7 +374,9 @@ C:.
 |   |       |   BlockBuffer_test.obj
 |   |       |   LogFormatter_test.obj
 |   |       |   LogPath_test.obj
+|   |       |   MyLoggerTests.Build.CppClean.log
 |   |       |   MyLoggerTests.exe.recipe
+|   |       |   MyLoggerTests.vcxproj.FileListAbsolute.txt
 |   |       |   smoke_test.obj
 |   |       |   Utf8_test.obj
 |   |       |   
@@ -427,7 +436,9 @@ C:.
 |   |       |           CustomBuild.write.1.tlog
 |   |       |           
 |   |       \---ZERO_CHECK
+|   |           |   ZERO_CHECK.Build.CppClean.log
 |   |           |   ZERO_CHECK.recipe
+|   |           |   ZERO_CHECK.vcxproj.FileListAbsolute.txt
 |   |           |   
 |   |           \---ZERO_CHECK.tlog
 |   |                   CustomBuild.command.1.tlog
@@ -486,7 +497,9 @@ C:.
 |       |       |   |           
 |       |       |   \---Release
 |       |       |       |   gtest-all.obj
+|       |       |       |   gtest.Build.CppClean.log
 |       |       |       |   gtest.lib.recipe
+|       |       |       |   gtest.vcxproj.FileListAbsolute.txt
 |       |       |       |   
 |       |       |       \---gtest.tlog
 |       |       |               CL.command.1.tlog
@@ -520,8 +533,10 @@ C:.
 |       |           |           Lib.command.1.tlog
 |       |           |           
 |       |           \---Release
+|       |               |   gtest_main.Build.CppClean.log
 |       |               |   gtest_main.lib.recipe
 |       |               |   gtest_main.obj
+|       |               |   gtest_main.vcxproj.FileListAbsolute.txt
 |       |               |   
 |       |               \---gtest_main.tlog
 |       |                       CL.command.1.tlog
@@ -970,6 +985,8 @@ C:.
 |           BlockBuffer.h.brief.md
 |           LogFormatter.cpp.brief.md
 |           LogFormatter.h.brief.md
+|           LogPath.cpp.brief.md
+|           LogPath.h.brief.md
 |           mylogger.cpp.brief.md
 |           Utf8.cpp.brief.md
 |           Utf8.h.brief.md
@@ -994,8 +1011,6 @@ C:.
 +---tasks
 |   |   !TODO.md
 |   |   README.md
-|   |   T-003-log-path-log.md
-|   |   T-003-log-path.md
 |   |   T-004-log-file-log.md
 |   |   T-004-log-file.md
 |   |   T-005-event-queue-log.md
@@ -1043,6 +1058,8 @@ C:.
 |           T-001-block-buffer.md
 |           T-002-log-formatter-log.md
 |           T-002-log-formatter.md
+|           T-003-log-path-log.md
+|           T-003-log-path.md
 |           
 +---tests
 |       BlockBuffer_test.cpp

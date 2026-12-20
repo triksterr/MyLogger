@@ -37,15 +37,10 @@
 
 ---
 
-Активная задача: T-003-log-path
+Активная задача: T-004-log-file
 
 ## Реестр
-[?] T-003-log-path | P1 | Путь к файлу лога и санитизация имени пользователя | зависит: - | тест: +
-file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-003-log-path.md
-//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-003-log-path.md
-file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-003-log-path-log.md
-//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-003-log-path-log.md
-[ ] T-004-log-file | P1 | Файловый писатель лога (append, шапка, BOM, flush) | зависит: T-002, T-003 | тест: -
+[>] T-004-log-file | P1 | Файловый писатель лога (append, шапка, BOM, flush) | зависит: T-002, T-003 | тест: -
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-004-log-file.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-004-log-file.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-004-log-file-log.md
@@ -134,4 +129,5 @@ file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-019-release-workflow-log.md
 ## Архив
 T-001-block-buffer | P1 | Буфер текстового блока (BlockBuffer) и unit-тесты | выполнена: 2026-12-20
 T-002-log-formatter | P1 | Форматирование лога, временные метки и UTF-8/CRLF/BOM | выполнена: 2026-12-20
+T-003-log-path | P1 | Путь к файлу лога и санитизация имени пользователя | выполнена: 2026-12-20
 
