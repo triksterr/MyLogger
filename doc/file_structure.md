@@ -35,7 +35,11 @@ C:/Users/Alex/Documents/prog/mylogger
 +---src											# ** Файлы исходного кода
 |       BlockBuffer.cpp
 |       BlockBuffer.h
+|       LogFormatter.cpp
+|       LogFormatter.h
 |       mylogger.cpp
+|       Utf8.cpp
+|       Utf8.h
 |       
 +---tasks										# ** Система управления задачами
 |   |   !TODO.md
@@ -91,7 +95,9 @@ C:/Users/Alex/Documents/prog/mylogger
 |   +---old
 +---tests											# ** Тесты
 |       BlockBuffer_test.cpp
+|       LogFormatter_test.cpp
 |       smoke_test.cpp
+|       Utf8_test.cpp
 |       
 +---utils											# ** Утилиты для автоматизации  [RO]
     +---briefmaker

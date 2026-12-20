@@ -18,6 +18,8 @@ option(MYLOGGER_BUILD_TESTS "Build unit tests" ON)
 
 add_library(MyLoggerCore STATIC
     src/BlockBuffer.cpp
+    src/LogFormatter.cpp
+    src/Utf8.cpp
 )
 
 target_include_directories(MyLoggerCore PUBLIC
@@ -61,6 +63,8 @@ if(MYLOGGER_BUILD_TESTS)
     add_executable(MyLoggerTests
         tests/smoke_test.cpp
         tests/BlockBuffer_test.cpp
+        tests/LogFormatter_test.cpp
+        tests/Utf8_test.cpp
     )
     target_link_libraries(MyLoggerTests PRIVATE MyLoggerCore GTest::gtest_main)
     if(MSVC)
