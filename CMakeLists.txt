@@ -19,11 +19,18 @@ option(MYLOGGER_BUILD_TESTS "Build unit tests" ON)
 add_library(MyLoggerCore STATIC
     src/BlockBuffer.cpp
     src/LogFormatter.cpp
+    src/LogPath.cpp
     src/Utf8.cpp
 )
 
 target_include_directories(MyLoggerCore PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/src
+)
+
+target_link_libraries(MyLoggerCore PUBLIC
+    shell32
+    ole32
+    advapi32
 )
 
 if(MSVC)
@@ -64,6 +71,7 @@ if(MYLOGGER_BUILD_TESTS)
         tests/smoke_test.cpp
         tests/BlockBuffer_test.cpp
         tests/LogFormatter_test.cpp
+        tests/LogPath_test.cpp
         tests/Utf8_test.cpp
     )
     target_link_libraries(MyLoggerTests PRIVATE MyLoggerCore GTest::gtest_main)

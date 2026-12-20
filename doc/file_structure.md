@@ -37,6 +37,8 @@ C:/Users/Alex/Documents/prog/mylogger
 |       BlockBuffer.h
 |       LogFormatter.cpp
 |       LogFormatter.h
+|       LogPath.cpp
+|       LogPath.h
 |       mylogger.cpp
 |       Utf8.cpp
 |       Utf8.h
@@ -97,6 +99,7 @@ C:/Users/Alex/Documents/prog/mylogger
 +---tests											# ** Тесты
 |       BlockBuffer_test.cpp
 |       LogFormatter_test.cpp
+|       LogPath_test.cpp
 |       smoke_test.cpp
 |       Utf8_test.cpp
 |       
