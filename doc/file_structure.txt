@@ -16,10 +16,10 @@ C:.
 |   |   
 |   \---mylogger
 |       +---FileContentIndex
-|       |       0a195a4c-c030-4adc-84f2-2a009a0fd85d.vsidx
-|       |       712a2d51-d581-4231-8701-db5bf55618b7.vsidx
+|       |       179208aa-66f5-48bd-b2ff-844f326fc3c8.vsidx
+|       |       867f46d5-9085-47ab-8c0b-3300e55b6a38.vsidx
 |       |       884a1286-17e6-470d-9053-18b09e6ec4c4.vsidx
-|       |       a43bb630-a171-4f7a-8a56-c3a8c164d83e.vsidx
+|       |       daa4506a-f0eb-4196-a043-f97b3ab89253.vsidx
 |       |       f6a394ff-2db7-4322-8e0e-bba9153fbe8a.vsidx
 |       |       
 |       \---v17
@@ -953,7 +953,13 @@ C:.
 |   |   TS.md
 |   |   
 |   \---code
+|           BlockBuffer.cpp.brief.md
+|           BlockBuffer.h.brief.md
+|           LogFormatter.cpp.brief.md
+|           LogFormatter.h.brief.md
 |           mylogger.cpp.brief.md
+|           Utf8.cpp.brief.md
+|           Utf8.h.brief.md
 |           
 +---resources
 +---scripts
@@ -973,8 +979,6 @@ C:.
 +---tasks
 |   |   !TODO.md
 |   |   README.md
-|   |   T-001-block-buffer-log.md
-|   |   T-001-block-buffer.md
 |   |   T-002-log-formatter-log.md
 |   |   T-002-log-formatter.md
 |   |   T-003-log-path-log.md
@@ -1022,6 +1026,9 @@ C:.
 |   |   _todo-template.md
 |   |   
 |   \---old
+|           T-001-block-buffer-log.md
+|           T-001-block-buffer.md
+|           
 +---tests
 |       BlockBuffer_test.cpp
 |       LogFormatter_test.cpp

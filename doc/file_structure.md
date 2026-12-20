@@ -44,8 +44,6 @@ C:/Users/Alex/Documents/prog/mylogger
 +---tasks										# ** Система управления задачами
 |   |   !TODO.md
 |   |   README.md								# [RO]
-|   |   T-001-block-buffer-log.md
-|   |   T-001-block-buffer.md
 |   |   T-002-log-formatter-log.md
 |   |   T-002-log-formatter.md
 |   |   T-003-log-path-log.md
@@ -93,6 +91,9 @@ C:/Users/Alex/Documents/prog/mylogger
 |   |   _todo-template.md							# [RO]
 |   |   
 |   +---old
+|           T-001-block-buffer-log.md
+|           T-001-block-buffer.md
+|           
 +---tests											# ** Тесты
 |       BlockBuffer_test.cpp
 |       LogFormatter_test.cpp
