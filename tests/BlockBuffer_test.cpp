@@ -1,0 +1,102 @@
+// @file BlockBuffer_test.cpp
+// Unit-тесты буфера текстового блока BlockBuffer.
+
+#include "BlockBuffer.h"
+
+#include <gtest/gtest.h>
+
+namespace mylogger
+{
+namespace
+{
+TEST(BlockBufferTests, Should_BeEmpty_When_Created)
+{
+    BlockBuffer buffer;
+
+    EXPECT_TRUE(buffer.isEmpty());
+    EXPECT_EQ(buffer.getText(), L"");
+}
+
+TEST(BlockBufferTests, Should_AppendAsciiAndSpace_When_CharsAdded)
+{
+    BlockBuffer buffer;
+
+    buffer.append(L'A');
+    buffer.append(L' ');
+    buffer.append(L'z');
+
+    EXPECT_FALSE(buffer.isEmpty());
+    EXPECT_EQ(buffer.getText(), L"A z");
+}
+
+TEST(BlockBufferTests, Should_AppendCyrillic_When_CharsAdded)
+{
+    BlockBuffer buffer;
+
+    buffer.append(L'П');
+    buffer.append(L'р');
+    buffer.append(L'и');
+    buffer.append(L'в');
+    buffer.append(L'е');
+    buffer.append(L'т');
+
+    EXPECT_EQ(buffer.getText(), L"Привет");
+}
+
+TEST(BlockBufferTests, Should_AppendSurrogatePair_When_NonBmpCharAdded)
+{
+    BlockBuffer buffer;
+    const std::wstring emoji = L"\U0001F600";
+
+    buffer.append(emoji);
+
+    EXPECT_FALSE(buffer.isEmpty());
+    EXPECT_EQ(buffer.getText(), emoji);
+    EXPECT_EQ(buffer.getText().size(), 2u);
+}
+
+TEST(BlockBufferTests, Should_AppendNewLine_When_EnterAdded)
+{
+    BlockBuffer buffer;
+
+    buffer.append(L'a');
+    buffer.appendNewLine();
+    buffer.append(L'b');
+
+    EXPECT_EQ(buffer.getText(), L"a\nb");
+}
+
+TEST(BlockBufferTests, Should_AppendTab_When_TabAdded)
+{
+    BlockBuffer buffer;
+
+    buffer.append(L'a');
+    buffer.appendTab();
+    buffer.append(L'b');
+
+    EXPECT_EQ(buffer.getText(), L"a\tb");
+}
+
+TEST(BlockBufferTests, Should_AppendWholeString_When_StringAdded)
+{
+    BlockBuffer buffer;
+
+    buffer.append(L"Hello, ");
+    buffer.append(L"мир!");
+    buffer.append(L"");
+
+    EXPECT_EQ(buffer.getText(), L"Hello, мир!");
+}
+
+TEST(BlockBufferTests, Should_ClearText_When_ClearCalled)
+{
+    BlockBuffer buffer;
+    buffer.append(L"Текст");
+
+    buffer.clear();
+
+    EXPECT_TRUE(buffer.isEmpty());
+    EXPECT_EQ(buffer.getText(), L"");
+}
+}
+}

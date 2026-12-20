@@ -6,37 +6,39 @@
 Метки выставляет и снимает Alex или LLM по явному запросу с подтверждением Alex.
 
 C:/Users/Alex/Documents/prog/mylogger
-|   .briefmaker.json
+|   .briefmaker.json							# [RO]
 |   .gitignore
-|   AGENTS.md
+|   AGENTS.md									# [RO]
 |   CMakeLists.txt
 |   CMakePresets.json
-|   README.md
+|   README.md									# Стандартное описание проекта
 |   
-+---doc
-|       !fs.bat
-|       analysis_1.md
-|       analysis_2.md
-|       Coding_rules.md
-|       file_structure.md
-|       file_structure.txt
-|       my.md
-|       prj_path.txt
++---doc											# ** Текущая проектная документация
+|       !fs.bat									# [RO]
+|       analysis_1.md							# [RO]
+|       analysis_2.md							# [RO]
+|       Coding_rules.md							# [RO]
+|       file_structure.md						# [RO]
+|       file_structure.txt						# [RO]
+|       my.md									# [RO]
+|       prj_path.txt							# [RO]
 |       Requirements.md
-|       TS.md
+|       TS.md									# [RO]
 |       
-+---resources
-+---scripts
++---resources									# ** Файлы ресурсов приложения
++---scripts										# ** Скрипты для автоматизации [RO]
 |       build.bat
 |       configure.bat
 |       test.bat
 |       
-+---src
++---src											# ** Файлы исходного кода
+|       BlockBuffer.cpp
+|       BlockBuffer.h
 |       mylogger.cpp
 |       
-+---tasks
++---tasks										# ** Система управления задачами
 |   |   !TODO.md
-|   |   README.md
+|   |   README.md								# [RO]
 |   |   T-001-block-buffer-log.md
 |   |   T-001-block-buffer.md
 |   |   T-002-log-formatter-log.md
@@ -81,15 +83,16 @@ C:/Users/Alex/Documents/prog/mylogger
 |   |   T-021-installer-autostart.md
 |   |   T-022-log-backup-pair-log.md
 |   |   T-022-log-backup-pair.md
-|   |   _log-template.md
-|   |   _task-template.md
-|   |   _todo-template.md
+|   |   _log-template.md							# [RO]
+|   |   _task-template.md							# [RO]
+|   |   _todo-template.md							# [RO]
 |   |   
 |   +---old
-+---tests
++---tests											# ** Тесты
+|       BlockBuffer_test.cpp
 |       smoke_test.cpp
 |       
-+---utils
++---utils											# ** Утилиты для автоматизации  [RO]
     +---briefmaker
     |       !briefs.bat
     |       all-briefs.bat

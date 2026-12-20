@@ -16,9 +16,23 @@ set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 
 option(MYLOGGER_BUILD_TESTS "Build unit tests" ON)
 
+add_library(MyLoggerCore STATIC
+    src/BlockBuffer.cpp
+)
+
+target_include_directories(MyLoggerCore PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/src
+)
+
+if(MSVC)
+    target_compile_options(MyLoggerCore PRIVATE /W4 /utf-8 /EHsc)
+endif()
+
 add_executable(MyLogger
     src/mylogger.cpp
 )
+
+target_link_libraries(MyLogger PRIVATE MyLoggerCore)
 
 target_compile_definitions(MyLogger PRIVATE
     MYLOGGER_VERSION="${PROJECT_VERSION}"
@@ -46,8 +60,9 @@ if(MYLOGGER_BUILD_TESTS)
 
     add_executable(MyLoggerTests
         tests/smoke_test.cpp
+        tests/BlockBuffer_test.cpp
     )
-    target_link_libraries(MyLoggerTests PRIVATE GTest::gtest_main)
+    target_link_libraries(MyLoggerTests PRIVATE MyLoggerCore GTest::gtest_main)
     if(MSVC)
         target_compile_options(MyLoggerTests PRIVATE /W4 /utf-8 /EHsc)
     endif()
