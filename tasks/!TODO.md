@@ -40,7 +40,7 @@
 Активная задача: T-003-log-path
 
 ## Реестр
-[>] T-003-log-path | P1 | Путь к файлу лога и санитизация имени пользователя | зависит: - | тест: -
+[?] T-003-log-path | P1 | Путь к файлу лога и санитизация имени пользователя | зависит: - | тест: +
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-003-log-path.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-003-log-path.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-003-log-path-log.md
