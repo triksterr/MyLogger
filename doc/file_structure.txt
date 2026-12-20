@@ -4,14 +4,786 @@ C:.
 |   .briefmaker.json
 |   .gitignore
 |   AGENTS.md
+|   CMakeLists.txt
+|   CMakePresets.json
 |   README.md
 |   
++---build
+|   |   ALL_BUILD.vcxproj
+|   |   ALL_BUILD.vcxproj.filters
+|   |   CMakeCache.txt
+|   |   cmake_install.cmake
+|   |   CTestTestfile.cmake
+|   |   MyLogger.sln
+|   |   MyLogger.vcxproj
+|   |   MyLogger.vcxproj.filters
+|   |   MyLoggerTests.vcxproj
+|   |   MyLoggerTests.vcxproj.filters
+|   |   MyLoggerTests[1]_include.cmake
+|   |   MyLoggerTests[1]_tests.cmake
+|   |   RUN_TESTS.vcxproj
+|   |   RUN_TESTS.vcxproj.filters
+|   |   ZERO_CHECK.vcxproj
+|   |   ZERO_CHECK.vcxproj.filters
+|   |   
+|   +---CMakeFiles
+|   |   |   cmake.check_cache
+|   |   |   CMakeConfigureLog.yaml
+|   |   |   generate.stamp
+|   |   |   generate.stamp.depend
+|   |   |   generate.stamp.list
+|   |   |   TargetDirectories.txt
+|   |   |   
+|   |   +---3.31.6-msvc6
+|   |   |   |   CMakeCCompiler.cmake
+|   |   |   |   CMakeCXXCompiler.cmake
+|   |   |   |   CMakeDetermineCompilerABI_C.bin
+|   |   |   |   CMakeDetermineCompilerABI_CXX.bin
+|   |   |   |   CMakeRCCompiler.cmake
+|   |   |   |   CMakeSystem.cmake
+|   |   |   |   VCTargetsPath.txt
+|   |   |   |   VCTargetsPath.vcxproj
+|   |   |   |   
+|   |   |   +---CompilerIdC
+|   |   |   |   |   CMakeCCompilerId.c
+|   |   |   |   |   CompilerIdC.exe
+|   |   |   |   |   CompilerIdC.vcxproj
+|   |   |   |   |   
+|   |   |   |   +---Debug
+|   |   |   |   |   |   CMakeCCompilerId.obj
+|   |   |   |   |   |   CompilerIdC.exe.recipe
+|   |   |   |   |   |   
+|   |   |   |   |   \---CompilerIdC.tlog
+|   |   |   |   |           CL.command.1.tlog
+|   |   |   |   |           Cl.items.tlog
+|   |   |   |   |           CL.read.1.tlog
+|   |   |   |   |           CL.write.1.tlog
+|   |   |   |   |           CompilerIdC.lastbuildstate
+|   |   |   |   |           link.command.1.tlog
+|   |   |   |   |           link.read.1.tlog
+|   |   |   |   |           link.secondary.1.tlog
+|   |   |   |   |           link.write.1.tlog
+|   |   |   |   |           
+|   |   |   |   \---tmp
+|   |   |   +---CompilerIdCXX
+|   |   |   |   |   CMakeCXXCompilerId.cpp
+|   |   |   |   |   CompilerIdCXX.exe
+|   |   |   |   |   CompilerIdCXX.vcxproj
+|   |   |   |   |   
+|   |   |   |   +---Debug
+|   |   |   |   |   |   CMakeCXXCompilerId.obj
+|   |   |   |   |   |   CompilerIdCXX.exe.recipe
+|   |   |   |   |   |   
+|   |   |   |   |   \---CompilerIdCXX.tlog
+|   |   |   |   |           CL.command.1.tlog
+|   |   |   |   |           Cl.items.tlog
+|   |   |   |   |           CL.read.1.tlog
+|   |   |   |   |           CL.write.1.tlog
+|   |   |   |   |           CompilerIdCXX.lastbuildstate
+|   |   |   |   |           link.command.1.tlog
+|   |   |   |   |           link.read.1.tlog
+|   |   |   |   |           link.secondary.1.tlog
+|   |   |   |   |           link.write.1.tlog
+|   |   |   |   |           
+|   |   |   |   \---tmp
+|   |   |   +---VCTargetsPath
+|   |   |   |   \---x64
+|   |   |   |       \---Debug
+|   |   |   |           |   VCTargetsPath.recipe
+|   |   |   |           |   
+|   |   |   |           \---VCTargetsPath.tlog
+|   |   |   |                   VCTargetsPath.lastbuildstate
+|   |   |   |                   
+|   |   |   \---x64
+|   |   |       \---Debug
+|   |   +---511b3f8b1f31e567297431ba4ef05c92
+|   |   |       generate.stamp.rule
+|   |   |       RUN_TESTS_force.rule
+|   |   |       
+|   |   +---6edf7737fe676e93406a297726f24241
+|   |   |       RUN_TESTS_force.rule
+|   |   |       
+|   |   +---8b25be14d1f63b321d0d28dc9a06b73d
+|   |   |       RUN_TESTS_force.rule
+|   |   |       
+|   |   +---CMakeScratch
+|   |   \---pkgRedirects
+|   +---Debug
+|   |       MyLogger.exe
+|   |       MyLogger.pdb
+|   |       MyLoggerTests.exe
+|   |       MyLoggerTests.pdb
+|   |       
+|   +---lib
+|   |   +---Debug
+|   |   |       gtest.lib
+|   |   |       gtest.pdb
+|   |   |       gtestpdb_debug_postfix-NOTFOUND.pdb
+|   |   |       gtest_main.lib
+|   |   |       gtest_main.pdb
+|   |   |       gtest_mainpdb_debug_postfix-NOTFOUND.pdb
+|   |   |       
+|   |   \---Release
+|   |           gtest.lib
+|   |           gtest_main.lib
+|   |           
+|   +---logs
+|   |       build_Debug.log
+|   |       build_Release.log
+|   |       configure.log
+|   |       test_Debug.log
+|   |       test_Release.log
+|   |       
+|   +---MyLogger.dir
+|   |   +---Debug
+|   |   |   |   MyLogger.exe.recipe
+|   |   |   |   MyLogger.ilk
+|   |   |   |   mylogger.obj
+|   |   |   |   vc143.pdb
+|   |   |   |   
+|   |   |   \---MyLogger.tlog
+|   |   |           CL.command.1.tlog
+|   |   |           Cl.items.tlog
+|   |   |           CL.read.1.tlog
+|   |   |           CL.write.1.tlog
+|   |   |           CustomBuild.command.1.tlog
+|   |   |           CustomBuild.read.1.tlog
+|   |   |           CustomBuild.write.1.tlog
+|   |   |           link.command.1.tlog
+|   |   |           link.read.1.tlog
+|   |   |           link.secondary.1.tlog
+|   |   |           link.write.1.tlog
+|   |   |           MyLogger.lastbuildstate
+|   |   |           
+|   |   \---Release
+|   |       |   MyLogger.exe.recipe
+|   |       |   mylogger.obj
+|   |       |   
+|   |       \---MyLogger.tlog
+|   |               CL.command.1.tlog
+|   |               Cl.items.tlog
+|   |               CL.read.1.tlog
+|   |               CL.write.1.tlog
+|   |               CustomBuild.command.1.tlog
+|   |               CustomBuild.read.1.tlog
+|   |               CustomBuild.write.1.tlog
+|   |               link.command.1.tlog
+|   |               link.read.1.tlog
+|   |               link.secondary.1.tlog
+|   |               link.write.1.tlog
+|   |               MyLogger.lastbuildstate
+|   |               
+|   +---MyLoggerTests.dir
+|   |   +---Debug
+|   |   |   |   MyLoggerTests.exe.recipe
+|   |   |   |   MyLoggerTests.ilk
+|   |   |   |   smoke_test.obj
+|   |   |   |   vc143.pdb
+|   |   |   |   
+|   |   |   \---MyLoggerTests.tlog
+|   |   |           CL.command.1.tlog
+|   |   |           Cl.items.tlog
+|   |   |           CL.read.1.tlog
+|   |   |           CL.write.1.tlog
+|   |   |           CustomBuild.command.1.tlog
+|   |   |           CustomBuild.read.1.tlog
+|   |   |           CustomBuild.write.1.tlog
+|   |   |           link.command.1.tlog
+|   |   |           link.read.1.tlog
+|   |   |           link.secondary.1.tlog
+|   |   |           link.write.1.tlog
+|   |   |           MyLoggerTests.lastbuildstate
+|   |   |           
+|   |   \---Release
+|   |       |   MyLoggerTests.exe.recipe
+|   |       |   smoke_test.obj
+|   |       |   
+|   |       \---MyLoggerTests.tlog
+|   |               CL.command.1.tlog
+|   |               Cl.items.tlog
+|   |               CL.read.1.tlog
+|   |               CL.write.1.tlog
+|   |               CustomBuild.command.1.tlog
+|   |               CustomBuild.read.1.tlog
+|   |               CustomBuild.write.1.tlog
+|   |               link.command.1.tlog
+|   |               link.read.1.tlog
+|   |               link.secondary.1.tlog
+|   |               link.write.1.tlog
+|   |               MyLoggerTests.lastbuildstate
+|   |               
+|   +---Release
+|   |       MyLogger.exe
+|   |       MyLoggerTests.exe
+|   |       
+|   +---Testing
+|   |   \---Temporary
+|   |           CTestCostData.txt
+|   |           LastTest.log
+|   |           
+|   +---x64
+|   |   +---Debug
+|   |   |   +---ALL_BUILD
+|   |   |   |   |   ALL_BUILD.recipe
+|   |   |   |   |   
+|   |   |   |   \---ALL_BUILD.tlog
+|   |   |   |           ALL_BUILD.lastbuildstate
+|   |   |   |           CustomBuild.command.1.tlog
+|   |   |   |           CustomBuild.read.1.tlog
+|   |   |   |           CustomBuild.write.1.tlog
+|   |   |   |           
+|   |   |   \---ZERO_CHECK
+|   |   |       |   ZERO_CHECK.recipe
+|   |   |       |   
+|   |   |       \---ZERO_CHECK.tlog
+|   |   |               CustomBuild.command.1.tlog
+|   |   |               CustomBuild.read.1.tlog
+|   |   |               CustomBuild.write.1.tlog
+|   |   |               ZERO_CHECK.lastbuildstate
+|   |   |               
+|   |   \---Release
+|   |       +---ALL_BUILD
+|   |       |   |   ALL_BUILD.recipe
+|   |       |   |   
+|   |       |   \---ALL_BUILD.tlog
+|   |       |           ALL_BUILD.lastbuildstate
+|   |       |           CustomBuild.command.1.tlog
+|   |       |           CustomBuild.read.1.tlog
+|   |       |           CustomBuild.write.1.tlog
+|   |       |           
+|   |       \---ZERO_CHECK
+|   |           |   ZERO_CHECK.recipe
+|   |           |   
+|   |           \---ZERO_CHECK.tlog
+|   |                   CustomBuild.command.1.tlog
+|   |                   CustomBuild.read.1.tlog
+|   |                   CustomBuild.write.1.tlog
+|   |                   ZERO_CHECK.lastbuildstate
+|   |                   
+|   \---_deps
+|       +---googletest-build
+|       |   |   ALL_BUILD.vcxproj
+|       |   |   ALL_BUILD.vcxproj.filters
+|       |   |   cmake_install.cmake
+|       |   |   CTestTestfile.cmake
+|       |   |   googletest-distribution.sln
+|       |   |   RUN_TESTS.vcxproj
+|       |   |   RUN_TESTS.vcxproj.filters
+|       |   |   
+|       |   +---CMakeFiles
+|       |   |       generate.stamp
+|       |   |       generate.stamp.depend
+|       |   |       
+|       |   \---googletest
+|       |       |   ALL_BUILD.vcxproj
+|       |       |   ALL_BUILD.vcxproj.filters
+|       |       |   cmake_install.cmake
+|       |       |   CTestTestfile.cmake
+|       |       |   gtest.sln
+|       |       |   gtest.vcxproj
+|       |       |   gtest.vcxproj.filters
+|       |       |   gtest_main.vcxproj
+|       |       |   gtest_main.vcxproj.filters
+|       |       |   RUN_TESTS.vcxproj
+|       |       |   RUN_TESTS.vcxproj.filters
+|       |       |   
+|       |       +---CMakeFiles
+|       |       |       generate.stamp
+|       |       |       generate.stamp.depend
+|       |       |       
+|       |       +---gtest.dir
+|       |       |   +---Debug
+|       |       |   |   |   gtest-all.obj
+|       |       |   |   |   gtest.lib.recipe
+|       |       |   |   |   
+|       |       |   |   \---gtest.tlog
+|       |       |   |           CL.command.1.tlog
+|       |       |   |           Cl.items.tlog
+|       |       |   |           CL.read.1.tlog
+|       |       |   |           CL.write.1.tlog
+|       |       |   |           CustomBuild.command.1.tlog
+|       |       |   |           CustomBuild.read.1.tlog
+|       |       |   |           CustomBuild.write.1.tlog
+|       |       |   |           gtest.lastbuildstate
+|       |       |   |           Lib-link.read.1.tlog
+|       |       |   |           Lib-link.write.1.tlog
+|       |       |   |           Lib.command.1.tlog
+|       |       |   |           
+|       |       |   \---Release
+|       |       |       |   gtest-all.obj
+|       |       |       |   gtest.lib.recipe
+|       |       |       |   
+|       |       |       \---gtest.tlog
+|       |       |               CL.command.1.tlog
+|       |       |               Cl.items.tlog
+|       |       |               CL.read.1.tlog
+|       |       |               CL.write.1.tlog
+|       |       |               CustomBuild.command.1.tlog
+|       |       |               CustomBuild.read.1.tlog
+|       |       |               CustomBuild.write.1.tlog
+|       |       |               gtest.lastbuildstate
+|       |       |               Lib-link.read.1.tlog
+|       |       |               Lib-link.write.1.tlog
+|       |       |               Lib.command.1.tlog
+|       |       |               
+|       |       \---gtest_main.dir
+|       |           +---Debug
+|       |           |   |   gtest_main.lib.recipe
+|       |           |   |   gtest_main.obj
+|       |           |   |   
+|       |           |   \---gtest_main.tlog
+|       |           |           CL.command.1.tlog
+|       |           |           Cl.items.tlog
+|       |           |           CL.read.1.tlog
+|       |           |           CL.write.1.tlog
+|       |           |           CustomBuild.command.1.tlog
+|       |           |           CustomBuild.read.1.tlog
+|       |           |           CustomBuild.write.1.tlog
+|       |           |           gtest_main.lastbuildstate
+|       |           |           Lib-link.read.1.tlog
+|       |           |           Lib-link.write.1.tlog
+|       |           |           Lib.command.1.tlog
+|       |           |           
+|       |           \---Release
+|       |               |   gtest_main.lib.recipe
+|       |               |   gtest_main.obj
+|       |               |   
+|       |               \---gtest_main.tlog
+|       |                       CL.command.1.tlog
+|       |                       Cl.items.tlog
+|       |                       CL.read.1.tlog
+|       |                       CL.write.1.tlog
+|       |                       CustomBuild.command.1.tlog
+|       |                       CustomBuild.read.1.tlog
+|       |                       CustomBuild.write.1.tlog
+|       |                       gtest_main.lastbuildstate
+|       |                       Lib-link.read.1.tlog
+|       |                       Lib-link.write.1.tlog
+|       |                       Lib.command.1.tlog
+|       |                       
+|       +---googletest-src
+|       |   |   .clang-format
+|       |   |   .gitignore
+|       |   |   BUILD.bazel
+|       |   |   CMakeLists.txt
+|       |   |   CONTRIBUTING.md
+|       |   |   CONTRIBUTORS
+|       |   |   googletest_deps.bzl
+|       |   |   LICENSE
+|       |   |   README.md
+|       |   |   WORKSPACE
+|       |   |   
+|       |   +---.github
+|       |   |   +---ISSUE_TEMPLATE
+|       |   |   |       00-bug_report.yml
+|       |   |   |       10-feature_request.yml
+|       |   |   |       config.yml
+|       |   |   |       
+|       |   |   \---workflows
+|       |   |           gtest-ci.yml
+|       |   |           
+|       |   +---ci
+|       |   |       linux-presubmit.sh
+|       |   |       macos-presubmit.sh
+|       |   |       windows-presubmit.bat
+|       |   |       
+|       |   +---docs
+|       |   |   |   advanced.md
+|       |   |   |   community_created_documentation.md
+|       |   |   |   faq.md
+|       |   |   |   gmock_cheat_sheet.md
+|       |   |   |   gmock_cook_book.md
+|       |   |   |   gmock_faq.md
+|       |   |   |   gmock_for_dummies.md
+|       |   |   |   index.md
+|       |   |   |   pkgconfig.md
+|       |   |   |   platforms.md
+|       |   |   |   primer.md
+|       |   |   |   quickstart-bazel.md
+|       |   |   |   quickstart-cmake.md
+|       |   |   |   samples.md
+|       |   |   |   _config.yml
+|       |   |   |   
+|       |   |   +---assets
+|       |   |   |   \---css
+|       |   |   |           style.scss
+|       |   |   |           
+|       |   |   +---reference
+|       |   |   |       actions.md
+|       |   |   |       assertions.md
+|       |   |   |       matchers.md
+|       |   |   |       mocking.md
+|       |   |   |       testing.md
+|       |   |   |       
+|       |   |   +---_data
+|       |   |   |       navigation.yml
+|       |   |   |       
+|       |   |   +---_layouts
+|       |   |   |       default.html
+|       |   |   |       
+|       |   |   \---_sass
+|       |   |           main.scss
+|       |   |           
+|       |   +---googlemock
+|       |   |   |   CMakeLists.txt
+|       |   |   |   README.md
+|       |   |   |   
+|       |   |   +---cmake
+|       |   |   |       gmock.pc.in
+|       |   |   |       gmock_main.pc.in
+|       |   |   |       
+|       |   |   +---docs
+|       |   |   |       README.md
+|       |   |   |       
+|       |   |   +---include
+|       |   |   |   \---gmock
+|       |   |   |       |   gmock-actions.h
+|       |   |   |       |   gmock-cardinalities.h
+|       |   |   |       |   gmock-function-mocker.h
+|       |   |   |       |   gmock-matchers.h
+|       |   |   |       |   gmock-more-actions.h
+|       |   |   |       |   gmock-more-matchers.h
+|       |   |   |       |   gmock-nice-strict.h
+|       |   |   |       |   gmock-spec-builders.h
+|       |   |   |       |   gmock.h
+|       |   |   |       |   
+|       |   |   |       \---internal
+|       |   |   |           |   gmock-internal-utils.h
+|       |   |   |           |   gmock-port.h
+|       |   |   |           |   gmock-pp.h
+|       |   |   |           |   
+|       |   |   |           \---custom
+|       |   |   |                   gmock-generated-actions.h
+|       |   |   |                   gmock-matchers.h
+|       |   |   |                   gmock-port.h
+|       |   |   |                   README.md
+|       |   |   |                   
+|       |   |   +---src
+|       |   |   |       gmock-all.cc
+|       |   |   |       gmock-cardinalities.cc
+|       |   |   |       gmock-internal-utils.cc
+|       |   |   |       gmock-matchers.cc
+|       |   |   |       gmock-spec-builders.cc
+|       |   |   |       gmock.cc
+|       |   |   |       gmock_main.cc
+|       |   |   |       
+|       |   |   \---test
+|       |   |           BUILD.bazel
+|       |   |           gmock-actions_test.cc
+|       |   |           gmock-cardinalities_test.cc
+|       |   |           gmock-function-mocker_test.cc
+|       |   |           gmock-internal-utils_test.cc
+|       |   |           gmock-matchers-arithmetic_test.cc
+|       |   |           gmock-matchers-comparisons_test.cc
+|       |   |           gmock-matchers-containers_test.cc
+|       |   |           gmock-matchers-misc_test.cc
+|       |   |           gmock-matchers_test.h
+|       |   |           gmock-more-actions_test.cc
+|       |   |           gmock-nice-strict_test.cc
+|       |   |           gmock-port_test.cc
+|       |   |           gmock-pp-string_test.cc
+|       |   |           gmock-pp_test.cc
+|       |   |           gmock-spec-builders_test.cc
+|       |   |           gmock_all_test.cc
+|       |   |           gmock_ex_test.cc
+|       |   |           gmock_leak_test.py
+|       |   |           gmock_leak_test_.cc
+|       |   |           gmock_link2_test.cc
+|       |   |           gmock_link_test.cc
+|       |   |           gmock_link_test.h
+|       |   |           gmock_output_test.py
+|       |   |           gmock_output_test_.cc
+|       |   |           gmock_output_test_golden.txt
+|       |   |           gmock_stress_test.cc
+|       |   |           gmock_test.cc
+|       |   |           gmock_test_utils.py
+|       |   |           
+|       |   \---googletest
+|       |       |   CMakeLists.txt
+|       |       |   README.md
+|       |       |   
+|       |       +---cmake
+|       |       |       Config.cmake.in
+|       |       |       gtest.pc.in
+|       |       |       gtest_main.pc.in
+|       |       |       internal_utils.cmake
+|       |       |       libgtest.la.in
+|       |       |       
+|       |       +---docs
+|       |       |       README.md
+|       |       |       
+|       |       +---include
+|       |       |   \---gtest
+|       |       |       |   gtest-assertion-result.h
+|       |       |       |   gtest-death-test.h
+|       |       |       |   gtest-matchers.h
+|       |       |       |   gtest-message.h
+|       |       |       |   gtest-param-test.h
+|       |       |       |   gtest-printers.h
+|       |       |       |   gtest-spi.h
+|       |       |       |   gtest-test-part.h
+|       |       |       |   gtest-typed-test.h
+|       |       |       |   gtest.h
+|       |       |       |   gtest_pred_impl.h
+|       |       |       |   gtest_prod.h
+|       |       |       |   
+|       |       |       \---internal
+|       |       |           |   gtest-death-test-internal.h
+|       |       |           |   gtest-filepath.h
+|       |       |           |   gtest-internal.h
+|       |       |           |   gtest-param-util.h
+|       |       |           |   gtest-port-arch.h
+|       |       |           |   gtest-port.h
+|       |       |           |   gtest-string.h
+|       |       |           |   gtest-type-util.h
+|       |       |           |   
+|       |       |           \---custom
+|       |       |                   gtest-port.h
+|       |       |                   gtest-printers.h
+|       |       |                   gtest.h
+|       |       |                   README.md
+|       |       |                   
+|       |       +---samples
+|       |       |       prime_tables.h
+|       |       |       sample1.cc
+|       |       |       sample1.h
+|       |       |       sample10_unittest.cc
+|       |       |       sample1_unittest.cc
+|       |       |       sample2.cc
+|       |       |       sample2.h
+|       |       |       sample2_unittest.cc
+|       |       |       sample3-inl.h
+|       |       |       sample3_unittest.cc
+|       |       |       sample4.cc
+|       |       |       sample4.h
+|       |       |       sample4_unittest.cc
+|       |       |       sample5_unittest.cc
+|       |       |       sample6_unittest.cc
+|       |       |       sample7_unittest.cc
+|       |       |       sample8_unittest.cc
+|       |       |       sample9_unittest.cc
+|       |       |       
+|       |       +---src
+|       |       |       gtest-all.cc
+|       |       |       gtest-assertion-result.cc
+|       |       |       gtest-death-test.cc
+|       |       |       gtest-filepath.cc
+|       |       |       gtest-internal-inl.h
+|       |       |       gtest-matchers.cc
+|       |       |       gtest-port.cc
+|       |       |       gtest-printers.cc
+|       |       |       gtest-test-part.cc
+|       |       |       gtest-typed-test.cc
+|       |       |       gtest.cc
+|       |       |       gtest_main.cc
+|       |       |       
+|       |       \---test
+|       |               BUILD.bazel
+|       |               googletest-break-on-failure-unittest.py
+|       |               googletest-break-on-failure-unittest_.cc
+|       |               googletest-catch-exceptions-test.py
+|       |               googletest-catch-exceptions-test_.cc
+|       |               googletest-color-test.py
+|       |               googletest-color-test_.cc
+|       |               googletest-death-test-test.cc
+|       |               googletest-death-test_ex_test.cc
+|       |               googletest-env-var-test.py
+|       |               googletest-env-var-test_.cc
+|       |               googletest-failfast-unittest.py
+|       |               googletest-failfast-unittest_.cc
+|       |               googletest-filepath-test.cc
+|       |               googletest-filter-unittest.py
+|       |               googletest-filter-unittest_.cc
+|       |               googletest-global-environment-unittest.py
+|       |               googletest-global-environment-unittest_.cc
+|       |               googletest-json-outfiles-test.py
+|       |               googletest-json-output-unittest.py
+|       |               googletest-list-tests-unittest.py
+|       |               googletest-list-tests-unittest_.cc
+|       |               googletest-listener-test.cc
+|       |               googletest-message-test.cc
+|       |               googletest-options-test.cc
+|       |               googletest-output-test-golden-lin.txt
+|       |               googletest-output-test.py
+|       |               googletest-output-test_.cc
+|       |               googletest-param-test-invalid-name1-test.py
+|       |               googletest-param-test-invalid-name1-test_.cc
+|       |               googletest-param-test-invalid-name2-test.py
+|       |               googletest-param-test-invalid-name2-test_.cc
+|       |               googletest-param-test-test.cc
+|       |               googletest-param-test-test.h
+|       |               googletest-param-test2-test.cc
+|       |               googletest-port-test.cc
+|       |               googletest-printers-test.cc
+|       |               googletest-setuptestsuite-test.py
+|       |               googletest-setuptestsuite-test_.cc
+|       |               googletest-shuffle-test.py
+|       |               googletest-shuffle-test_.cc
+|       |               googletest-test-part-test.cc
+|       |               googletest-throw-on-failure-test.py
+|       |               googletest-throw-on-failure-test_.cc
+|       |               googletest-uninitialized-test.py
+|       |               googletest-uninitialized-test_.cc
+|       |               gtest-typed-test2_test.cc
+|       |               gtest-typed-test_test.cc
+|       |               gtest-typed-test_test.h
+|       |               gtest-unittest-api_test.cc
+|       |               gtest_all_test.cc
+|       |               gtest_assert_by_exception_test.cc
+|       |               gtest_dirs_test.cc
+|       |               gtest_environment_test.cc
+|       |               gtest_help_test.py
+|       |               gtest_help_test_.cc
+|       |               gtest_json_test_utils.py
+|       |               gtest_list_output_unittest.py
+|       |               gtest_list_output_unittest_.cc
+|       |               gtest_main_unittest.cc
+|       |               gtest_no_test_unittest.cc
+|       |               gtest_pred_impl_unittest.cc
+|       |               gtest_premature_exit_test.cc
+|       |               gtest_prod_test.cc
+|       |               gtest_repeat_test.cc
+|       |               gtest_skip_check_output_test.py
+|       |               gtest_skip_environment_check_output_test.py
+|       |               gtest_skip_in_environment_setup_test.cc
+|       |               gtest_skip_test.cc
+|       |               gtest_sole_header_test.cc
+|       |               gtest_stress_test.cc
+|       |               gtest_testbridge_test.py
+|       |               gtest_testbridge_test_.cc
+|       |               gtest_test_macro_stack_footprint_test.cc
+|       |               gtest_test_utils.py
+|       |               gtest_throw_on_failure_ex_test.cc
+|       |               gtest_unittest.cc
+|       |               gtest_xml_outfile1_test_.cc
+|       |               gtest_xml_outfile2_test_.cc
+|       |               gtest_xml_outfiles_test.py
+|       |               gtest_xml_output_unittest.py
+|       |               gtest_xml_output_unittest_.cc
+|       |               gtest_xml_test_utils.py
+|       |               production.cc
+|       |               production.h
+|       |               
+|       \---googletest-subbuild
+|           |   ALL_BUILD.vcxproj
+|           |   ALL_BUILD.vcxproj.filters
+|           |   CMakeCache.txt
+|           |   CMakeLists.txt
+|           |   cmake_install.cmake
+|           |   googletest-populate.sln
+|           |   googletest-populate.vcxproj
+|           |   googletest-populate.vcxproj.filters
+|           |   ZERO_CHECK.vcxproj
+|           |   ZERO_CHECK.vcxproj.filters
+|           |   
+|           +---CMakeFiles
+|           |   |   cmake.check_cache
+|           |   |   CMakeConfigureLog.yaml
+|           |   |   generate.stamp
+|           |   |   generate.stamp.depend
+|           |   |   generate.stamp.list
+|           |   |   TargetDirectories.txt
+|           |   |   
+|           |   +---3.31.6-msvc6
+|           |   |   |   CMakeSystem.cmake
+|           |   |   |   VCTargetsPath.txt
+|           |   |   |   VCTargetsPath.vcxproj
+|           |   |   |   
+|           |   |   +---VCTargetsPath
+|           |   |   |   \---x64
+|           |   |   |       \---Debug
+|           |   |   |           |   VCTargetsPath.recipe
+|           |   |   |           |   
+|           |   |   |           \---VCTargetsPath.tlog
+|           |   |   |                   VCTargetsPath.lastbuildstate
+|           |   |   |                   
+|           |   |   \---x64
+|           |   |       \---Debug
+|           |   +---8a8261f7b8a3a058d178dffd99f3356a
+|           |   |       googletest-populate-build.rule
+|           |   |       googletest-populate-configure.rule
+|           |   |       googletest-populate-download.rule
+|           |   |       googletest-populate-install.rule
+|           |   |       googletest-populate-mkdir.rule
+|           |   |       googletest-populate-patch.rule
+|           |   |       googletest-populate-test.rule
+|           |   |       googletest-populate-update.rule
+|           |   |       
+|           |   +---9e500a733505e833e5e7ab11cdd66c9b
+|           |   |       googletest-populate-complete.rule
+|           |   |       
+|           |   +---Debug
+|           |   |       googletest-populate-complete
+|           |   |       
+|           |   +---f7d5b6e30cca56963606623d67525fb2
+|           |   |       generate.stamp.rule
+|           |   |       googletest-populate.rule
+|           |   |       
+|           |   +---googletest-populate.dir
+|           |   |       Labels.json
+|           |   |       Labels.txt
+|           |   |       
+|           |   \---pkgRedirects
+|           +---googletest-populate-prefix
+|           |   +---src
+|           |   |   \---googletest-populate-stamp
+|           |   |       |   googletest-populate-gitclone-lastrun.txt
+|           |   |       |   googletest-populate-gitinfo.txt
+|           |   |       |   googletest-populate-patch-info.txt
+|           |   |       |   googletest-populate-update-info.txt
+|           |   |       |   
+|           |   |       \---Debug
+|           |   |               googletest-populate-build
+|           |   |               googletest-populate-configure
+|           |   |               googletest-populate-done
+|           |   |               googletest-populate-download
+|           |   |               googletest-populate-install
+|           |   |               googletest-populate-mkdir
+|           |   |               googletest-populate-patch
+|           |   |               googletest-populate-test
+|           |   |               
+|           |   \---tmp
+|           |           googletest-populate-cfgcmd.txt
+|           |           googletest-populate-gitclone.cmake
+|           |           googletest-populate-gitupdate.cmake
+|           |           googletest-populate-mkdirs.cmake
+|           |           
+|           \---x64
+|               \---Debug
+|                   +---ALL_BUILD
+|                   |   |   ALL_BUILD.recipe
+|                   |   |   
+|                   |   \---ALL_BUILD.tlog
+|                   |           ALL_BUILD.lastbuildstate
+|                   |           CustomBuild.command.1.tlog
+|                   |           CustomBuild.read.1.tlog
+|                   |           CustomBuild.write.1.tlog
+|                   |           
+|                   +---googletest-populate
+|                   |   |   googletest-populate.recipe
+|                   |   |   
+|                   |   \---googlete.A0409203.tlog
+|                   |           CustomBuild.command.1.tlog
+|                   |           CustomBuild.read.1.tlog
+|                   |           CustomBuild.write.1.tlog
+|                   |           googletest-populate.lastbuildstate
+|                   |           
+|                   \---ZERO_CHECK
+|                       |   ZERO_CHECK.recipe
+|                       |   
+|                       \---ZERO_CHECK.tlog
+|                               CustomBuild.command.1.tlog
+|                               CustomBuild.read.1.tlog
+|                               CustomBuild.write.1.tlog
+|                               ZERO_CHECK.lastbuildstate
+|                               
 +---doc
 |   |   !fs.bat
 |   |   analysis_1.md
 |   |   analysis_2.md
 |   |   Coding_rules.md
 |   |   file_structure.md
+|   |   file_structure.md.bak
 |   |   file_structure.txt
 |   |   my.md
 |   |   prj_path.txt
@@ -38,6 +810,8 @@ C:.
 |   |   
 |   \---old
 +---tests
+|       smoke_test.cpp
+|       
 \---utils
     +---briefmaker
     |       !briefs.bat

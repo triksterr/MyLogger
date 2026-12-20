@@ -9,6 +9,8 @@ C:/Users/Alex/Documents/prog/mylogger
 |   .briefmaker.json
 |   .gitignore
 |   AGENTS.md
+|   CMakeLists.txt
+|   CMakePresets.json
 |   README.md
 |   
 +---doc
@@ -40,6 +42,8 @@ C:/Users/Alex/Documents/prog/mylogger
 |   |   
 |   +---old
 +---tests
+|       smoke_test.cpp
+|       
 +---utils
     +---briefmaker
     |       !briefs.bat

@@ -1,0 +1,57 @@
+cmake_minimum_required(VERSION 3.21)
+
+project(MyLogger VERSION 1.0.0 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+# CMP0091: выбор runtime MSVC через CMAKE_MSVC_RUNTIME_LIBRARY.
+if(POLICY CMP0091)
+    cmake_policy(SET CMP0091 NEW)
+endif()
+
+# Статический runtime (/MT для Release, /MTd для Debug) — exe не зависит от vcruntime.
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+
+option(MYLOGGER_BUILD_TESTS "Build unit tests" ON)
+
+add_executable(MyLogger
+    src/mylogger.cpp
+)
+
+target_compile_definitions(MyLogger PRIVATE
+    MYLOGGER_VERSION="${PROJECT_VERSION}"
+)
+
+if(MSVC)
+    # /WX пока не включаем: текущий код ещё не очищен от предупреждений /W4.
+    target_compile_options(MyLogger PRIVATE /W4 /utf-8 /EHsc)
+endif()
+
+if(MYLOGGER_BUILD_TESTS)
+    include(FetchContent)
+
+    FetchContent_Declare(
+        googletest
+        GIT_REPOSITORY https://github.com/google/googletest.git
+        GIT_TAG v1.14.0
+        GIT_SHALLOW TRUE
+    )
+    set(BUILD_GMOCK OFF CACHE BOOL "" FORCE)
+    set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)
+    FetchContent_MakeAvailable(googletest)
+
+    enable_testing()
+
+    add_executable(MyLoggerTests
+        tests/smoke_test.cpp
+    )
+    target_link_libraries(MyLoggerTests PRIVATE GTest::gtest_main)
+    if(MSVC)
+        target_compile_options(MyLoggerTests PRIVATE /W4 /utf-8 /EHsc)
+    endif()
+
+    include(GoogleTest)
+    gtest_discover_tests(MyLoggerTests)
+endif()
