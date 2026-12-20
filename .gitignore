@@ -1,0 +1,40 @@
+# Игнорируемые файлы сборки и IDE
+build/
+out/
+.vs/
+.idea/
+x64/
+Debug/
+Release/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.aps
+*.ncb
+*.pch
+*.vspscc
+*.obj
+*.pdb
+*.ilk
+*.tlog
+*.cache
+*.log
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CTestTestfile.cmake
+
+# Временные и генерируемые файлы
+*.bak
+*.tmp
+Thumbs.db
+__pycache__/
+doc/file_structure.md.bak
+
+# BriefMaker: сгенерированные брифы
+doc/code/
+.briefs/
+*.brief.md
