@@ -16,11 +16,11 @@ C:.
 |   |   
 |   \---mylogger
 |       +---FileContentIndex
-|       |       19b31ead-5fd8-4991-980e-9b5f389bc7ad.vsidx
 |       |       5bf0625b-968f-4836-977c-e4a044d09fe9.vsidx
-|       |       b0d4b701-697a-4774-960c-1bffb3176e20.vsidx
+|       |       9f8fec28-e95d-4667-aa0b-b950b563f013.vsidx
+|       |       bb802c7d-5378-4109-ab91-fc19a72cc97b.vsidx
 |       |       d7e34b2f-243c-43d9-9396-0f27f8fea503.vsidx
-|       |       e6568397-e45a-474c-b0ae-7e3ac4e1da6e.vsidx
+|       |       eeef82e5-e802-4ae6-be2e-8da151411cf5.vsidx
 |       |       
 |       \---v17
 |           |   Browse.VC.db
@@ -29,14 +29,31 @@ C:.
 |           |   DocumentLayout.backup.json
 |           |   DocumentLayout.json
 |           |   
-|           \---ipch
-|               \---AutoPCH
-|                   +---9fda9f091acd5bf2
-|                   |       MYLOGGER.ipch
-|                   |       
-|                   \---b855556f4a4eafae
-|                           MYLOGGER.ipch
-|                           
+|           +---ipch
+|           |   \---AutoPCH
+|           |       +---6085e64b4c6112ff
+|           |       |       SMOKE_TEST.ipch
+|           |       |       
+|           |       +---9fda9f091acd5bf2
+|           |       |       MYLOGGER.ipch
+|           |       |       
+|           |       +---a25f54819ceafa6d
+|           |       |       BLOCKBUFFER_TEST.ipch
+|           |       |       
+|           |       +---b855556f4a4eafae
+|           |       |       MYLOGGER.ipch
+|           |       |       
+|           |       +---b8ac62d93c3d148f
+|           |       |       SMOKE_TEST.ipch
+|           |       |       
+|           |       \---ecfe0c2260e045c9
+|           |               BLOCKBUFFER.ipch
+|           |               
+|           \---TestStore
+|               \---0
+|                       000.testlog
+|                       testlog.manifest
+|                       
 +---build
 |   |   ALL_BUILD.vcxproj
 |   |   ALL_BUILD.vcxproj.filters
@@ -55,6 +72,7 @@ C:.
 |   |   RUN_TESTS.vcxproj
 |   |   RUN_TESTS.vcxproj.filters
 |   |   VSInheritEnvironments.txt
+|   |   XMLGoogleTestResults.xml
 |   |   ZERO_CHECK.vcxproj
 |   |   ZERO_CHECK.vcxproj.filters
 |   |   
@@ -269,7 +287,24 @@ C:.
 |   |               MyLogger.lastbuildstate
 |   |               
 |   +---MyLoggerCore.dir
-|   |   \---Debug
+|   |   +---Debug
+|   |   |   |   BlockBuffer.obj
+|   |   |   |   MyLoggerCore.lib.recipe
+|   |   |   |   
+|   |   |   \---MyLoggerCore.tlog
+|   |   |           CL.command.1.tlog
+|   |   |           Cl.items.tlog
+|   |   |           CL.read.1.tlog
+|   |   |           CL.write.1.tlog
+|   |   |           CustomBuild.command.1.tlog
+|   |   |           CustomBuild.read.1.tlog
+|   |   |           CustomBuild.write.1.tlog
+|   |   |           Lib-link.read.1.tlog
+|   |   |           Lib-link.write.1.tlog
+|   |   |           Lib.command.1.tlog
+|   |   |           MyLoggerCore.lastbuildstate
+|   |   |           
+|   |   \---Release
 |   |       |   BlockBuffer.obj
 |   |       |   MyLoggerCore.lib.recipe
 |   |       |   
@@ -309,6 +344,7 @@ C:.
 |   |   |           MyLoggerTests.lastbuildstate
 |   |   |           
 |   |   \---Release
+|   |       |   BlockBuffer_test.obj
 |   |       |   MyLoggerTests.exe.recipe
 |   |       |   smoke_test.obj
 |   |       |   
@@ -329,7 +365,9 @@ C:.
 |   +---Release
 |   |       Alex_keylog.txt
 |   |       MyLogger.exe
+|   |       MyLoggerCore.lib
 |   |       MyLoggerTests.exe
+|   |       MyLoggerTests.exe.gta.testdurations
 |   |       
 |   +---Testing
 |   |   \---Temporary

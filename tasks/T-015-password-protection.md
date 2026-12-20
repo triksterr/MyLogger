@@ -9,7 +9,7 @@
 
 ## Область (scope)
 Создавать/изменять: `src/PasswordGuard.h`, `src/PasswordGuard.cpp`, `tests/PasswordGuard_test.cpp`, `src/App.h`, `src/App.cpp`, `src/ClipboardMonitor.h`, `src/ClipboardMonitor.cpp`, `CMakeLists.txt`.
-**Не трогать!**: файлы с `READONLY!`/«ТОЛЬКО ДЛЯ ЧТЕНИЯ!» в заголовке или `[RO]` в `doc/file_structure.md`, а также `scripts/`, `tasks/!TODO.md`, шаблоны `tasks/_*-template.md`, файлы других задач.
+**Не трогать!**: файлы с `READONLY!`/«ТОЛЬКО ДЛЯ ЧТЕНИЯ!» в заголовке или `[RO]` в `doc/file_structure.md`, а также `scripts/`, `utils/`, `tasks/!TODO.md`, шаблоны `tasks/_*-template.md`, файлы других задач.
 
 ## Контекст и ссылки
 Спецификация: `doc/Requirements.md` §6.

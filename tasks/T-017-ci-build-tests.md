@@ -9,7 +9,7 @@
 
 ## Область (scope)
 Создавать/изменять: `.github/workflows/ci.yml`.
-**Не трогать!**: файлы с `READONLY!`/«ТОЛЬКО ДЛЯ ЧТЕНИЯ!» в заголовке или `[RO]` в `doc/file_structure.md`, а также `scripts/`, `tasks/!TODO.md`, шаблоны `tasks/_*-template.md`, файлы других задач.
+**Не трогать!**: файлы с `READONLY!`/«ТОЛЬКО ДЛЯ ЧТЕНИЯ!» в заголовке или `[RO]` в `doc/file_structure.md`, а также `scripts/`, `utils/`, `tasks/!TODO.md`, шаблоны `tasks/_*-template.md`, файлы других задач.
 
 ## Контекст и ссылки
 Спецификация: `doc/Requirements.md` §9, §10.

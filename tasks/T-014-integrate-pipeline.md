@@ -9,7 +9,7 @@
 
 ## Область (scope)
 Создавать/изменять: `src/App.h`, `src/App.cpp`, `src/EventTypes.h` (при необходимости), `src/mylogger.cpp`, `CMakeLists.txt`, при необходимости вспомогательные файлы `src/*.h/.cpp` и тесты `tests/*_test.cpp`.
-**Не трогать!**: файлы с `READONLY!`/«ТОЛЬКО ДЛЯ ЧТЕНИЯ!» в заголовке или `[RO]` в `doc/file_structure.md`, а также `scripts/`, `tasks/!TODO.md`, шаблоны `tasks/_*-template.md`, файлы других задач.
+**Не трогать!**: файлы с `READONLY!`/«ТОЛЬКО ДЛЯ ЧТЕНИЯ!» в заголовке или `[RO]` в `doc/file_structure.md`, а также `scripts/`, `utils/`, `tasks/!TODO.md`, шаблоны `tasks/_*-template.md`, файлы других задач.
 
 ## Контекст и ссылки
 Спецификация: `doc/Requirements.md` §2, §3, §4, §5, §8, §9.
