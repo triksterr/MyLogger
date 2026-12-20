@@ -22,6 +22,7 @@ C:/Users/Alex/Documents/prog/mylogger
 |       file_structure.txt
 |       my.md
 |       prj_path.txt
+|       Requirements.md
 |       TS.md
 |       
 +---resources
@@ -36,6 +37,50 @@ C:/Users/Alex/Documents/prog/mylogger
 +---tasks
 |   |   !TODO.md
 |   |   README.md
+|   |   T-001-block-buffer-log.md
+|   |   T-001-block-buffer.md
+|   |   T-002-log-formatter-log.md
+|   |   T-002-log-formatter.md
+|   |   T-003-log-path-log.md
+|   |   T-003-log-path.md
+|   |   T-004-log-file-log.md
+|   |   T-004-log-file.md
+|   |   T-005-event-queue-log.md
+|   |   T-005-event-queue.md
+|   |   T-006-writer-core-log.md
+|   |   T-006-writer-core.md
+|   |   T-007-writer-thread-log.md
+|   |   T-007-writer-thread.md
+|   |   T-008-key-converter-log.md
+|   |   T-008-key-converter.md
+|   |   T-009-keyboard-hook-log.md
+|   |   T-009-keyboard-hook.md
+|   |   T-010-clipboard-monitor-log.md
+|   |   T-010-clipboard-monitor.md
+|   |   T-011-resources-log.md
+|   |   T-011-resources.md
+|   |   T-012-app-lifecycle-log.md
+|   |   T-012-app-lifecycle.md
+|   |   T-013-tray-icon-log.md
+|   |   T-013-tray-icon.md
+|   |   T-014-integrate-pipeline-log.md
+|   |   T-014-integrate-pipeline.md
+|   |   T-015-password-protection-log.md
+|   |   T-015-password-protection.md
+|   |   T-016-open-log-file-log.md
+|   |   T-016-open-log-file.md
+|   |   T-017-ci-build-tests-log.md
+|   |   T-017-ci-build-tests.md
+|   |   T-018-readme-log.md
+|   |   T-018-readme.md
+|   |   T-019-release-workflow-log.md
+|   |   T-019-release-workflow.md
+|   |   T-020-win7-verify-log.md
+|   |   T-020-win7-verify.md
+|   |   T-021-installer-autostart-log.md
+|   |   T-021-installer-autostart.md
+|   |   T-022-log-backup-pair-log.md
+|   |   T-022-log-backup-pair.md
 |   |   _log-template.md
 |   |   _task-template.md
 |   |   _todo-template.md
