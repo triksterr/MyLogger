@@ -40,7 +40,7 @@
 Активная задача: T-004-log-file
 
 ## Реестр
-[>] T-004-log-file | P1 | Файловый писатель лога (append, шапка, BOM, flush) | зависит: T-002, T-003 | тест: -
+[?] T-004-log-file | P1 | Файловый писатель лога (append, шапка, BOM, flush) | зависит: T-002, T-003 | тест: +
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-004-log-file.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-004-log-file.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-004-log-file-log.md
