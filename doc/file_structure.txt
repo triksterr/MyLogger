@@ -16,11 +16,11 @@ C:.
 |   |   
 |   \---mylogger
 |       +---FileContentIndex
-|       |       179208aa-66f5-48bd-b2ff-844f326fc3c8.vsidx
-|       |       867f46d5-9085-47ab-8c0b-3300e55b6a38.vsidx
+|       |       47c26bba-2b35-4bf4-9e60-bc582d25437b.vsidx
+|       |       6dce721a-1aeb-4fc4-9a68-52be8bcb58e1.vsidx
 |       |       884a1286-17e6-470d-9053-18b09e6ec4c4.vsidx
-|       |       daa4506a-f0eb-4196-a043-f97b3ab89253.vsidx
-|       |       f6a394ff-2db7-4322-8e0e-bba9153fbe8a.vsidx
+|       |       9ae229a2-68bf-4a7a-89d7-ab7c24b8e52e.vsidx
+|       |       cdb9959e-634a-45d1-9a45-74a4853c8c0f.vsidx
 |       |       
 |       \---v17
 |           |   Browse.VC.db
@@ -31,6 +31,15 @@ C:.
 |           |   
 |           +---ipch
 |           |   \---AutoPCH
+|           |       +---10932bf78213ac95
+|           |       |       UTF8_TEST.ipch
+|           |       |       
+|           |       +---43d2efe1848305b0
+|           |       |       LOGFORMATTER.ipch
+|           |       |       
+|           |       +---48ac85f1c56947d7
+|           |       |       UTF8.ipch
+|           |       |       
 |           |       +---6085e64b4c6112ff
 |           |       |       SMOKE_TEST.ipch
 |           |       |       
@@ -46,8 +55,11 @@ C:.
 |           |       +---b8ac62d93c3d148f
 |           |       |       SMOKE_TEST.ipch
 |           |       |       
-|           |       \---ecfe0c2260e045c9
-|           |               BLOCKBUFFER.ipch
+|           |       +---ecfe0c2260e045c9
+|           |       |       BLOCKBUFFER.ipch
+|           |       |       
+|           |       \---f135fc96f0e47214
+|           |               LOGFORMATTER_TEST.ipch
 |           |               
 |           \---TestStore
 |               \---0
@@ -84,9 +96,9 @@ C:.
 |   |           |           query.json
 |   |           |           
 |   |           \---reply
-|   |                   cache-v2-1b1cd4a27679a2fb3206.json
-|   |                   cmakeFiles-v1-97946db6898b4e518616.json
-|   |                   codemodel-v2-933976ce99ef65184c5d.json
+|   |                   cache-v2-5f925aa2aae66ca91369.json
+|   |                   cmakeFiles-v1-3bec55c442dad67f4d0d.json
+|   |                   codemodel-v2-d43bef87d3c045195592.json
 |   |                   directory-.-Debug-d0094a50bb2071803777.json
 |   |                   directory-.-MinSizeRel-d0094a50bb2071803777.json
 |   |                   directory-.-Release-d0094a50bb2071803777.json
@@ -99,44 +111,44 @@ C:.
 |   |                   directory-_deps.googletest-build.googletest-MinSizeRel-2d593bbcceb5e12e57be.json
 |   |                   directory-_deps.googletest-build.googletest-Release-2d593bbcceb5e12e57be.json
 |   |                   directory-_deps.googletest-build.googletest-RelWithDebInfo-2d593bbcceb5e12e57be.json
-|   |                   index-2026-12-20T13-03-04-0182.json
-|   |                   target-ALL_BUILD-Debug-5ecd192738c8f58e33c3.json
-|   |                   target-ALL_BUILD-Debug-ab3b6528e0626ca45836.json
-|   |                   target-ALL_BUILD-Debug-ddad7ed36976f0407578.json
-|   |                   target-ALL_BUILD-MinSizeRel-5ecd192738c8f58e33c3.json
-|   |                   target-ALL_BUILD-MinSizeRel-ab3b6528e0626ca45836.json
-|   |                   target-ALL_BUILD-MinSizeRel-ddad7ed36976f0407578.json
-|   |                   target-ALL_BUILD-Release-5ecd192738c8f58e33c3.json
-|   |                   target-ALL_BUILD-Release-ab3b6528e0626ca45836.json
-|   |                   target-ALL_BUILD-Release-ddad7ed36976f0407578.json
-|   |                   target-ALL_BUILD-RelWithDebInfo-5ecd192738c8f58e33c3.json
-|   |                   target-ALL_BUILD-RelWithDebInfo-ab3b6528e0626ca45836.json
-|   |                   target-ALL_BUILD-RelWithDebInfo-ddad7ed36976f0407578.json
+|   |                   index-2026-12-20T13-22-30-0989.json
+|   |                   target-ALL_BUILD-Debug-12e0963e939cb7a68092.json
+|   |                   target-ALL_BUILD-Debug-687675dbf3669a1e2e86.json
+|   |                   target-ALL_BUILD-Debug-7e8b9d5f843c672d8f64.json
+|   |                   target-ALL_BUILD-MinSizeRel-12e0963e939cb7a68092.json
+|   |                   target-ALL_BUILD-MinSizeRel-687675dbf3669a1e2e86.json
+|   |                   target-ALL_BUILD-MinSizeRel-7e8b9d5f843c672d8f64.json
+|   |                   target-ALL_BUILD-Release-12e0963e939cb7a68092.json
+|   |                   target-ALL_BUILD-Release-687675dbf3669a1e2e86.json
+|   |                   target-ALL_BUILD-Release-7e8b9d5f843c672d8f64.json
+|   |                   target-ALL_BUILD-RelWithDebInfo-12e0963e939cb7a68092.json
+|   |                   target-ALL_BUILD-RelWithDebInfo-687675dbf3669a1e2e86.json
+|   |                   target-ALL_BUILD-RelWithDebInfo-7e8b9d5f843c672d8f64.json
 |   |                   target-gtest-Debug-22f3dae613c7be1beafc.json
 |   |                   target-gtest-MinSizeRel-cc72824c62dc71875e8a.json
 |   |                   target-gtest-Release-a82034d26b37f5e9142c.json
 |   |                   target-gtest-RelWithDebInfo-f31c125a1106a311d2fa.json
-|   |                   target-gtest_main-Debug-36ea7aa781a9f7813342.json
-|   |                   target-gtest_main-MinSizeRel-350e75d4b2df42549ff6.json
-|   |                   target-gtest_main-Release-d0f7833aec9a0741eacd.json
-|   |                   target-gtest_main-RelWithDebInfo-2820507c6712f51da61d.json
-|   |                   target-MyLogger-Debug-604ecb235b792968d610.json
-|   |                   target-MyLogger-MinSizeRel-1722e1b07be091f530cd.json
-|   |                   target-MyLogger-Release-f07a711b2faea2f06071.json
-|   |                   target-MyLogger-RelWithDebInfo-e74bea76871ab2fa44ac.json
+|   |                   target-gtest_main-Debug-415b27c790d3f6e897aa.json
+|   |                   target-gtest_main-MinSizeRel-bdadcf8c9609b3859501.json
+|   |                   target-gtest_main-Release-0e5cfaa84af16509ef07.json
+|   |                   target-gtest_main-RelWithDebInfo-7de1dc28c1561a8ed927.json
+|   |                   target-MyLogger-Debug-38775e4f796c4eca2195.json
+|   |                   target-MyLogger-MinSizeRel-863caab6e08c1729f97d.json
+|   |                   target-MyLogger-Release-be9f924f6d4e1e8aa268.json
+|   |                   target-MyLogger-RelWithDebInfo-369be65eedad4af555a9.json
 |   |                   target-MyLoggerCore-Debug-e0c2a17d3175b4b2b085.json
 |   |                   target-MyLoggerCore-MinSizeRel-8c09b3f3cb324634cf59.json
 |   |                   target-MyLoggerCore-Release-474fba793939446db2a0.json
 |   |                   target-MyLoggerCore-RelWithDebInfo-ca907d5d57482d43b340.json
-|   |                   target-MyLoggerTests-Debug-565ad7574d1efc7a4571.json
-|   |                   target-MyLoggerTests-MinSizeRel-61cebd9449d21c59e259.json
-|   |                   target-MyLoggerTests-Release-30953e3cf1e794997b72.json
-|   |                   target-MyLoggerTests-RelWithDebInfo-aff3a76ab2e3e283d47f.json
+|   |                   target-MyLoggerTests-Debug-9ea916a553de824fa606.json
+|   |                   target-MyLoggerTests-MinSizeRel-4181004afe644233798d.json
+|   |                   target-MyLoggerTests-Release-467c53cafb93d9570614.json
+|   |                   target-MyLoggerTests-RelWithDebInfo-a67a7976e5e99da42f3b.json
 |   |                   target-ZERO_CHECK-Debug-1e10e82c916674c0f354.json
 |   |                   target-ZERO_CHECK-MinSizeRel-1e10e82c916674c0f354.json
 |   |                   target-ZERO_CHECK-Release-1e10e82c916674c0f354.json
 |   |                   target-ZERO_CHECK-RelWithDebInfo-1e10e82c916674c0f354.json
-|   |                   toolchains-v1-82d035b0edeb7e7dad06.json
+|   |                   toolchains-v1-ecfb5b484ca81742592e.json
 |   |                   
 |   +---CMakeFiles
 |   |   |   cmake.check_cache
@@ -218,56 +230,14 @@ C:.
 |   |   +---8b25be14d1f63b321d0d28dc9a06b73d
 |   |   |       RUN_TESTS_force.rule
 |   |   |       
+|   |   +---CMakeScratch
 |   |   \---pkgRedirects
-|   +---Debug
-|   |       MyLogger.exe
-|   |       MyLogger.pdb
-|   |       MyLoggerCore.lib
-|   |       MyLoggerCore.pdb
-|   |       MyLoggerTests.exe
-|   |       MyLoggerTests.pdb
-|   |       
 |   +---lib
-|   |   +---Debug
-|   |   |       gtest.lib
-|   |   |       gtest.pdb
-|   |   |       gtestpdb_debug_postfix-NOTFOUND.pdb
-|   |   |       gtest_main.lib
-|   |   |       gtest_main.pdb
-|   |   |       gtest_mainpdb_debug_postfix-NOTFOUND.pdb
-|   |   |       
 |   |   \---Release
 |   |           gtest.lib
 |   |           gtest_main.lib
 |   |           
-|   +---logs
-|   |       build_Debug.log
-|   |       build_Release.log
-|   |       configure.log
-|   |       test_Debug.log
-|   |       test_Release.log
-|   |       
 |   +---MyLogger.dir
-|   |   +---Debug
-|   |   |   |   MyLogger.exe.recipe
-|   |   |   |   MyLogger.ilk
-|   |   |   |   mylogger.obj
-|   |   |   |   vc143.pdb
-|   |   |   |   
-|   |   |   \---MyLogger.tlog
-|   |   |           CL.command.1.tlog
-|   |   |           Cl.items.tlog
-|   |   |           CL.read.1.tlog
-|   |   |           CL.write.1.tlog
-|   |   |           CustomBuild.command.1.tlog
-|   |   |           CustomBuild.read.1.tlog
-|   |   |           CustomBuild.write.1.tlog
-|   |   |           link.command.1.tlog
-|   |   |           link.read.1.tlog
-|   |   |           link.secondary.1.tlog
-|   |   |           link.write.1.tlog
-|   |   |           MyLogger.lastbuildstate
-|   |   |           
 |   |   \---Release
 |   |       |   MyLogger.exe.recipe
 |   |       |   mylogger.obj
@@ -287,25 +257,6 @@ C:.
 |   |               MyLogger.lastbuildstate
 |   |               
 |   +---MyLoggerCore.dir
-|   |   +---Debug
-|   |   |   |   BlockBuffer.obj
-|   |   |   |   LogFormatter.obj
-|   |   |   |   MyLoggerCore.lib.recipe
-|   |   |   |   Utf8.obj
-|   |   |   |   
-|   |   |   \---MyLoggerCore.tlog
-|   |   |           CL.command.1.tlog
-|   |   |           Cl.items.tlog
-|   |   |           CL.read.1.tlog
-|   |   |           CL.write.1.tlog
-|   |   |           CustomBuild.command.1.tlog
-|   |   |           CustomBuild.read.1.tlog
-|   |   |           CustomBuild.write.1.tlog
-|   |   |           Lib-link.read.1.tlog
-|   |   |           Lib-link.write.1.tlog
-|   |   |           Lib.command.1.tlog
-|   |   |           MyLoggerCore.lastbuildstate
-|   |   |           
 |   |   \---Release
 |   |       |   BlockBuffer.obj
 |   |       |   LogFormatter.obj
@@ -326,29 +277,6 @@ C:.
 |   |               MyLoggerCore.lastbuildstate
 |   |               
 |   +---MyLoggerTests.dir
-|   |   +---Debug
-|   |   |   |   BlockBuffer_test.obj
-|   |   |   |   LogFormatter_test.obj
-|   |   |   |   MyLoggerTests.exe.recipe
-|   |   |   |   MyLoggerTests.ilk
-|   |   |   |   smoke_test.obj
-|   |   |   |   Utf8_test.obj
-|   |   |   |   vc143.pdb
-|   |   |   |   
-|   |   |   \---MyLoggerTests.tlog
-|   |   |           CL.command.1.tlog
-|   |   |           Cl.items.tlog
-|   |   |           CL.read.1.tlog
-|   |   |           CL.write.1.tlog
-|   |   |           CustomBuild.command.1.tlog
-|   |   |           CustomBuild.read.1.tlog
-|   |   |           CustomBuild.write.1.tlog
-|   |   |           link.command.1.tlog
-|   |   |           link.read.1.tlog
-|   |   |           link.secondary.1.tlog
-|   |   |           link.write.1.tlog
-|   |   |           MyLoggerTests.lastbuildstate
-|   |   |           
 |   |   \---Release
 |   |       |   BlockBuffer_test.obj
 |   |       |   LogFormatter_test.obj
@@ -371,7 +299,6 @@ C:.
 |   |               MyLoggerTests.lastbuildstate
 |   |               
 |   +---Release
-|   |       Alex_keylog.txt
 |   |       MyLogger.exe
 |   |       MyLoggerCore.lib
 |   |       MyLoggerTests.exe
@@ -379,30 +306,9 @@ C:.
 |   |       
 |   +---Testing
 |   |   \---Temporary
-|   |           CTestCostData.txt
 |   |           LastTest.log
-|   |           LastTestsFailed.log
 |   |           
 |   +---x64
-|   |   +---Debug
-|   |   |   +---ALL_BUILD
-|   |   |   |   |   ALL_BUILD.recipe
-|   |   |   |   |   
-|   |   |   |   \---ALL_BUILD.tlog
-|   |   |   |           ALL_BUILD.lastbuildstate
-|   |   |   |           CustomBuild.command.1.tlog
-|   |   |   |           CustomBuild.read.1.tlog
-|   |   |   |           CustomBuild.write.1.tlog
-|   |   |   |           
-|   |   |   \---ZERO_CHECK
-|   |   |       |   ZERO_CHECK.recipe
-|   |   |       |   
-|   |   |       \---ZERO_CHECK.tlog
-|   |   |               CustomBuild.command.1.tlog
-|   |   |               CustomBuild.read.1.tlog
-|   |   |               CustomBuild.write.1.tlog
-|   |   |               ZERO_CHECK.lastbuildstate
-|   |   |               
 |   |   \---Release
 |   |       +---ALL_BUILD
 |   |       |   |   ALL_BUILD.recipe
@@ -454,23 +360,6 @@ C:.
 |       |       |       generate.stamp.depend
 |       |       |       
 |       |       +---gtest.dir
-|       |       |   +---Debug
-|       |       |   |   |   gtest-all.obj
-|       |       |   |   |   gtest.lib.recipe
-|       |       |   |   |   
-|       |       |   |   \---gtest.tlog
-|       |       |   |           CL.command.1.tlog
-|       |       |   |           Cl.items.tlog
-|       |       |   |           CL.read.1.tlog
-|       |       |   |           CL.write.1.tlog
-|       |       |   |           CustomBuild.command.1.tlog
-|       |       |   |           CustomBuild.read.1.tlog
-|       |       |   |           CustomBuild.write.1.tlog
-|       |       |   |           gtest.lastbuildstate
-|       |       |   |           Lib-link.read.1.tlog
-|       |       |   |           Lib-link.write.1.tlog
-|       |       |   |           Lib.command.1.tlog
-|       |       |   |           
 |       |       |   \---Release
 |       |       |       |   gtest-all.obj
 |       |       |       |   gtest.lib.recipe
@@ -489,23 +378,6 @@ C:.
 |       |       |               Lib.command.1.tlog
 |       |       |               
 |       |       \---gtest_main.dir
-|       |           +---Debug
-|       |           |   |   gtest_main.lib.recipe
-|       |           |   |   gtest_main.obj
-|       |           |   |   
-|       |           |   \---gtest_main.tlog
-|       |           |           CL.command.1.tlog
-|       |           |           Cl.items.tlog
-|       |           |           CL.read.1.tlog
-|       |           |           CL.write.1.tlog
-|       |           |           CustomBuild.command.1.tlog
-|       |           |           CustomBuild.read.1.tlog
-|       |           |           CustomBuild.write.1.tlog
-|       |           |           gtest_main.lastbuildstate
-|       |           |           Lib-link.read.1.tlog
-|       |           |           Lib-link.write.1.tlog
-|       |           |           Lib.command.1.tlog
-|       |           |           
 |       |           \---Release
 |       |               |   gtest_main.lib.recipe
 |       |               |   gtest_main.obj
@@ -979,8 +851,6 @@ C:.
 +---tasks
 |   |   !TODO.md
 |   |   README.md
-|   |   T-002-log-formatter-log.md
-|   |   T-002-log-formatter.md
 |   |   T-003-log-path-log.md
 |   |   T-003-log-path.md
 |   |   T-004-log-file-log.md
@@ -1028,6 +898,8 @@ C:.
 |   \---old
 |           T-001-block-buffer-log.md
 |           T-001-block-buffer.md
+|           T-002-log-formatter-log.md
+|           T-002-log-formatter.md
 |           
 +---tests
 |       BlockBuffer_test.cpp

@@ -2,9 +2,7 @@
 // Реализация форматирования шапки и блоков файла лога.
 
 #include "LogFormatter.h"
-
 #include <cstdio>
-
 #include <windows.h>
 
 namespace mylogger

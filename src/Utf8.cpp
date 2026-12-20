@@ -2,7 +2,6 @@
 // Реализация преобразования строк UTF-16 в UTF-8.
 
 #include "Utf8.h"
-
 #include <windows.h>
 
 namespace mylogger
