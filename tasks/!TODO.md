@@ -37,7 +37,7 @@
 
 ---
 
-Активная задача: -
+Активная задача: T-002-log-formatter
 
 ## Реестр
 [x] T-001-block-buffer | P1 | Буфер текстового блока (BlockBuffer) и unit-тесты | зависит: - | тест: +
@@ -45,7 +45,7 @@ file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-001-block-buffer.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-001-block-buffer.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-001-block-buffer-log.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-001-block-buffer-log.md
-[ ] T-002-log-formatter | P1 | Форматирование лога, временные метки и UTF-8/CRLF/BOM | зависит: - | тест: -
+[?] T-002-log-formatter | P1 | Форматирование лога, временные метки и UTF-8/CRLF/BOM | зависит: - | тест: +
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-002-log-formatter.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-002-log-formatter.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-002-log-formatter-log.md
