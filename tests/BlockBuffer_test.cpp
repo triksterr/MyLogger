@@ -9,6 +9,7 @@ namespace mylogger
 {
 namespace
 {
+// Только что созданный буфер пуст и не содержит текста.
 TEST(BlockBufferTests, Should_BeEmpty_When_Created)
 {
     BlockBuffer buffer;
@@ -17,6 +18,7 @@ TEST(BlockBufferTests, Should_BeEmpty_When_Created)
     EXPECT_EQ(buffer.getText(), L"");
 }
 
+// Добавление ASCII-символов и пробела сохраняет их в порядке ввода.
 TEST(BlockBufferTests, Should_AppendAsciiAndSpace_When_CharsAdded)
 {
     BlockBuffer buffer;
@@ -29,6 +31,7 @@ TEST(BlockBufferTests, Should_AppendAsciiAndSpace_When_CharsAdded)
     EXPECT_EQ(buffer.getText(), L"A z");
 }
 
+// Кириллица в UTF-16 сохраняется без искажений.
 TEST(BlockBufferTests, Should_AppendCyrillic_When_CharsAdded)
 {
     BlockBuffer buffer;
@@ -43,6 +46,7 @@ TEST(BlockBufferTests, Should_AppendCyrillic_When_CharsAdded)
     EXPECT_EQ(buffer.getText(), L"Привет");
 }
 
+// Символ вне BMP (эмодзи) хранится как surrogate pair из двух wchar_t.
 TEST(BlockBufferTests, Should_AppendSurrogatePair_When_NonBmpCharAdded)
 {
     BlockBuffer buffer;
@@ -55,6 +59,7 @@ TEST(BlockBufferTests, Should_AppendSurrogatePair_When_NonBmpCharAdded)
     EXPECT_EQ(buffer.getText().size(), 2u);
 }
 
+// Enter добавляет перевод строки '\n' между ранее введённым и следующим символами.
 TEST(BlockBufferTests, Should_AppendNewLine_When_EnterAdded)
 {
     BlockBuffer buffer;
@@ -66,6 +71,7 @@ TEST(BlockBufferTests, Should_AppendNewLine_When_EnterAdded)
     EXPECT_EQ(buffer.getText(), L"a\nb");
 }
 
+// Tab добавляет символ табуляции '\t' между ранее введённым и следующим символами.
 TEST(BlockBufferTests, Should_AppendTab_When_TabAdded)
 {
     BlockBuffer buffer;
@@ -77,6 +83,7 @@ TEST(BlockBufferTests, Should_AppendTab_When_TabAdded)
     EXPECT_EQ(buffer.getText(), L"a\tb");
 }
 
+// Добавление строк целиком (включая пустую) дописывает их в конец буфера.
 TEST(BlockBufferTests, Should_AppendWholeString_When_StringAdded)
 {
     BlockBuffer buffer;
@@ -88,6 +95,7 @@ TEST(BlockBufferTests, Should_AppendWholeString_When_StringAdded)
     EXPECT_EQ(buffer.getText(), L"Hello, мир!");
 }
 
+// clear() очищает накопленный текст, после чего буфер снова пуст.
 TEST(BlockBufferTests, Should_ClearText_When_ClearCalled)
 {
     BlockBuffer buffer;

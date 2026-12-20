@@ -9,7 +9,7 @@
 
 ## Область (scope)
 Создавать/изменять: `src/BlockBuffer.h`, `src/BlockBuffer.cpp`, `tests/BlockBuffer_test.cpp`, `CMakeLists.txt`.
-**Не трогать!**: файлы с текстом `READONLY!`/«ТОЛЬКО ДЛЯ ЧТЕНИЯ!» в заголовке или с пометкой `[RO]` в `doc/file_structure.md`, а также `scripts/`, `tasks/!TODO.md`, шаблоны `tasks/_*-template.md`, файлы других задач.
+**Не трогать!**: файлы с текстом `READONLY!`/«ТОЛЬКО ДЛЯ ЧТЕНИЯ!» в заголовке или с пометкой `[RO]` в `doc/file_structure.md`, а также `scripts/`, `utils/`, `tasks/!TODO.md`, шаблоны `tasks/_*-template.md`, файлы других задач.
 
 ## Контекст и ссылки
 Спецификация: `doc/Requirements.md` §4, §8, §9.
@@ -23,7 +23,7 @@
 
 ## Рабочий цикл
 Перед написанием кода обязательно прочитать `doc/Requirements.md` §4, §8, §9.
-После добавления файлов обновить `doc/file_structure.md` (генератор `utils/common/gen_file_structure.py`) и при необходимости брифы (`utils/briefmaker/!briefs.bat`).
+После добавления файлов обновить `doc/file_structure.md` (генератор `doc/!fs.bat`) и при необходимости брифы (`utils/briefmaker/!briefs.bat`).
 
 ## Тесты
 - Добавление обычных символов, пробела, кириллицы, символов вне BMP (surrogate pair).
@@ -40,4 +40,5 @@
 [ ] `scripts/build.bat Debug` → `EXIT=0`.
 [ ] `scripts/test.bat Debug` → `EXIT=0`.
 [ ] `doc/file_structure.md` обновлён.
+[ ] Все изменения проверены Alex.
 [ ] Коммит создан, hash указан в логе.
