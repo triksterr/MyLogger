@@ -17,10 +17,10 @@ C:.
 |   |   
 |   \---mylogger
 |       +---FileContentIndex
-|       |       0249fd80-f130-47aa-9c4f-b2bd000cd7ce.vsidx
-|       |       0c853a79-7b5b-4b5b-ae04-f9660f33a5c8.vsidx
+|       |       5273cb0f-bad0-4a43-a0cd-a88e0778d378.vsidx
 |       |       66da75e9-2a31-4603-b5f9-1891e020009c.vsidx
 |       |       7ed85a6f-c3d5-4945-ae87-5e04060b6794.vsidx
+|       |       daa3f7e2-312f-473f-a776-772f19f6c5d2.vsidx
 |       |       e5197cc6-a14a-4414-8b1e-4bf9c64a3a0a.vsidx
 |       |       
 |       \---v17
@@ -44,6 +44,12 @@ C:.
 |           |       |       
 |           |       +---765d3b61c0a5f1f4
 |           |       |       LOGFILE_TEST.ipch
+|           |       |       
+|           |       +---b352be9405da01e7
+|           |       |       KEYCONVERTER_TEST.ipch
+|           |       |       
+|           |       +---b76332bb92cfe8c1
+|           |       |       KEYCONVERTER.ipch
 |           |       |       
 |           |       \---b855556f4a4eafae
 |           |               MYLOGGER.ipch
@@ -988,6 +994,8 @@ C:.
 |           BlockBuffer.cpp.brief.md
 |           BlockBuffer.h.brief.md
 |           EventQueue.h.brief.md
+|           KeyConverter.cpp.brief.md
+|           KeyConverter.h.brief.md
 |           LogFile.cpp.brief.md
 |           LogFile.h.brief.md
 |           LogFormatter.cpp.brief.md
@@ -1031,8 +1039,6 @@ C:.
 +---tasks
 |   |   !TODO.md
 |   |   README.md
-|   |   T-008-key-converter-log.md
-|   |   T-008-key-converter.md
 |   |   T-009-keyboard-hook-log.md
 |   |   T-009-keyboard-hook.md
 |   |   T-010-clipboard-monitor-log.md
@@ -1080,6 +1086,8 @@ C:.
 |           T-006-writer-core.md
 |           T-007-writer-thread-log.md
 |           T-007-writer-thread.md
+|           T-008-key-converter-log.md
+|           T-008-key-converter.md
 |           
 +---tests
 |       BlockBuffer_test.cpp

@@ -37,15 +37,10 @@
 
 ---
 
-Активная задача: T-008-key-converter
+Активная задача: T-009-keyboard-hook
 
 ## Реестр
-[?] T-008-key-converter | P1 | Конвертер клавиш в печатаемый текст и разделители (раскладка, AltGr, dead keys, служебные комбинации) | зависит: - | тест: +
-file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-008-key-converter.md
-//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-008-key-converter.md
-file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-008-key-converter-log.md
-//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-008-key-converter-log.md
-[ ] T-009-keyboard-hook | P1 | Минимальные LL-хуки клавиатуры и мыши: POD-события в очередь, состояние клавиатуры | зависит: T-005, T-008 | тест: -
+[>] T-009-keyboard-hook | P1 | Минимальные LL-хуки клавиатуры и мыши: POD-события в очередь, состояние клавиатуры | зависит: T-005, T-008 | тест: -
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-009-keyboard-hook.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-009-keyboard-hook.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-009-keyboard-hook-log.md
@@ -114,4 +109,5 @@ T-004-log-file | P1 | Файловый писатель лога (append, шап
 T-005-event-queue | P1 | Неблокирующая SPSC-очередь событий | выполнена: 2026-12-20
 T-006-writer-core | P1 | Логика блоков писателя (5 с, Enter/Tab, разделители новых строк) | выполнена: 2026-12-20
 T-007-writer-thread | P1 | Поток-писатель и его остановка/join | выполнена: 2026-12-20
+T-008-key-converter | P1 | Конвертер клавиш в печатаемый текст и разделители (раскладка, AltGr, dead keys, служебные комбинации) | выполнена: 2026-12-20
 
