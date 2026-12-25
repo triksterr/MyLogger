@@ -29,6 +29,11 @@ C:/Users/Alex/Documents/prog/mylogger
 |       TS.md									# [RO]
 |       
 +---resources									# ** Файлы ресурсов приложения
+|       app.ico
+|       app.manifest
+|       app.rc
+|       resource.h
+|       
 +---scripts										# ** Скрипты для автоматизации [RO]
 |       build.bat
 |       configure.bat

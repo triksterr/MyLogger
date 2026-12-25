@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.21)
 
-project(MyLogger VERSION 1.0.0 LANGUAGES CXX)
+project(MyLogger VERSION 1.0.0 LANGUAGES CXX RC)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -46,6 +46,11 @@ endif()
 
 add_executable(MyLogger
     src/mylogger.cpp
+    resources/app.rc
+)
+
+target_include_directories(MyLogger PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/resources
 )
 
 target_link_libraries(MyLogger PRIVATE MyLoggerCore)
@@ -57,6 +62,9 @@ target_compile_definitions(MyLogger PRIVATE
 if(MSVC)
     # /WX пока не включаем: текущий код ещё не очищен от предупреждений /W4.
     target_compile_options(MyLogger PRIVATE /W4 /utf-8 /EHsc)
+    # Манифест встраивается из resources/app.manifest через app.rc;
+    # автогенерация манифеста линкером отключена, чтобы избежать дублирования ресурса.
+    target_link_options(MyLogger PRIVATE /MANIFEST:NO)
 endif()
 
 if(MYLOGGER_BUILD_TESTS)
