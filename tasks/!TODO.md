@@ -40,7 +40,7 @@
 Активная задача: T-007-writer-thread
 
 ## Реестр
-[ ] T-007-writer-thread | P1 | Поток-писатель и его остановка/join | зависит: T-004, T-005, T-006 | тест: -
+[?] T-007-writer-thread | P1 | Поток-писатель и его остановка/join | зависит: T-004, T-005, T-006 | тест: +
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-007-writer-thread.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-007-writer-thread.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-007-writer-thread-log.md
