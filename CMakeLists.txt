@@ -22,6 +22,7 @@ add_library(MyLoggerCore STATIC
     src/LogFormatter.cpp
     src/LogPath.cpp
     src/Utf8.cpp
+    src/WriterCore.cpp
 )
 
 target_include_directories(MyLoggerCore PUBLIC
@@ -76,6 +77,7 @@ if(MYLOGGER_BUILD_TESTS)
         tests/LogFormatter_test.cpp
         tests/LogPath_test.cpp
         tests/Utf8_test.cpp
+        tests/WriterCore_test.cpp
     )
     target_link_libraries(MyLoggerTests PRIVATE MyLoggerCore GTest::gtest_main)
     if(MSVC)

@@ -17,10 +17,10 @@ C:.
 |   |   
 |   \---mylogger
 |       +---FileContentIndex
-|       |       4d9eb3e3-57f2-4f83-82b6-9d21fb18dd09.vsidx
-|       |       51d78b9b-a5fb-4462-be9b-be85e34a8127.vsidx
-|       |       71fb7a26-42f1-4eb7-abad-daf047653c89.vsidx
+|       |       2fa180b9-9257-4287-aa39-4dac6d1a6cf8.vsidx
 |       |       7d15901e-3bdb-46a4-a444-5be74133202a.vsidx
+|       |       923e4ca1-0bd8-490c-a38c-ea9060d4cfd4.vsidx
+|       |       932ceb70-e393-4a10-9824-ed27f00ec0e5.vsidx
 |       |       c26ea167-e1ff-450a-8775-1ad2225a01bc.vsidx
 |       |       
 |       \---v17
@@ -79,7 +79,7 @@ C:.
 |   |           \---reply
 |   |                   cache-v2-5f925aa2aae66ca91369.json
 |   |                   cmakeFiles-v1-97946db6898b4e518616.json
-|   |                   codemodel-v2-d18e992efe0f20b2234b.json
+|   |                   codemodel-v2-e9b7e9e0989c27263e34.json
 |   |                   directory-.-Debug-d0094a50bb2071803777.json
 |   |                   directory-.-MinSizeRel-d0094a50bb2071803777.json
 |   |                   directory-.-Release-d0094a50bb2071803777.json
@@ -92,39 +92,39 @@ C:.
 |   |                   directory-_deps.googletest-build.googletest-MinSizeRel-2d593bbcceb5e12e57be.json
 |   |                   directory-_deps.googletest-build.googletest-Release-2d593bbcceb5e12e57be.json
 |   |                   directory-_deps.googletest-build.googletest-RelWithDebInfo-2d593bbcceb5e12e57be.json
-|   |                   index-2026-12-25T05-48-13-0570.json
-|   |                   target-ALL_BUILD-Debug-329be2f8cce8be8754fe.json
-|   |                   target-ALL_BUILD-Debug-687675dbf3669a1e2e86.json
-|   |                   target-ALL_BUILD-Debug-7e8b9d5f843c672d8f64.json
-|   |                   target-ALL_BUILD-MinSizeRel-329be2f8cce8be8754fe.json
-|   |                   target-ALL_BUILD-MinSizeRel-687675dbf3669a1e2e86.json
-|   |                   target-ALL_BUILD-MinSizeRel-7e8b9d5f843c672d8f64.json
-|   |                   target-ALL_BUILD-Release-329be2f8cce8be8754fe.json
-|   |                   target-ALL_BUILD-Release-687675dbf3669a1e2e86.json
-|   |                   target-ALL_BUILD-Release-7e8b9d5f843c672d8f64.json
-|   |                   target-ALL_BUILD-RelWithDebInfo-329be2f8cce8be8754fe.json
-|   |                   target-ALL_BUILD-RelWithDebInfo-687675dbf3669a1e2e86.json
-|   |                   target-ALL_BUILD-RelWithDebInfo-7e8b9d5f843c672d8f64.json
+|   |                   index-2026-12-25T05-55-44-0760.json
+|   |                   target-ALL_BUILD-Debug-22d92c1c705fa0883b5a.json
+|   |                   target-ALL_BUILD-Debug-32f53a0096474b82a215.json
+|   |                   target-ALL_BUILD-Debug-e4ec077d162b62b3e1a8.json
+|   |                   target-ALL_BUILD-MinSizeRel-22d92c1c705fa0883b5a.json
+|   |                   target-ALL_BUILD-MinSizeRel-32f53a0096474b82a215.json
+|   |                   target-ALL_BUILD-MinSizeRel-e4ec077d162b62b3e1a8.json
+|   |                   target-ALL_BUILD-Release-22d92c1c705fa0883b5a.json
+|   |                   target-ALL_BUILD-Release-32f53a0096474b82a215.json
+|   |                   target-ALL_BUILD-Release-e4ec077d162b62b3e1a8.json
+|   |                   target-ALL_BUILD-RelWithDebInfo-22d92c1c705fa0883b5a.json
+|   |                   target-ALL_BUILD-RelWithDebInfo-32f53a0096474b82a215.json
+|   |                   target-ALL_BUILD-RelWithDebInfo-e4ec077d162b62b3e1a8.json
 |   |                   target-gtest-Debug-22f3dae613c7be1beafc.json
 |   |                   target-gtest-MinSizeRel-cc72824c62dc71875e8a.json
 |   |                   target-gtest-Release-a82034d26b37f5e9142c.json
 |   |                   target-gtest-RelWithDebInfo-f31c125a1106a311d2fa.json
-|   |                   target-gtest_main-Debug-415b27c790d3f6e897aa.json
-|   |                   target-gtest_main-MinSizeRel-bdadcf8c9609b3859501.json
-|   |                   target-gtest_main-Release-0e5cfaa84af16509ef07.json
-|   |                   target-gtest_main-RelWithDebInfo-7de1dc28c1561a8ed927.json
-|   |                   target-MyLogger-Debug-ac8e45d806a8b72882ad.json
-|   |                   target-MyLogger-MinSizeRel-2f8ee86ea22568184793.json
-|   |                   target-MyLogger-Release-7382d4c6ef0d3e506f74.json
-|   |                   target-MyLogger-RelWithDebInfo-fb3bb31f4fe6d77f58db.json
-|   |                   target-MyLoggerCore-Debug-3a3b8effb7cb0f18cecb.json
-|   |                   target-MyLoggerCore-MinSizeRel-2e89482560f028cd4484.json
-|   |                   target-MyLoggerCore-Release-a6dbcd256ba8ac171e9a.json
-|   |                   target-MyLoggerCore-RelWithDebInfo-4965c8bd60c2ccb0e84b.json
-|   |                   target-MyLoggerTests-Debug-a28a872defa86b42e1ee.json
-|   |                   target-MyLoggerTests-MinSizeRel-0f3638aed8ad7afb0345.json
-|   |                   target-MyLoggerTests-Release-d8f87cbdd3fa28030a26.json
-|   |                   target-MyLoggerTests-RelWithDebInfo-30efee0d1ac178bf41a9.json
+|   |                   target-gtest_main-Debug-36ea7aa781a9f7813342.json
+|   |                   target-gtest_main-MinSizeRel-350e75d4b2df42549ff6.json
+|   |                   target-gtest_main-Release-d0f7833aec9a0741eacd.json
+|   |                   target-gtest_main-RelWithDebInfo-2820507c6712f51da61d.json
+|   |                   target-MyLogger-Debug-bc6c5d5d9ac2592138d3.json
+|   |                   target-MyLogger-MinSizeRel-2538b487839cc30187fd.json
+|   |                   target-MyLogger-Release-0036344bb34fd87b80be.json
+|   |                   target-MyLogger-RelWithDebInfo-de9f7486c0bcb9424f83.json
+|   |                   target-MyLoggerCore-Debug-4928ee0f36e1e3dbaddf.json
+|   |                   target-MyLoggerCore-MinSizeRel-800857f16f80245d21fc.json
+|   |                   target-MyLoggerCore-Release-e078d472faf5b09cf931.json
+|   |                   target-MyLoggerCore-RelWithDebInfo-e1d43265fc5f0fddd266.json
+|   |                   target-MyLoggerTests-Debug-85ec009897897d8e5835.json
+|   |                   target-MyLoggerTests-MinSizeRel-c5b2c0b6b5eaead55cbf.json
+|   |                   target-MyLoggerTests-Release-0d4155519e956e3c5fe9.json
+|   |                   target-MyLoggerTests-RelWithDebInfo-753aa501231b1e3104d5.json
 |   |                   target-ZERO_CHECK-Debug-1e10e82c916674c0f354.json
 |   |                   target-ZERO_CHECK-MinSizeRel-1e10e82c916674c0f354.json
 |   |                   target-ZERO_CHECK-Release-1e10e82c916674c0f354.json
@@ -289,6 +289,7 @@ C:.
 |   |   |   |   LogPath.obj
 |   |   |   |   MyLoggerCore.lib.recipe
 |   |   |   |   Utf8.obj
+|   |   |   |   WriterCore.obj
 |   |   |   |   
 |   |   |   \---MyLoggerCore.tlog
 |   |   |           CL.command.1.tlog
@@ -312,6 +313,7 @@ C:.
 |   |       |   MyLoggerCore.lib.recipe
 |   |       |   MyLoggerCore.vcxproj.FileListAbsolute.txt
 |   |       |   Utf8.obj
+|   |       |   WriterCore.obj
 |   |       |   
 |   |       \---MyLoggerCore.tlog
 |   |               CL.command.1.tlog
@@ -338,6 +340,7 @@ C:.
 |   |   |   |   smoke_test.obj
 |   |   |   |   Utf8_test.obj
 |   |   |   |   vc143.pdb
+|   |   |   |   WriterCore_test.obj
 |   |   |   |   
 |   |   |   \---MyLoggerTests.tlog
 |   |   |           CL.command.1.tlog
@@ -364,6 +367,7 @@ C:.
 |   |       |   MyLoggerTests.vcxproj.FileListAbsolute.txt
 |   |       |   smoke_test.obj
 |   |       |   Utf8_test.obj
+|   |       |   WriterCore_test.obj
 |   |       |   
 |   |       \---MyLoggerTests.tlog
 |   |               CL.command.1.tlog
@@ -999,6 +1003,8 @@ C:.
 |       mylogger.cpp
 |       Utf8.cpp
 |       Utf8.h
+|       WriterCore.cpp
+|       WriterCore.h
 |       
 +---tasks
 |   |   !TODO.md
@@ -1061,6 +1067,7 @@ C:.
 |       LogPath_test.cpp
 |       smoke_test.cpp
 |       Utf8_test.cpp
+|       WriterCore_test.cpp
 |       
 \---utils
     +---briefmaker

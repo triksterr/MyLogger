@@ -46,6 +46,8 @@ C:/Users/Alex/Documents/prog/mylogger
 |       mylogger.cpp
 |       Utf8.cpp
 |       Utf8.h
+|       WriterCore.cpp
+|       WriterCore.h
 |       
 +---tasks										# ** Система управления задачами
 |   |   !TODO.md
@@ -108,6 +110,7 @@ C:/Users/Alex/Documents/prog/mylogger
 |       LogPath_test.cpp
 |       smoke_test.cpp
 |       Utf8_test.cpp
+|       WriterCore_test.cpp
 |       
 +---utils											# ** Утилиты для автоматизации  [RO]
     +---briefmaker
