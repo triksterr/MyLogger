@@ -1,14 +1,14 @@
 # T-013-tray-icon — Лог выполнения
 
 ## Состояние
-реализация завершена, сборка и тесты зелёные; ожидает проверки Alex
+готова; принята Alex; перенесена в архив
 
 ## Контроль
 [x] Тесты пройдены (107/107, Debug и Release)
 [x] Критерии готовности выполнены
 [x] Коммит: `0bd479e`
 [x] `doc/file_structure.md` обновлён
-Проверил: -
+Проверил: Alex (2026-12-25)
 
 ## Примечания
 - `TrayIcon`: `Shell_NotifyIconW(NIM_ADD, ...)` с `NIF_MESSAGE | NIF_ICON | NIF_TIP`, `uID = 1`, `uCallbackMessage = kMsgTrayCallback` (`WM_APP + 2`); иконка `LoadIconW(instance, MAKEINTRESOURCEW(IDI_APP_ICON))` с fallback `IDI_APPLICATION`; подсказка `MyLogger 1.0.0`; `NIM_DELETE` в `remove()` (идемпотентно) и при удалении окна/выходе.
@@ -40,3 +40,13 @@ GUI-проверка Release-exe (PowerShell/user32) → см. Примечан�
 Отступления от ТЗ: нет.
 Открытые вопросы: нет.
 Предложение следующего шага: после проверки Alex перейти к `T-014-integrate-pipeline`.
+
+2026-12-25 13:08, сессия 2
+Сделано: Alex выполнил ручные проверки 1–5 из чек-листа — все прошли успешно: (1) иконка появляется после OK, подсказка содержит MyLogger; (2) меню Open file/Keyboard/Clipboard/Exit, оба чекбокса включены при старте, корректное закрытие меню; (3) переключение Keyboard/Clipboard и состояние только в сессии; (4) двойной клик и Open file не роняют процесс (реальное открытие — T-016); (5) Exit штатно завершает процесс с кодом 0, иконка исчезает без «призраков», вторая копия тихо выходит. Задача принята `[x]` и перенесена в архив (`tasks/old/`).
+Файлы:
+изменены: `tasks/!TODO.md`, `tasks/T-013-tray-icon.md`, `tasks/T-013-tray-icon-log.md`, `doc/file_structure.md`, `doc/file_structure.txt`
+перемещены: `tasks/T-013-tray-icon.md` → `tasks/old/T-013-tray-icon.md`, `tasks/T-013-tray-icon-log.md` → `tasks/old/T-013-tray-icon-log.md`
+Решения: архив без ссылок; активная задача — `T-014-integrate-pipeline`.
+Отступления от ТЗ: нет.
+Открытые вопросы: нет.
+Предложение следующего шага: выполнить `T-014-integrate-pipeline`.

@@ -76,8 +76,6 @@ C:/Users/Alex/Documents/prog/mylogger
 +---tasks										# ** Система управления задачами
 |   |   !TODO.md
 |   |   README.md								# [RO]
-|   |   T-013-tray-icon-log.md
-|   |   T-013-tray-icon.md
 |   |   T-014-integrate-pipeline-log.md
 |   |   T-014-integrate-pipeline.md
 |   |   T-015-password-protection-log.md
@@ -125,6 +123,8 @@ C:/Users/Alex/Documents/prog/mylogger
 |           T-011-resources.md
 |           T-012-app-lifecycle-log.md
 |           T-012-app-lifecycle.md
+|           T-013-tray-icon-log.md
+|           T-013-tray-icon.md
 |           T-023-pvs-fixes-log.md
 |           T-023-pvs-fixes.md
 |           

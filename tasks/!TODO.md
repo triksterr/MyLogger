@@ -37,15 +37,10 @@
 
 ---
 
-Активная задача: T-013-tray-icon
+Активная задача: T-014-integrate-pipeline
 
 ## Реестр
-[?] T-013-tray-icon | P1 | Иконка в трее, чекбоксы Keyboard/Clipboard, Open file/Exit, двойной клик, TaskbarCreated | зависит: T-011, T-012 | тест: +
-file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-013-tray-icon.md
-//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-013-tray-icon.md
-file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-013-tray-icon-log.md
-//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-013-tray-icon-log.md
-[ ] T-014-integrate-pipeline | P1 | Интеграция пайплайна: хук → очередь → писатель → лог; буфер → очередь | зависит: T-007, T-009, T-010, T-012 | тест: -
+[>] T-014-integrate-pipeline | P1 | Интеграция пайплайна: хук → очередь → писатель → лог; буфер → очередь | зависит: T-007, T-009, T-010, T-012 | тест: -
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-014-integrate-pipeline.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-014-integrate-pipeline.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-014-integrate-pipeline-log.md
@@ -94,5 +89,6 @@ T-009-keyboard-hook | P1 | Минимальные LL-хуки клавиатур
 T-010-clipboard-monitor | P1 | Событийный монитор буфера обмена и дедупликация последних 10 блоков (Unicode/CF_TEXT/файлы) | выполнена: 2026-12-25
 T-011-resources | P1 | Ресурсы приложения: манифест comctl32 v6, версия 1.0.0, иконка-заглушка | выполнена: 2026-12-25
 T-012-app-lifecycle | P1 | WinMain, скрытое окно, single instance, TaskDialog, жизненный цикл | выполнена: 2026-12-25
+T-013-tray-icon | P1 | Иконка в трее, чекбоксы Keyboard/Clipboard, Open file/Exit, двойной клик, TaskbarCreated | выполнена: 2026-12-25
 T-023-pvs-fixes | P2 | Исправление замечаний PVS-Studio по собственному коду (V565, V809, V802, V1048) | выполнена: 2026-12-25
 
