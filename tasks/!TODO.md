@@ -40,7 +40,7 @@
 Активная задача: T-014-integrate-pipeline
 
 ## Реестр
-[>] T-014-integrate-pipeline | P1 | Интеграция пайплайна: хук → очередь → писатель → лог; буфер → очередь | зависит: T-007, T-009, T-010, T-012 | тест: -
+[?] T-014-integrate-pipeline | P1 | Интеграция пайплайна: хук → очередь → писатель → лог; буфер → очередь | зависит: T-007, T-009, T-010, T-012 | тест: +
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-014-integrate-pipeline.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-014-integrate-pipeline.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-014-integrate-pipeline-log.md
