@@ -7,6 +7,7 @@ MyLogger 1.0.0 — Windows-приложение для логирования в
 - Сборка: CMake + Visual Studio 2022, C++17, x64, статический runtime `/MT`.
 - Целевая подсистема: Windows GUI (без консоли).
 - Совместимость с Windows 7 SP1+ — желаемая, но не обязательная: не усложнять разработку ради неё.
+- Запрещено в коде, тестах и прототипах вызывать `LoadKeyboardLayout`/`ActivateKeyboardLayout`/`UnloadKeyboardLayout` и изменять системные настройки раскладок/языка (реестр `HKCU\Keyboard Layout`, `User Profile` и т.п.); для проверок использовать только уже установленные раскладки (`GetKeyboardLayoutList`/`GetKeyboardLayout`/`ToUnicodeEx`) без изменения состояния.
 - Тесты: GoogleTest через CMake `FetchContent`.
 
 ## 2. Структура проекта
