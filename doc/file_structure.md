@@ -93,6 +93,10 @@ C:/Users/Alex/Documents/prog/mylogger
 |   |   T-021-installer-autostart.md
 |   |   T-022-log-backup-pair-log.md
 |   |   T-022-log-backup-pair.md
+|   |   T-025-manual-test-fixes-log.md
+|   |   T-025-manual-test-fixes.md
+|   |   T-026-log-file-control-log.md
+|   |   T-026-log-file-control.md
 |   |   _log-template.md							# [RO]
 |   |   _task-template.md							# [RO]
 |   |   _todo-template.md							# [RO]
@@ -141,6 +145,7 @@ C:/Users/Alex/Documents/prog/mylogger
 |       LogFormatter_test.cpp
 |       LogPath_test.cpp
 |       LogWriter_test.cpp
+|       manual_tests.md
 |       MouseHook_test.cpp
 |       SingleInstance_test.cpp
 |       smoke_test.cpp

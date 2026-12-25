@@ -18,16 +18,14 @@ C:.
 |   |   
 |   \---mylogger
 |       +---FileContentIndex
-|       |       11396181-d7c7-4c49-9155-1d438010f6ec.vsidx
-|       |       5588b98e-8417-4af3-9857-8a9aacfa300c.vsidx
-|       |       72973e0e-e3b8-444a-a497-f6382733b31c.vsidx
-|       |       a11d900b-24f4-4008-b8b3-a14d8d764e8b.vsidx
+|       |       59d1d128-69dd-4ce8-b0d5-e1d446c67f6b.vsidx
+|       |       b7a51975-9186-467e-a872-d31d937f4e78.vsidx
 |       |       cf4f56f5-effb-4c17-acf0-e2b5d86f07a3.vsidx
+|       |       d97fc1ce-918e-4ea6-8b8d-02b39bd2a724.vsidx
+|       |       f713f21e-83e8-4c42-9e60-3a4e5f611dc6.vsidx
 |       |       
 |       \---v17
 |           |   Browse.VC.db
-|           |   Browse.VC.db-shm
-|           |   Browse.VC.db-wal
 |           |   DocumentLayout.backup.json
 |           |   DocumentLayout.json
 |           |   Solution.VC.db
@@ -1136,6 +1134,10 @@ C:.
 |   |   T-021-installer-autostart.md
 |   |   T-022-log-backup-pair-log.md
 |   |   T-022-log-backup-pair.md
+|   |   T-025-manual-test-fixes-log.md
+|   |   T-025-manual-test-fixes.md
+|   |   T-026-log-file-control-log.md
+|   |   T-026-log-file-control.md
 |   |   _log-template.md
 |   |   _task-template.md
 |   |   _todo-template.md
@@ -1184,6 +1186,7 @@ C:.
 |       LogFormatter_test.cpp
 |       LogPath_test.cpp
 |       LogWriter_test.cpp
+|       manual_tests.md
 |       MouseHook_test.cpp
 |       SingleInstance_test.cpp
 |       smoke_test.cpp
