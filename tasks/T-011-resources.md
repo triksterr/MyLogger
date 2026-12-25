@@ -1,7 +1,7 @@
 # T-011-resources — Ресурсы приложения: манифест comctl32 v6, версия 1.0.0, иконка-заглушка
 
 Создана: 2026-12-20 13:47
-Изменена: 2026-12-20 13:47
+Изменена: 2026-12-25 12:13
 Фаза/этап: Рефакторинг, P1
 
 ## Цель
@@ -35,8 +35,8 @@
 `resources/app.rc`, `resources/app.manifest`, `resources/app.ico`, `resources/resource.h`, подключение в `CMakeLists.txt`.
 
 ## Критерии готовности (Definition of Done)
-[ ] Манифест и VERSIONINFO встроены в exe, проверено в свойствах файла.
-[ ] `scripts/build.bat Debug` → `EXIT=0`.
-[ ] `scripts/build.bat Release` → `EXIT=0`.
-[ ] `doc/file_structure.md` обновлён.
-[ ] Коммит создан, hash указан в логе.
+[x] Манифест и VERSIONINFO встроены в exe, проверено в свойствах файла.
+[x] `scripts/build.bat Debug` → `EXIT=0`.
+[x] `scripts/build.bat Release` → `EXIT=0`.
+[x] `doc/file_structure.md` обновлён.
+[x] Коммит создан, hash указан в логе.
