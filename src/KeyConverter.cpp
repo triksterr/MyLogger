@@ -212,7 +212,10 @@ KeyClass classifyKey(const WriterEvent& event)
 
     if (vk == VK_RETURN)
     {
-        return (modifiers == 0) ? KeyClass::Enter : KeyClass::Ignore;
+        // Shift+Enter трактуется как Enter; Ctrl/Alt+Enter и Win+Enter игнорируются.
+        return (modifiers == 0 || modifiers == KeyModifier::kShift)
+            ? KeyClass::Enter
+            : KeyClass::Ignore;
     }
 
     if (vk == VK_TAB)

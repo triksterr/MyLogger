@@ -45,7 +45,7 @@ public:
 
     /// @brief Устанавливает хук мыши.
     /// @param writer Поток-писатель, получающий POD-события.
-    /// @param state Трекер состояния клавиатуры (для модификаторов клика).
+    /// @param state Трекер состояния клавиатуры (не используется: модификаторы читаются из ОС).
     /// @return true при успешной установке хука.
     bool start(LogWriter& writer, const KeyboardStateTracker& state);
 
@@ -69,8 +69,7 @@ private:
     /// @param data Данные MSLLHOOKSTRUCT.
     void handleMouseEvent(WPARAM wParam, const MSLLHOOKSTRUCT& data) noexcept;
 
-    LogWriter* m_writer = nullptr;                  ///< Поток-писатель (не владеет).
-    const KeyboardStateTracker* m_state = nullptr;  ///< Состояние клавиатуры (не владеет).
-    HHOOK m_hook = nullptr;                         ///< Хэндл установленного хука.
+    LogWriter* m_writer = nullptr;  ///< Поток-писатель (не владеет).
+    HHOOK m_hook = nullptr;         ///< Хэндл установленного хука.
 };
 }

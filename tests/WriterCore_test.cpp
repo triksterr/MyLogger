@@ -114,7 +114,40 @@ TEST(WriterCoreTests, Should_CollapseConsecutiveSeparators_When_SeriesGiven)
 
     const auto blocks = core.takeCompletedBlocks();
     ASSERT_EQ(blocks.size(), 1u);
-    EXPECT_EQ(blocks[0].textUtf8, "a\n");
+    EXPECT_EQ(blocks[0].textUtf8, "a");
+}
+
+// Enter без активного/непустого блока не создаёт блок; серия Enter схлопывается и обрезается на краях.
+TEST(WriterCoreTests, Should_IgnoreEnterWithoutText_AndCollapseNewlines)
+{
+    WriterCore core;
+
+    core.onEnter(kWall1, 500);
+    EXPECT_FALSE(core.hasActiveBlock());
+
+    core.onText(L"a", kWall1, 1000);
+    core.onEnter(kWall1, 1100);
+    core.onEnter(kWall1, 1200);
+    core.onEnter(kWall1, 1300);
+    core.onText(L"b", kWall1, 1400);
+    core.onEnter(kWall1, 1500);
+    core.flushActiveBlock();
+
+    const auto blocks = core.takeCompletedBlocks();
+    ASSERT_EQ(blocks.size(), 1u);
+    EXPECT_EQ(blocks[0].textUtf8, "a\nb");
+}
+
+// Блок только из переводов строк (в т.ч. от разделителей) не пишется.
+TEST(WriterCoreTests, Should_NotWriteNewlineOnlyBlock_When_BlockHasOnlyNewlines)
+{
+    WriterCore core;
+
+    core.onEnter(kWall1, 1000);
+    core.onSeparator(kWall1, 1100);
+    core.flushActiveBlock();
+
+    EXPECT_TRUE(core.takeCompletedBlocks().empty());
 }
 
 // Разделитель при неоткрытом блоке игнорируется и не создаёт ведущий перевод строки.

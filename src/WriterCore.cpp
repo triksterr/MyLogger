@@ -28,16 +28,13 @@ void WriterCore::onText(std::wstring_view text, const LocalTime& wallTime, std::
         m_buffer.append(ch);
     }
     m_lastDataMs = monotonicMs;
-    m_lastEventWasSeparator = false;
 }
 
 void WriterCore::onEnter(const LocalTime& wallTime, std::uint64_t monotonicMs)
 {
+    (void)wallTime;
     expireIfNeeded(monotonicMs);
-    beginOrContinueBlock(wallTime, monotonicMs);
-    m_buffer.appendNewLine();
-    m_lastDataMs = monotonicMs;
-    m_lastEventWasSeparator = false;
+    appendLineBreak(monotonicMs);
 }
 
 void WriterCore::onTab(const LocalTime& wallTime, std::uint64_t monotonicMs)
@@ -46,20 +43,29 @@ void WriterCore::onTab(const LocalTime& wallTime, std::uint64_t monotonicMs)
     beginOrContinueBlock(wallTime, monotonicMs);
     m_buffer.appendTab();
     m_lastDataMs = monotonicMs;
-    m_lastEventWasSeparator = false;
 }
 
 void WriterCore::onSeparator(const LocalTime& wallTime, std::uint64_t monotonicMs)
 {
     (void)wallTime;
     expireIfNeeded(monotonicMs);
-    if (!m_isBlockOpen || m_lastEventWasSeparator)
+    appendLineBreak(monotonicMs);
+}
+
+void WriterCore::appendLineBreak(std::uint64_t monotonicMs)
+{
+    if (!m_isBlockOpen || m_buffer.isEmpty())
+    {
+        return;
+    }
+
+    const std::wstring& text = m_buffer.getText();
+    if (!text.empty() && text.back() == L'\n')
     {
         return;
     }
 
     m_buffer.appendNewLine();
-    m_lastEventWasSeparator = true;
     m_lastDataMs = monotonicMs;
 }
 
@@ -74,7 +80,6 @@ void WriterCore::onBackspace(std::uint64_t monotonicMs)
     if (m_buffer.removeLastChar())
     {
         m_lastDataMs = monotonicMs;
-        m_lastEventWasSeparator = false;
     }
 }
 
@@ -109,12 +114,23 @@ void WriterCore::flushActiveBlock()
         return;
     }
 
-    const std::wstring& text = m_buffer.getText();
-    if (!text.empty())
+    const std::wstring& rawText = m_buffer.getText();
+    size_t first = 0;
+    while (first < rawText.size() && rawText[first] == L'\n')
+    {
+        ++first;
+    }
+    size_t last = rawText.size();
+    while (last > first && rawText[last - 1] == L'\n')
+    {
+        --last;
+    }
+
+    if (first < last)
     {
         WriterBlock block;
         block.timestamp = m_blockStartTime;
-        block.textUtf8 = toUtf8(text);
+        block.textUtf8 = toUtf8(std::wstring_view(rawText).substr(first, last - first));
         if (!block.textUtf8.empty())
         {
             m_completed.push_back(std::move(block));
@@ -123,7 +139,6 @@ void WriterCore::flushActiveBlock()
 
     m_buffer.clear();
     m_isBlockOpen = false;
-    m_lastEventWasSeparator = false;
     m_lastDataMs = 0;
 }
 
@@ -159,7 +174,6 @@ void WriterCore::beginOrContinueBlock(const LocalTime& wallTime, std::uint64_t m
     {
         m_isBlockOpen = true;
         m_blockStartTime = wallTime;
-        m_lastEventWasSeparator = false;
     }
     m_lastDataMs = monotonicMs;
 }

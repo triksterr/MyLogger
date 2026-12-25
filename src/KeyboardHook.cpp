@@ -15,6 +15,54 @@ namespace
 {
 /// @brief Активный экземпляр хука клавиатуры (колбэк WH_KEYBOARD_LL статический).
 KeyboardHook* s_activeKeyboardHook = nullptr;
+
+/// @brief Проверяет нажатие клавиши по асинхронному состоянию ОС.
+/// @param vk Виртуальный код клавиши.
+/// @return true, если клавиша нажата.
+bool isKeyDownAsync(int vk) noexcept
+{
+    return (GetAsyncKeyState(vk) & 0x8000) != 0;
+}
+}
+
+std::uint32_t getSystemModifiers() noexcept
+{
+    std::uint32_t result = 0;
+    if (isKeyDownAsync(VK_LSHIFT) || isKeyDownAsync(VK_RSHIFT) || isKeyDownAsync(VK_SHIFT))
+    {
+        result |= KeyModifier::kShift;
+    }
+    if (isKeyDownAsync(VK_LCONTROL) || isKeyDownAsync(VK_RCONTROL) || isKeyDownAsync(VK_CONTROL))
+    {
+        result |= KeyModifier::kCtrl;
+    }
+    if (isKeyDownAsync(VK_LMENU) || isKeyDownAsync(VK_RMENU) || isKeyDownAsync(VK_MENU))
+    {
+        result |= KeyModifier::kAlt;
+    }
+    if (isKeyDownAsync(VK_LWIN) || isKeyDownAsync(VK_RWIN))
+    {
+        result |= KeyModifier::kWin;
+    }
+    return result;
+}
+
+std::uint32_t getSystemToggles() noexcept
+{
+    std::uint32_t result = 0;
+    if ((GetAsyncKeyState(VK_CAPITAL) & 0x0001) != 0)
+    {
+        result |= KeyToggle::kCapsLock;
+    }
+    if ((GetAsyncKeyState(VK_NUMLOCK) & 0x0001) != 0)
+    {
+        result |= KeyToggle::kNumLock;
+    }
+    if ((GetAsyncKeyState(VK_SCROLL) & 0x0001) != 0)
+    {
+        result |= KeyToggle::kScrollLock;
+    }
+    return result;
 }
 
 KeyboardStateTracker::KeyboardStateTracker(bool capsLock, bool numLock, bool scrollLock) noexcept
@@ -140,9 +188,9 @@ bool KeyboardHook::start(LogWriter& writer)
     }
 
     m_state = KeyboardStateTracker(
-        (GetKeyState(VK_CAPITAL) & 0x0001) != 0,
-        (GetKeyState(VK_NUMLOCK) & 0x0001) != 0,
-        (GetKeyState(VK_SCROLL) & 0x0001) != 0);
+        (GetAsyncKeyState(VK_CAPITAL) & 0x0001) != 0,
+        (GetAsyncKeyState(VK_NUMLOCK) & 0x0001) != 0,
+        (GetAsyncKeyState(VK_SCROLL) & 0x0001) != 0);
     m_writer = &writer;
 
     HHOOK hook = SetWindowsHookExW(WH_KEYBOARD_LL, &KeyboardHook::hookProc, GetModuleHandleW(nullptr), 0);
@@ -229,8 +277,11 @@ void KeyboardHook::handleKeyEvent(WPARAM wParam, const KBDLLHOOKSTRUCT& data) no
     const DWORD foregroundThread = GetWindowThreadProcessId(foreground, nullptr);
     const HKL layout = GetKeyboardLayout(foregroundThread);
     event.hkl = reinterpret_cast<std::uintptr_t>(layout);
-    event.modifiers = m_state.modifiers();
-    event.toggles = m_state.toggles();
+
+    // Синхронизация с ОС: потерянный/перехваченный keyup или внешнее переключение
+    // не должны приводить к «залипанию» Shift/Ctrl/Alt/Win и CapsLock/NumLock/ScrollLock.
+    event.modifiers = getSystemModifiers();
+    event.toggles = getSystemToggles();
 
     m_writer->postEvent(event);
 }

@@ -105,7 +105,10 @@ TEST(KeyConverterTests, Should_IgnoreShortcutCombinations_WhenModifiersUsed)
     EXPECT_EQ(classifyKey(makeKeyEvent(VK_TAB, KeyModifier::kAlt)), KeyClass::Ignore);
     EXPECT_EQ(classifyKey(makeKeyEvent('D', KeyModifier::kWin)), KeyClass::Ignore);
     EXPECT_EQ(classifyKey(makeKeyEvent(VK_RETURN, KeyModifier::kCtrl)), KeyClass::Ignore);
-    EXPECT_EQ(classifyKey(makeKeyEvent(VK_RETURN, KeyModifier::kShift)), KeyClass::Ignore);
+    EXPECT_EQ(classifyKey(makeKeyEvent(VK_RETURN, KeyModifier::kAlt)), KeyClass::Ignore);
+    EXPECT_EQ(classifyKey(makeKeyEvent(VK_RETURN, KeyModifier::kWin)), KeyClass::Ignore);
+    EXPECT_EQ(classifyKey(makeKeyEvent(VK_RETURN, KeyModifier::kShift | KeyModifier::kCtrl)), KeyClass::Ignore);
+    EXPECT_EQ(classifyKey(makeKeyEvent(VK_RETURN, KeyModifier::kShift | KeyModifier::kAlt)), KeyClass::Ignore);
     EXPECT_EQ(classifyKey(makeKeyEvent(VK_TAB, KeyModifier::kCtrl)), KeyClass::Ignore);
     EXPECT_EQ(classifyKey(makeKeyEvent(VK_TAB, KeyModifier::kShift)), KeyClass::Ignore);
     EXPECT_EQ(classifyKey(makeKeyEvent(VK_LEFT, KeyModifier::kShift)), KeyClass::Ignore);
@@ -117,6 +120,19 @@ TEST(KeyConverterTests, Should_IgnoreShortcutCombinations_WhenModifiersUsed)
     EXPECT_EQ(classifyKey(makeKeyEvent(VK_NEXT, KeyModifier::kShift)), KeyClass::Ignore);
     EXPECT_EQ(classifyKey(makeKeyEvent('A', KeyModifier::kAlt)), KeyClass::Ignore);
     EXPECT_EQ(classifyKey(makeKeyEvent('A', KeyModifier::kCtrl)), KeyClass::Ignore);
+}
+
+// Shift+Enter трактуется как Enter; Shift+Tab и остальные Shift-комбинации остаются служебными.
+TEST(KeyConverterTests, Should_TreatShiftEnterAsEnter_WhenShiftHeld)
+{
+    EXPECT_EQ(classifyKey(makeKeyEvent(VK_RETURN, KeyModifier::kShift)), KeyClass::Enter);
+    EXPECT_EQ(classifyKey(makeKeyEvent(VK_TAB, KeyModifier::kShift)), KeyClass::Ignore);
+    EXPECT_EQ(
+        classifyKey(makeKeyEvent('A', KeyModifier::kCtrl | KeyModifier::kShift)),
+        KeyClass::Ignore);
+    EXPECT_EQ(
+        classifyKey(makeKeyEvent('A', KeyModifier::kAlt | KeyModifier::kShift)),
+        KeyClass::Ignore);
 }
 
 // Ctrl+Alt является кандидатом AltGr только для печатаемых клавиш; служебные клавиши игнорируются.

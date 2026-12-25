@@ -36,14 +36,16 @@ public:
     void onText(std::wstring_view text, const LocalTime& wallTime, std::uint64_t monotonicMs);
 
     /// @brief Добавляет перевод строки (клавиша Enter, событие с данными).
+    /// @note Не открывает блок и игнорируется при неактивном/пустом блоке;
+    ///       подряд идущие переводы строк схлопываются в один.
     void onEnter(const LocalTime& wallTime, std::uint64_t monotonicMs);
 
     /// @brief Добавляет табуляцию (клавиша Tab, событие с данными).
     void onTab(const LocalTime& wallTime, std::uint64_t monotonicMs);
 
     /// @brief Добавляет разделитель (навигационная клавиша/клик мыши).
-    /// @note Учитывается только при активном блоке; серия разделителей схлопывается
-    ///       в один перевод строки; сбрасывает таймер 5 секунд.
+    /// @note Учитывается только при активном непустом блоке; серия разделителей
+    ///       и переводов строк схлопывается в один; сбрасывает таймер 5 секунд.
     void onSeparator(const LocalTime& wallTime, std::uint64_t monotonicMs);
 
     /// @brief Удаляет последний символ активного блока (исправление свитчера раскладки).
@@ -74,10 +76,10 @@ public:
 private:
     void expireIfNeeded(std::uint64_t monotonicMs);
     void beginOrContinueBlock(const LocalTime& wallTime, std::uint64_t monotonicMs);
+    void appendLineBreak(std::uint64_t monotonicMs);
 
     std::uint64_t m_idleTimeoutMs = 5000;
     bool m_isBlockOpen = false;
-    bool m_lastEventWasSeparator = false;
     LocalTime m_blockStartTime;
     std::uint64_t m_lastDataMs = 0;
     BlockBuffer m_buffer;
