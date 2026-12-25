@@ -1,16 +1,41 @@
 # T-025-manual-test-fixes — Лог выполнения
 
 ## Состояние
-в работе
+исправления внесены, сборка и тесты зелёные; требуется ручная перепроверка Alex (раздел 1 и служебные комбинации)
 
 ## Контроль
-[ ] Тесты пройдены
-[ ] Критерии готовности выполнены
-[ ] Коммит: `<hash>`
-[ ] `doc/file_structure.md` обновлён (если добавлялись новые файлы)
+[x] Тесты пройдены (116/116, Debug и Release)
+[x] Критерии готовности выполнены (код/тесты; ручная перепроверка — в рамках общего чек-листа)
+[x] Коммит: `e7519ef`
+[x] `doc/file_structure.md` обновлён
 Проверил: -
 
 ## Примечания
-
+- `KeyConverter::classifyKey`: `Shift+Enter` теперь `Enter`; `Shift+Tab`, `Ctrl+Alt+Enter`, `Shift+Ctrl/Alt+Enter`, `Win+Enter` и прочие служебные комбинации — `Ignore`; добавлены тесты.
+- `WriterCore`:
+  - Enter и разделитель используют общий `appendLineBreak()`: не открывают блок и игнорируются при неактивном или пустом блоке; если последний символ блока уже `\n`, повторный перевод строки не добавляется (схлопывание подряд идущих Enter/разделителей); первый учтённый перевод строки обновляет таймер.
+  - `flushActiveBlock()` обрезает ведущие и концевые `\n`; блок из одних переводов строк не пишется.
+  - Удалён флаг `m_lastEventWasSeparator` (заменён проверкой последнего символа буфера).
+  - Обновлены/добавлены тесты `WriterCoreTests`: схлопывание, Enter без текста, обрезка краёв, блок только из `\n` не пишется.
+- «Залипание» Shift/CapsLock: анализ кода показал, что `KeyboardHook` брал модификаторы/тоглы только из `KeyboardStateTracker`; при потерянном/перехваченном другим хуком keyup (или устаревшем начальном `GetKeyState` в потоке без клавиатурных сообщений) состояние оставалось нажатым. Исправление: добавлены `getSystemModifiers()`/`getSystemToggles()` на основе `GetAsyncKeyState`; `KeyboardHook::handleKeyEvent` и `MouseHook::handleMouseEvent` берут модификаторы/тоглы из ОС на каждом событии; начальное состояние трекера в `KeyboardHook::start` — через `GetAsyncKeyState`. `MouseHook::start` сохраняет прежнюю сигнатуру (параметр `state` не используется).
+- `doc/Requirements.md` §4 обновлён: `Shift+Enter` = `Enter`; правило переводов строк (без пустых блоков, схлопывание, обрезка ведущих/концевых `\n`).
+- Проверка всех служебных комбинаций: расширены unit-тесты (`KeyConverterTests.Should_TreatShiftEnterAsEnter_WhenShiftHeld`, дополнен `Should_IgnoreShortcutCombinations_WhenModifiersUsed`); ручная проверка раздела 4 — в общем чек-листе.
+- AltGr: раскладки с AltGr в системе нет — ручной пункт 1.7 не применим.
+- Контроль внешнего изменения/удаления файла лога вынесен в `T-026-log-file-control` (P3, очередь).
 
 ## Журнал
+2026-12-25 14:55, сессия 1
+Сделано: исправлены Shift+Enter, обработка переводов строк/пустых блоков, синхронизация модификаторов и тоглов с ОС; обновлён `doc/Requirements.md` §4; добавлены/обновлены unit-тесты; созданы задачи T-025/T-026.
+Команды:
+`scripts/build.bat Debug` → `EXIT=0` (предупреждений /W4 нет)
+`scripts/test.bat Debug` → `EXIT=0` (116/116 тестов)
+`scripts/build.bat Release` → `EXIT=0`
+`scripts/test.bat Release` → `EXIT=0` (116/116 тестов)
+`utils/briefmaker/!briefs.bat` → обработано 32, ошибок 0
+Файлы:
+изменены: `src/KeyConverter.cpp`, `src/KeyboardHook.h`, `src/KeyboardHook.cpp`, `src/MouseHook.h`, `src/MouseHook.cpp`, `src/WriterCore.h`, `src/WriterCore.cpp`, `tests/KeyConverter_test.cpp`, `tests/WriterCore_test.cpp`, `doc/Requirements.md`, `tasks/!TODO.md`, `tasks/T-025-manual-test-fixes.md`, `tasks/T-025-manual-test-fixes-log.md`, `doc/file_structure.md`, `doc/file_structure.txt`
+созданы: `tasks/T-025-manual-test-fixes.md`, `tasks/T-025-manual-test-fixes-log.md`, `tasks/T-026-log-file-control.md`, `tasks/T-026-log-file-control-log.md`
+Решения: переводы строк схлопываются и обрезаются по краям; Shift+Enter = Enter; модификаторы/тоглы читаются из ОС через `GetAsyncKeyState`; внешний контроль файла лога — отдельная задача T-026.
+Отступления от ТЗ: нет (ТЗ §4 обновлено по согласованию с Alex).
+Открытые вопросы: ручная перепроверка Alex (раздел 1, служебные комбинации, CapsLock/Shift в разных приложениях).
+Предложение следующего шага: перепроверить ручные тесты раздела 1 и продолжить чек-лист.
