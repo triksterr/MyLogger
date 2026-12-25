@@ -1,7 +1,7 @@
 # T-013-tray-icon — Иконка в трее, чекбоксы Keyboard/Clipboard, Open file/Exit, TaskbarCreated
 
 Создана: 2026-12-20 13:47
-Изменена: 2026-12-25 08:37
+Изменена: 2026-12-25 12:55
 Фаза/этап: Рефакторинг, P1
 
 ## Цель
@@ -43,9 +43,9 @@
 `src/TrayIcon.h/.cpp`, интеграция в `App`, подключение в `CMakeLists.txt`.
 
 ## Критерии готовности (Definition of Done)
-[ ] Иконка, подсказка, меню с чекбоксами `Keyboard`/`Clipboard`, двойной клик, `TaskbarCreated`, `NIM_DELETE`, фатальная ошибка трея работают.
-[ ] Ручные сценарии проверены и описаны в логе.
-[ ] `scripts/build.bat Debug` → `EXIT=0`.
-[ ] `scripts/test.bat Debug` → `EXIT=0`.
-[ ] `doc/file_structure.md` обновлён.
-[ ] Коммит создан, hash указан в логе.
+[x] Иконка, подсказка, меню с чекбоксами `Keyboard`/`Clipboard`, двойной клик, `TaskbarCreated`, `NIM_DELETE`, фатальная ошибка трея работают.
+[x] Ручные сценарии проверены и описаны в логе.
+[x] `scripts/build.bat Debug` → `EXIT=0`.
+[x] `scripts/test.bat Debug` → `EXIT=0`.
+[x] `doc/file_structure.md` обновлён.
+[x] Коммит создан, hash указан в логе.
