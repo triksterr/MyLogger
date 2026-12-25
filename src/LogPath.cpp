@@ -19,14 +19,11 @@ constexpr wchar_t kLogFileSuffix[] = L"_keylog.txt";
 /// @brief Освобождает строку, выделенную SHGetKnownFolderPath, через CoTaskMemFree.
 struct CoTaskMemDeleter
 {
-    /// @brief Освобождает память, если указатель не пуст.
+    /// @brief Освобождает память (CoTaskMemFree безопасен для nullptr).
     /// @param pointer Указатель на строку, выделенную CoTaskMemAlloc/SHGetKnownFolderPath.
     void operator()(wchar_t* pointer) const noexcept
     {
-        if (pointer != nullptr)
-        {
-            CoTaskMemFree(pointer);
-        }
+        CoTaskMemFree(pointer);
     }
 };
 
