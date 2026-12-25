@@ -1,7 +1,7 @@
 # T-024-caramba-switcher — Лог выполнения
 
 ## Состояние
-проверена Alex, ручной сценарий с Caramba Switcher пройден; ожидает приёмки
+готова; принята Alex; перенесена в архив
 
 ## Контроль
 [x] Тесты пройдены (113/113, Debug и Release)
@@ -48,4 +48,14 @@
 Решения: учёт исправлений Caramba подтверждён на реальном сценарии.
 Отступления от ТЗ: нет.
 Открытые вопросы: нет.
-Предложение следующего шага: принять T-024 и перейти к следующей задаче по реестру (`T-013` закрыта, `T-015-password-protection` / `T-016-open-log-file` и т.д. по очереди реестра).
+Предложение следующего шага: принять T-024 и перейти к следующей задаче по реестру (`T-015-password-protection`).
+
+2026-12-25 13:55, сессия 3
+Сделано: задача принята `[x]` и перенесена в архив (`tasks/old/`); активной назначена `T-015-password-protection` (P2, следующая по реестру).
+Файлы:
+изменены: `tasks/!TODO.md`, `tasks/T-024-caramba-switcher.md`, `tasks/T-024-caramba-switcher-log.md`, `doc/file_structure.md`, `doc/file_structure.txt`
+перемещены: `tasks/T-024-caramba-switcher.md` → `tasks/old/T-024-caramba-switcher.md`, `tasks/T-024-caramba-switcher-log.md` → `tasks/old/T-024-caramba-switcher-log.md`
+Решения: архив без ссылок; активная задача — `T-015-password-protection`.
+Отступления от ТЗ: нет.
+Открытые вопросы: нет.
+Предложение следующего шага: выполнить `T-015-password-protection`.

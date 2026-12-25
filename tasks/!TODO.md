@@ -37,10 +37,10 @@
 
 ---
 
-Активная задача: T-024-caramba-switcher
+Активная задача: T-015-password-protection
 
 ## Реестр
-[ ] T-015-password-protection | P2 | Best-effort защита паролей (ES_PASSWORD, форматы исключения буфера) | зависит: T-010, T-014 | тест: -
+[>] T-015-password-protection | P2 | Best-effort защита паролей (ES_PASSWORD, форматы исключения буфера) | зависит: T-010, T-014 | тест: -
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-015-password-protection.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-015-password-protection.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-015-password-protection-log.md
@@ -65,11 +65,6 @@ file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-019-release-workflow.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-019-release-workflow.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-019-release-workflow-log.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-019-release-workflow-log.md
-[>] T-024-caramba-switcher | P1 | Учёт Caramba Switcher: правки раскладки (Backspace/Delete и синтетический повторный ввод) в LL-хуке | зависит: T-014 | тест: -
-file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-024-caramba-switcher.md
-//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-024-caramba-switcher.md
-file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-024-caramba-switcher-log.md
-//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-024-caramba-switcher-log.md
 
 ## Долгосрочные идеи (P3)
 [ ] T-020-win7-verify | P3 | Проверка работы и сборки на Windows 7 SP1 (ВМ) | зависит: T-019 | тест: - | создана: 2026-12-20
@@ -91,5 +86,6 @@ T-011-resources | P1 | Ресурсы приложения: манифест com
 T-012-app-lifecycle | P1 | WinMain, скрытое окно, single instance, TaskDialog, жизненный цикл | выполнена: 2026-12-25
 T-013-tray-icon | P1 | Иконка в трее, чекбоксы Keyboard/Clipboard, Open file/Exit, двойной клик, TaskbarCreated | выполнена: 2026-12-25
 T-014-integrate-pipeline | P1 | Интеграция пайплайна: хук → очередь → писатель → лог; буфер → очередь | выполнена: 2026-12-25
+T-024-caramba-switcher | P1 | Учёт Caramba Switcher: правки раскладки (Backspace/Delete и синтетический повторный ввод) в LL-хуке | выполнена: 2026-12-25
 T-023-pvs-fixes | P2 | Исправление замечаний PVS-Studio по собственному коду (V565, V809, V802, V1048) | выполнена: 2026-12-25
 

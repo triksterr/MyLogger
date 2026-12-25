@@ -93,8 +93,6 @@ C:/Users/Alex/Documents/prog/mylogger
 |   |   T-021-installer-autostart.md
 |   |   T-022-log-backup-pair-log.md
 |   |   T-022-log-backup-pair.md
-|   |   T-024-caramba-switcher-log.md
-|   |   T-024-caramba-switcher.md
 |   |   _log-template.md							# [RO]
 |   |   _task-template.md							# [RO]
 |   |   _todo-template.md							# [RO]
@@ -130,6 +128,8 @@ C:/Users/Alex/Documents/prog/mylogger
 |           T-014-integrate-pipeline.md
 |           T-023-pvs-fixes-log.md
 |           T-023-pvs-fixes.md
+|           T-024-caramba-switcher-log.md
+|           T-024-caramba-switcher.md
 |           
 +---tests											# ** Тесты
 |       BlockBuffer_test.cpp

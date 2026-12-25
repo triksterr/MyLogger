@@ -18,11 +18,11 @@ C:.
 |   |   
 |   \---mylogger
 |       +---FileContentIndex
-|       |       03b53a23-e885-4fe2-af58-4292882e41d9.vsidx
-|       |       4d7114da-36f4-4baf-9c00-48002d2b635a.vsidx
-|       |       6a90f698-190b-4d40-97c1-ab48aea5b5f5.vsidx
-|       |       843ff9df-ed9e-4a05-9221-1c7fb52d994a.vsidx
-|       |       c85e61b3-fcc3-4fe0-9834-0ac1d962a680.vsidx
+|       |       11396181-d7c7-4c49-9155-1d438010f6ec.vsidx
+|       |       5588b98e-8417-4af3-9857-8a9aacfa300c.vsidx
+|       |       72973e0e-e3b8-444a-a497-f6382733b31c.vsidx
+|       |       a11d900b-24f4-4008-b8b3-a14d8d764e8b.vsidx
+|       |       cf4f56f5-effb-4c17-acf0-e2b5d86f07a3.vsidx
 |       |       
 |       \---v17
 |           |   Browse.VC.db
@@ -1136,8 +1136,6 @@ C:.
 |   |   T-021-installer-autostart.md
 |   |   T-022-log-backup-pair-log.md
 |   |   T-022-log-backup-pair.md
-|   |   T-024-caramba-switcher-log.md
-|   |   T-024-caramba-switcher.md
 |   |   _log-template.md
 |   |   _task-template.md
 |   |   _todo-template.md
@@ -1173,6 +1171,8 @@ C:.
 |           T-014-integrate-pipeline.md
 |           T-023-pvs-fixes-log.md
 |           T-023-pvs-fixes.md
+|           T-024-caramba-switcher-log.md
+|           T-024-caramba-switcher.md
 |           
 +---tests
 |       BlockBuffer_test.cpp
