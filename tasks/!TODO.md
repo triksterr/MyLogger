@@ -40,7 +40,7 @@
 Активная задача: T-010-clipboard-monitor
 
 ## Реестр
-[>] T-010-clipboard-monitor | P1 | Событийный монитор буфера обмена и дедупликация последних 10 блоков (Unicode/CF_TEXT/файлы) | зависит: - | тест: -
+[?] T-010-clipboard-monitor | P1 | Событийный монитор буфера обмена и дедупликация последних 10 блоков (Unicode/CF_TEXT/файлы) | зависит: - | тест: +
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-010-clipboard-monitor.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-010-clipboard-monitor.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-010-clipboard-monitor-log.md
