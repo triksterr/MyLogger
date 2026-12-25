@@ -12,6 +12,7 @@ C:/Users/Alex/Documents/prog/mylogger
 |   AGENTS.md									# [RO]
 |   CMakeLists.txt
 |   CMakePresets.json
+|   prj_path.bat
 |   README.md									# Стандартное описание проекта
 |   
 +---doc											# ** Текущая проектная документация
@@ -48,8 +49,6 @@ C:/Users/Alex/Documents/prog/mylogger
 +---tasks										# ** Система управления задачами
 |   |   !TODO.md
 |   |   README.md								# [RO]
-|   |   T-004-log-file-log.md
-|   |   T-004-log-file.md
 |   |   T-005-event-queue-log.md
 |   |   T-005-event-queue.md
 |   |   T-006-writer-core-log.md
@@ -97,6 +96,8 @@ C:/Users/Alex/Documents/prog/mylogger
 |           T-002-log-formatter.md
 |           T-003-log-path-log.md
 |           T-003-log-path.md
+|           T-004-log-file-log.md
+|           T-004-log-file.md
 |           
 +---tests											# ** Тесты
 |       BlockBuffer_test.cpp

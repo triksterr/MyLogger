@@ -37,15 +37,10 @@
 
 ---
 
-Активная задача: T-004-log-file
+Активная задача: T-005-event-queue
 
 ## Реестр
-[?] T-004-log-file | P1 | Файловый писатель лога (append, шапка, BOM, flush) | зависит: T-002, T-003 | тест: +
-file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-004-log-file.md
-//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-004-log-file.md
-file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-004-log-file-log.md
-//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-004-log-file-log.md
-[ ] T-005-event-queue | P1 | Неблокирующая SPSC-очередь событий | зависит: - | тест: -
+[>] T-005-event-queue | P1 | Неблокирующая SPSC-очередь событий | зависит: - | тест: -
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-005-event-queue.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-005-event-queue.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-005-event-queue-log.md
@@ -130,4 +125,5 @@ file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-019-release-workflow-log.md
 T-001-block-buffer | P1 | Буфер текстового блока (BlockBuffer) и unit-тесты | выполнена: 2026-12-20
 T-002-log-formatter | P1 | Форматирование лога, временные метки и UTF-8/CRLF/BOM | выполнена: 2026-12-20
 T-003-log-path | P1 | Путь к файлу лога и санитизация имени пользователя | выполнена: 2026-12-20
+T-004-log-file | P1 | Файловый писатель лога (append, шапка, BOM, flush) | выполнена: 2026-12-20
 

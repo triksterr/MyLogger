@@ -6,6 +6,7 @@ C:.
 |   AGENTS.md
 |   CMakeLists.txt
 |   CMakePresets.json
+|   prj_path.bat
 |   README.md
 |   
 +---.vs
@@ -16,11 +17,9 @@ C:.
 |   |   
 |   \---mylogger
 |       +---FileContentIndex
-|       |       28ea0d7d-fa24-415d-81d4-dd47198433a7.vsidx
-|       |       3dafc00e-22a2-4595-99e1-aac489febf85.vsidx
-|       |       4b03346d-59a3-4b83-b30b-459e9c24b0c6.vsidx
-|       |       884a1286-17e6-470d-9053-18b09e6ec4c4.vsidx
-|       |       8f9184e9-f2f0-423c-955c-d047dc4263bb.vsidx
+|       |       2cdab805-c576-45af-b151-afafcd187521.vsidx
+|       |       51d78b9b-a5fb-4462-be9b-be85e34a8127.vsidx
+|       |       c394e2f9-c36f-4e50-bc5d-79a391fe5b93.vsidx
 |       |       
 |       \---v17
 |           |   Browse.VC.db
@@ -28,41 +27,18 @@ C:.
 |           |   Browse.VC.db-wal
 |           |   DocumentLayout.backup.json
 |           |   DocumentLayout.json
+|           |   Solution.VC.db
 |           |   
 |           +---ipch
 |           |   \---AutoPCH
-|           |       +---10932bf78213ac95
-|           |       |       UTF8_TEST.ipch
+|           |       +---230bafca35f5ea17
+|           |       |       GTEST-ALL.ipch
 |           |       |       
-|           |       +---43d2efe1848305b0
-|           |       |       LOGFORMATTER.ipch
+|           |       +---765d3b61c0a5f1f4
+|           |       |       LOGFILE_TEST.ipch
 |           |       |       
-|           |       +---48ac85f1c56947d7
-|           |       |       UTF8.ipch
-|           |       |       
-|           |       +---6085e64b4c6112ff
-|           |       |       SMOKE_TEST.ipch
-|           |       |       
-|           |       +---9d9d30270bc6281b
-|           |       |       LOGPATH_TEST.ipch
-|           |       |       
-|           |       +---9fda9f091acd5bf2
-|           |       |       MYLOGGER.ipch
-|           |       |       
-|           |       +---a25f54819ceafa6d
-|           |       |       BLOCKBUFFER_TEST.ipch
-|           |       |       
-|           |       +---b855556f4a4eafae
-|           |       |       MYLOGGER.ipch
-|           |       |       
-|           |       +---b8ac62d93c3d148f
-|           |       |       SMOKE_TEST.ipch
-|           |       |       
-|           |       +---ecfe0c2260e045c9
-|           |       |       BLOCKBUFFER.ipch
-|           |       |       
-|           |       \---f135fc96f0e47214
-|           |               LOGFORMATTER_TEST.ipch
+|           |       \---b855556f4a4eafae
+|           |               MYLOGGER.ipch
 |           |               
 |           \---TestStore
 |               \---0
@@ -101,7 +77,7 @@ C:.
 |   |           \---reply
 |   |                   cache-v2-5f925aa2aae66ca91369.json
 |   |                   cmakeFiles-v1-97946db6898b4e518616.json
-|   |                   codemodel-v2-77bce2fbafd2e02ecf7a.json
+|   |                   codemodel-v2-409429214dba1d537464.json
 |   |                   directory-.-Debug-d0094a50bb2071803777.json
 |   |                   directory-.-MinSizeRel-d0094a50bb2071803777.json
 |   |                   directory-.-Release-d0094a50bb2071803777.json
@@ -114,27 +90,27 @@ C:.
 |   |                   directory-_deps.googletest-build.googletest-MinSizeRel-2d593bbcceb5e12e57be.json
 |   |                   directory-_deps.googletest-build.googletest-Release-2d593bbcceb5e12e57be.json
 |   |                   directory-_deps.googletest-build.googletest-RelWithDebInfo-2d593bbcceb5e12e57be.json
-|   |                   index-2026-12-20T13-40-51-0508.json
-|   |                   target-ALL_BUILD-Debug-687675dbf3669a1e2e86.json
-|   |                   target-ALL_BUILD-Debug-7e8b9d5f843c672d8f64.json
-|   |                   target-ALL_BUILD-Debug-daffa2078e97907071ac.json
-|   |                   target-ALL_BUILD-MinSizeRel-687675dbf3669a1e2e86.json
-|   |                   target-ALL_BUILD-MinSizeRel-7e8b9d5f843c672d8f64.json
-|   |                   target-ALL_BUILD-MinSizeRel-daffa2078e97907071ac.json
-|   |                   target-ALL_BUILD-Release-687675dbf3669a1e2e86.json
-|   |                   target-ALL_BUILD-Release-7e8b9d5f843c672d8f64.json
-|   |                   target-ALL_BUILD-Release-daffa2078e97907071ac.json
-|   |                   target-ALL_BUILD-RelWithDebInfo-687675dbf3669a1e2e86.json
-|   |                   target-ALL_BUILD-RelWithDebInfo-7e8b9d5f843c672d8f64.json
-|   |                   target-ALL_BUILD-RelWithDebInfo-daffa2078e97907071ac.json
+|   |                   index-2026-12-25T01-38-54-0557.json
+|   |                   target-ALL_BUILD-Debug-58b72b1e8840ac671441.json
+|   |                   target-ALL_BUILD-Debug-9fa54896336bcf9a26dc.json
+|   |                   target-ALL_BUILD-Debug-d77c46eb5fe788d7c260.json
+|   |                   target-ALL_BUILD-MinSizeRel-58b72b1e8840ac671441.json
+|   |                   target-ALL_BUILD-MinSizeRel-9fa54896336bcf9a26dc.json
+|   |                   target-ALL_BUILD-MinSizeRel-d77c46eb5fe788d7c260.json
+|   |                   target-ALL_BUILD-Release-58b72b1e8840ac671441.json
+|   |                   target-ALL_BUILD-Release-9fa54896336bcf9a26dc.json
+|   |                   target-ALL_BUILD-Release-d77c46eb5fe788d7c260.json
+|   |                   target-ALL_BUILD-RelWithDebInfo-58b72b1e8840ac671441.json
+|   |                   target-ALL_BUILD-RelWithDebInfo-9fa54896336bcf9a26dc.json
+|   |                   target-ALL_BUILD-RelWithDebInfo-d77c46eb5fe788d7c260.json
 |   |                   target-gtest-Debug-22f3dae613c7be1beafc.json
 |   |                   target-gtest-MinSizeRel-cc72824c62dc71875e8a.json
 |   |                   target-gtest-Release-a82034d26b37f5e9142c.json
 |   |                   target-gtest-RelWithDebInfo-f31c125a1106a311d2fa.json
-|   |                   target-gtest_main-Debug-415b27c790d3f6e897aa.json
-|   |                   target-gtest_main-MinSizeRel-bdadcf8c9609b3859501.json
-|   |                   target-gtest_main-Release-0e5cfaa84af16509ef07.json
-|   |                   target-gtest_main-RelWithDebInfo-7de1dc28c1561a8ed927.json
+|   |                   target-gtest_main-Debug-36ea7aa781a9f7813342.json
+|   |                   target-gtest_main-MinSizeRel-350e75d4b2df42549ff6.json
+|   |                   target-gtest_main-Release-d0f7833aec9a0741eacd.json
+|   |                   target-gtest_main-RelWithDebInfo-2820507c6712f51da61d.json
 |   |                   target-MyLogger-Debug-a2b8aa25af500ae9e68a.json
 |   |                   target-MyLogger-MinSizeRel-7137ca204d08211f194e.json
 |   |                   target-MyLogger-Release-14d7aed3abf5725d68e2.json
@@ -143,10 +119,10 @@ C:.
 |   |                   target-MyLoggerCore-MinSizeRel-2e89482560f028cd4484.json
 |   |                   target-MyLoggerCore-Release-a6dbcd256ba8ac171e9a.json
 |   |                   target-MyLoggerCore-RelWithDebInfo-4965c8bd60c2ccb0e84b.json
-|   |                   target-MyLoggerTests-Debug-0f2b260575801fdfd63b.json
-|   |                   target-MyLoggerTests-MinSizeRel-8450b29ac00213e9f338.json
-|   |                   target-MyLoggerTests-Release-da8294bf7323c060e7cf.json
-|   |                   target-MyLoggerTests-RelWithDebInfo-13610e42f4e393e79a38.json
+|   |                   target-MyLoggerTests-Debug-d941aa9a83f89f95198c.json
+|   |                   target-MyLoggerTests-MinSizeRel-74dcf8d61d3612c0fe48.json
+|   |                   target-MyLoggerTests-Release-5075e458f14586cffa69.json
+|   |                   target-MyLoggerTests-RelWithDebInfo-f44f077f2dec5fed0042.json
 |   |                   target-ZERO_CHECK-Debug-1e10e82c916674c0f354.json
 |   |                   target-ZERO_CHECK-MinSizeRel-1e10e82c916674c0f354.json
 |   |                   target-ZERO_CHECK-Release-1e10e82c916674c0f354.json
@@ -987,6 +963,8 @@ C:.
 |   \---code
 |           BlockBuffer.cpp.brief.md
 |           BlockBuffer.h.brief.md
+|           LogFile.cpp.brief.md
+|           LogFile.h.brief.md
 |           LogFormatter.cpp.brief.md
 |           LogFormatter.h.brief.md
 |           LogPath.cpp.brief.md
@@ -1017,8 +995,6 @@ C:.
 +---tasks
 |   |   !TODO.md
 |   |   README.md
-|   |   T-004-log-file-log.md
-|   |   T-004-log-file.md
 |   |   T-005-event-queue-log.md
 |   |   T-005-event-queue.md
 |   |   T-006-writer-core-log.md
@@ -1066,6 +1042,8 @@ C:.
 |           T-002-log-formatter.md
 |           T-003-log-path-log.md
 |           T-003-log-path.md
+|           T-004-log-file-log.md
+|           T-004-log-file.md
 |           
 +---tests
 |       BlockBuffer_test.cpp
