@@ -239,6 +239,7 @@ C:.
 |   |       MyLoggerTests.exe
 |   |       MyLoggerTests.exe.gta.testdurations
 |   |       MyLoggerTests.pdb
+|   |       XMLGoogleTestResults.xml
 |   |       
 |   +---lib
 |   |   +---Debug
@@ -527,6 +528,7 @@ C:.
 |       |       |   +---Debug
 |       |       |   |   |   gtest-all.obj
 |       |       |   |   |   gtest.lib.recipe
+|       |       |   |   |   gtest.log
 |       |       |   |   |   
 |       |       |   |   \---gtest.tlog
 |       |       |   |           CL.command.1.tlog
@@ -563,6 +565,7 @@ C:.
 |       |       \---gtest_main.dir
 |       |           +---Debug
 |       |           |   |   gtest_main.lib.recipe
+|       |           |   |   gtest_main.log
 |       |           |   |   gtest_main.obj
 |       |           |   |   
 |       |           |   \---gtest_main.tlog
@@ -1125,8 +1128,6 @@ C:.
 |   |   T-021-installer-autostart.md
 |   |   T-022-log-backup-pair-log.md
 |   |   T-022-log-backup-pair.md
-|   |   T-023-pvs-fixes-log.md
-|   |   T-023-pvs-fixes.md
 |   |   _log-template.md
 |   |   _task-template.md
 |   |   _todo-template.md
@@ -1156,6 +1157,8 @@ C:.
 |           T-011-resources.md
 |           T-012-app-lifecycle-log.md
 |           T-012-app-lifecycle.md
+|           T-023-pvs-fixes-log.md
+|           T-023-pvs-fixes.md
 |           
 +---tests
 |       BlockBuffer_test.cpp
