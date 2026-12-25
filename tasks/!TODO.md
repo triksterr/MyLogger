@@ -37,15 +37,10 @@
 
 ---
 
-Активная задача: T-005-event-queue
+Активная задача: T-006-writer-core
 
 ## Реестр
-[?] T-005-event-queue | P1 | Неблокирующая SPSC-очередь событий | зависит: - | тест: +
-file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-005-event-queue.md
-//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-005-event-queue.md
-file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-005-event-queue-log.md
-//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-005-event-queue-log.md
-[ ] T-006-writer-core | P1 | Логика блоков писателя (5 с, Enter/Tab, разделители новых строк) | зависит: T-001, T-002 | тест: -
+[>] T-006-writer-core | P1 | Логика блоков писателя (5 с, Enter/Tab, разделители новых строк) | зависит: T-001, T-002 | тест: -
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-006-writer-core.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-006-writer-core.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-006-writer-core-log.md
@@ -126,4 +121,5 @@ T-001-block-buffer | P1 | Буфер текстового блока (BlockBuffe
 T-002-log-formatter | P1 | Форматирование лога, временные метки и UTF-8/CRLF/BOM | выполнена: 2026-12-20
 T-003-log-path | P1 | Путь к файлу лога и санитизация имени пользователя | выполнена: 2026-12-20
 T-004-log-file | P1 | Файловый писатель лога (append, шапка, BOM, flush) | выполнена: 2026-12-20
+T-005-event-queue | P1 | Неблокирующая SPSC-очередь событий | выполнена: 2026-12-20
 
