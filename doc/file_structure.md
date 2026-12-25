@@ -37,6 +37,8 @@ C:/Users/Alex/Documents/prog/mylogger
 |       BlockBuffer.cpp
 |       BlockBuffer.h
 |       EventQueue.h
+|       KeyConverter.cpp
+|       KeyConverter.h
 |       LogFile.cpp
 |       LogFile.h
 |       LogFormatter.cpp
@@ -107,6 +109,7 @@ C:/Users/Alex/Documents/prog/mylogger
 +---tests											# ** Тесты
 |       BlockBuffer_test.cpp
 |       EventQueue_test.cpp
+|       KeyConverter_test.cpp
 |       LogFile_test.cpp
 |       LogFormatter_test.cpp
 |       LogPath_test.cpp
