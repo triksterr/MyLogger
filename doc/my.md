@@ -112,7 +112,6 @@ file://C:\Users\Alex\Documents\prog\mylogger\src\mylogger.cpp
 
 
 
-
 ---
 ---
 

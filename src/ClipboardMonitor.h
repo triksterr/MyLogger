@@ -55,8 +55,8 @@ public:
     std::size_t size() const noexcept;
 
 private:
-    std::size_t m_maxEntries = 10;      ///< Максимальное число запоминаемых блоков.
-    std::deque<std::wstring> m_recent;  ///< Последние принятые блоки (нормализованные).
+    std::size_t m_maxEntries = 10;      // Максимальное число запоминаемых блоков.
+    std::deque<std::wstring> m_recent;  // Последние принятые блоки (нормализованные).
 };
 
 /// @brief Событийный монитор буфера обмена на AddClipboardFormatListener.
@@ -93,9 +93,9 @@ private:
     /// @return true, если событие поставлено в очередь писателя.
     bool processClipboardChange();
 
-    LogWriter& m_writer;          ///< Поток-писатель (не владеет).
-    HWND m_window = nullptr;      ///< Скрытое окно-владелец слушателя.
-    bool m_isListening = false;   ///< Признак активного слушателя.
-    ClipboardDeduplicator m_dedup; ///< История последних буферных блоков.
+    LogWriter& m_writer;          // Поток-писатель (не владеет).
+    HWND m_window = nullptr;      // Скрытое окно-владелец слушателя.
+    bool m_isListening = false;   // Признак активного слушателя.
+    ClipboardDeduplicator m_dedup; // История последних буферных блоков.
 };
 }
