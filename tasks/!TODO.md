@@ -40,7 +40,7 @@
 Активная задача: T-005-event-queue
 
 ## Реестр
-[>] T-005-event-queue | P1 | Неблокирующая SPSC-очередь событий | зависит: - | тест: -
+[?] T-005-event-queue | P1 | Неблокирующая SPSC-очередь событий | зависит: - | тест: +
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-005-event-queue.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-005-event-queue.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-005-event-queue-log.md
