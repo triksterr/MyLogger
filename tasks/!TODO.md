@@ -40,7 +40,7 @@
 Активная задача: T-013-tray-icon
 
 ## Реестр
-[>] T-013-tray-icon | P1 | Иконка в трее, чекбоксы Keyboard/Clipboard, Open file/Exit, двойной клик, TaskbarCreated | зависит: T-011, T-012 | тест: -
+[?] T-013-tray-icon | P1 | Иконка в трее, чекбоксы Keyboard/Clipboard, Open file/Exit, двойной клик, TaskbarCreated | зависит: T-011, T-012 | тест: +
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-013-tray-icon.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-013-tray-icon.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-013-tray-icon-log.md
