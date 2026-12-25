@@ -40,6 +40,8 @@ C:/Users/Alex/Documents/prog/mylogger
 |       test.bat
 |       
 +---src											# ** Файлы исходного кода
+|       App.cpp
+|       App.h
 |       BlockBuffer.cpp
 |       BlockBuffer.h
 |       ClipboardMonitor.cpp
@@ -60,6 +62,10 @@ C:/Users/Alex/Documents/prog/mylogger
 |       MouseHook.cpp
 |       MouseHook.h
 |       mylogger.cpp
+|       SingleInstance.cpp
+|       SingleInstance.h
+|       StartupDialog.cpp
+|       StartupDialog.h
 |       Utf8.cpp
 |       Utf8.h
 |       WriterCore.cpp
@@ -129,6 +135,7 @@ C:/Users/Alex/Documents/prog/mylogger
 |       LogPath_test.cpp
 |       LogWriter_test.cpp
 |       MouseHook_test.cpp
+|       SingleInstance_test.cpp
 |       smoke_test.cpp
 |       Utf8_test.cpp
 |       WriterCore_test.cpp

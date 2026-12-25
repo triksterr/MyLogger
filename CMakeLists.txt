@@ -26,6 +26,7 @@ add_library(MyLoggerCore STATIC
     src/LogPath.cpp
     src/LogWriter.cpp
     src/MouseHook.cpp
+    src/SingleInstance.cpp
     src/Utf8.cpp
     src/WriterCore.cpp
 )
@@ -44,8 +45,10 @@ if(MSVC)
     target_compile_options(MyLoggerCore PRIVATE /W4 /utf-8 /EHsc)
 endif()
 
-add_executable(MyLogger
+add_executable(MyLogger WIN32
     src/mylogger.cpp
+    src/App.cpp
+    src/StartupDialog.cpp
     resources/app.rc
 )
 
@@ -53,10 +56,12 @@ target_include_directories(MyLogger PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/resources
 )
 
-target_link_libraries(MyLogger PRIVATE MyLoggerCore)
+target_link_libraries(MyLogger PRIVATE MyLoggerCore comctl32)
 
 target_compile_definitions(MyLogger PRIVATE
     MYLOGGER_VERSION="${PROJECT_VERSION}"
+    _WIN32_WINNT=0x0601
+    WINVER=0x0601
 )
 
 if(MSVC)
@@ -94,6 +99,7 @@ if(MYLOGGER_BUILD_TESTS)
         tests/LogPath_test.cpp
         tests/LogWriter_test.cpp
         tests/MouseHook_test.cpp
+        tests/SingleInstance_test.cpp
         tests/Utf8_test.cpp
         tests/WriterCore_test.cpp
     )
