@@ -18,6 +18,7 @@ option(MYLOGGER_BUILD_TESTS "Build unit tests" ON)
 
 add_library(MyLoggerCore STATIC
     src/BlockBuffer.cpp
+    src/ClipboardMonitor.cpp
     src/KeyConverter.cpp
     src/KeyboardHook.cpp
     src/LogFile.cpp
@@ -76,6 +77,7 @@ if(MYLOGGER_BUILD_TESTS)
     add_executable(MyLoggerTests
         tests/smoke_test.cpp
         tests/BlockBuffer_test.cpp
+        tests/ClipboardMonitor_test.cpp
         tests/EventQueue_test.cpp
         tests/KeyConverter_test.cpp
         tests/KeyboardHook_test.cpp

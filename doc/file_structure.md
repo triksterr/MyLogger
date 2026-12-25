@@ -36,6 +36,8 @@ C:/Users/Alex/Documents/prog/mylogger
 +---src											# ** Файлы исходного кода
 |       BlockBuffer.cpp
 |       BlockBuffer.h
+|       ClipboardMonitor.cpp
+|       ClipboardMonitor.h
 |       EventQueue.h
 |       KeyboardHook.cpp
 |       KeyboardHook.h
@@ -112,6 +114,7 @@ C:/Users/Alex/Documents/prog/mylogger
 |           
 +---tests											# ** Тесты
 |       BlockBuffer_test.cpp
+|       ClipboardMonitor_test.cpp
 |       EventQueue_test.cpp
 |       KeyboardHook_test.cpp
 |       KeyConverter_test.cpp

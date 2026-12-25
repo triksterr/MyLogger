@@ -17,9 +17,9 @@ C:.
 |   |   
 |   \---mylogger
 |       +---FileContentIndex
-|       |       465e0907-486e-4375-8bc0-1ea6118d3b43.vsidx
+|       |       36bd0eb5-6aaa-4f19-a720-9d6f67818afc.vsidx
 |       |       66da75e9-2a31-4603-b5f9-1891e020009c.vsidx
-|       |       7ed85a6f-c3d5-4945-ae87-5e04060b6794.vsidx
+|       |       7321942c-bc4a-4243-9304-7e2d3d63c8cf.vsidx
 |       |       d42ae526-b8c0-44aa-9886-c72a1b0f1672.vsidx
 |       |       d4514514-29c5-407b-b2fa-8bb40f824f4e.vsidx
 |       |       
@@ -91,7 +91,7 @@ C:.
 |   |           \---reply
 |   |                   cache-v2-5f925aa2aae66ca91369.json
 |   |                   cmakeFiles-v1-97946db6898b4e518616.json
-|   |                   codemodel-v2-3862a271fc4e960d136d.json
+|   |                   codemodel-v2-9fd9a2ed3c777752891e.json
 |   |                   directory-.-Debug-d0094a50bb2071803777.json
 |   |                   directory-.-MinSizeRel-d0094a50bb2071803777.json
 |   |                   directory-.-Release-d0094a50bb2071803777.json
@@ -104,19 +104,19 @@ C:.
 |   |                   directory-_deps.googletest-build.googletest-MinSizeRel-2d593bbcceb5e12e57be.json
 |   |                   directory-_deps.googletest-build.googletest-Release-2d593bbcceb5e12e57be.json
 |   |                   directory-_deps.googletest-build.googletest-RelWithDebInfo-2d593bbcceb5e12e57be.json
-|   |                   index-2026-12-25T07-05-45-0968.json
-|   |                   target-ALL_BUILD-Debug-ab3b6528e0626ca45836.json
-|   |                   target-ALL_BUILD-Debug-ddad7ed36976f0407578.json
-|   |                   target-ALL_BUILD-Debug-f91339d3b935c6ef7d72.json
-|   |                   target-ALL_BUILD-MinSizeRel-ab3b6528e0626ca45836.json
-|   |                   target-ALL_BUILD-MinSizeRel-ddad7ed36976f0407578.json
-|   |                   target-ALL_BUILD-MinSizeRel-f91339d3b935c6ef7d72.json
-|   |                   target-ALL_BUILD-Release-ab3b6528e0626ca45836.json
-|   |                   target-ALL_BUILD-Release-ddad7ed36976f0407578.json
-|   |                   target-ALL_BUILD-Release-f91339d3b935c6ef7d72.json
-|   |                   target-ALL_BUILD-RelWithDebInfo-ab3b6528e0626ca45836.json
-|   |                   target-ALL_BUILD-RelWithDebInfo-ddad7ed36976f0407578.json
-|   |                   target-ALL_BUILD-RelWithDebInfo-f91339d3b935c6ef7d72.json
+|   |                   index-2026-12-25T07-16-52-0657.json
+|   |                   target-ALL_BUILD-Debug-2f86656e25aab4932ab4.json
+|   |                   target-ALL_BUILD-Debug-58b72b1e8840ac671441.json
+|   |                   target-ALL_BUILD-Debug-9fa54896336bcf9a26dc.json
+|   |                   target-ALL_BUILD-MinSizeRel-2f86656e25aab4932ab4.json
+|   |                   target-ALL_BUILD-MinSizeRel-58b72b1e8840ac671441.json
+|   |                   target-ALL_BUILD-MinSizeRel-9fa54896336bcf9a26dc.json
+|   |                   target-ALL_BUILD-Release-2f86656e25aab4932ab4.json
+|   |                   target-ALL_BUILD-Release-58b72b1e8840ac671441.json
+|   |                   target-ALL_BUILD-Release-9fa54896336bcf9a26dc.json
+|   |                   target-ALL_BUILD-RelWithDebInfo-2f86656e25aab4932ab4.json
+|   |                   target-ALL_BUILD-RelWithDebInfo-58b72b1e8840ac671441.json
+|   |                   target-ALL_BUILD-RelWithDebInfo-9fa54896336bcf9a26dc.json
 |   |                   target-gtest-Debug-22f3dae613c7be1beafc.json
 |   |                   target-gtest-MinSizeRel-cc72824c62dc71875e8a.json
 |   |                   target-gtest-Release-a82034d26b37f5e9142c.json
@@ -125,18 +125,18 @@ C:.
 |   |                   target-gtest_main-MinSizeRel-350e75d4b2df42549ff6.json
 |   |                   target-gtest_main-Release-d0f7833aec9a0741eacd.json
 |   |                   target-gtest_main-RelWithDebInfo-2820507c6712f51da61d.json
-|   |                   target-MyLogger-Debug-caa471d4d7ec3458bdc7.json
-|   |                   target-MyLogger-MinSizeRel-d197dff32415a37b8db2.json
-|   |                   target-MyLogger-Release-61b5e04b7430ea92d503.json
-|   |                   target-MyLogger-RelWithDebInfo-8deb4658fa5369341a1d.json
-|   |                   target-MyLoggerCore-Debug-07bc7d15dbe3d9d48676.json
-|   |                   target-MyLoggerCore-MinSizeRel-b3a550131f59c0e9e15e.json
-|   |                   target-MyLoggerCore-Release-97f34060cb30a1766f6f.json
-|   |                   target-MyLoggerCore-RelWithDebInfo-99772e11683c22340a2e.json
-|   |                   target-MyLoggerTests-Debug-d64f28fc6074d15b65e3.json
-|   |                   target-MyLoggerTests-MinSizeRel-4c1bcf1e74e6609ea370.json
-|   |                   target-MyLoggerTests-Release-f003222b2ffb95fb4d0f.json
-|   |                   target-MyLoggerTests-RelWithDebInfo-6b690b12cec223278d5b.json
+|   |                   target-MyLogger-Debug-f56c9302559139f3dca8.json
+|   |                   target-MyLogger-MinSizeRel-ae588604304b55654ec0.json
+|   |                   target-MyLogger-Release-b55eac8dda5fc13a6f5d.json
+|   |                   target-MyLogger-RelWithDebInfo-8f3df967437b97f57902.json
+|   |                   target-MyLoggerCore-Debug-066424bd8acb4d842e75.json
+|   |                   target-MyLoggerCore-MinSizeRel-7882da8d324c51792b4f.json
+|   |                   target-MyLoggerCore-Release-40a27bcebc9a9a3cf819.json
+|   |                   target-MyLoggerCore-RelWithDebInfo-7ec6941a956708be3a47.json
+|   |                   target-MyLoggerTests-Debug-57ff5e94a362731d0c26.json
+|   |                   target-MyLoggerTests-MinSizeRel-967961084f85b7323adc.json
+|   |                   target-MyLoggerTests-Release-ef0de155e393a7929f8b.json
+|   |                   target-MyLoggerTests-RelWithDebInfo-6f4eb42f83eed3906279.json
 |   |                   target-ZERO_CHECK-Debug-1e10e82c916674c0f354.json
 |   |                   target-ZERO_CHECK-MinSizeRel-1e10e82c916674c0f354.json
 |   |                   target-ZERO_CHECK-Release-1e10e82c916674c0f354.json
@@ -296,6 +296,7 @@ C:.
 |   +---MyLoggerCore.dir
 |   |   +---Debug
 |   |   |   |   BlockBuffer.obj
+|   |   |   |   ClipboardMonitor.obj
 |   |   |   |   KeyboardHook.obj
 |   |   |   |   KeyConverter.obj
 |   |   |   |   LogFile.obj
@@ -322,6 +323,7 @@ C:.
 |   |   |           
 |   |   \---Release
 |   |       |   BlockBuffer.obj
+|   |       |   ClipboardMonitor.obj
 |   |       |   KeyboardHook.obj
 |   |       |   KeyConverter.obj
 |   |       |   LogFile.obj
@@ -351,6 +353,7 @@ C:.
 |   +---MyLoggerTests.dir
 |   |   +---Debug
 |   |   |   |   BlockBuffer_test.obj
+|   |   |   |   ClipboardMonitor_test.obj
 |   |   |   |   EventQueue_test.obj
 |   |   |   |   KeyboardHook_test.obj
 |   |   |   |   KeyConverter_test.obj
@@ -382,6 +385,7 @@ C:.
 |   |   |           
 |   |   \---Release
 |   |       |   BlockBuffer_test.obj
+|   |       |   ClipboardMonitor_test.obj
 |   |       |   EventQueue_test.obj
 |   |       |   KeyboardHook_test.obj
 |   |       |   KeyConverter_test.obj
@@ -1031,6 +1035,8 @@ C:.
 +---src
 |       BlockBuffer.cpp
 |       BlockBuffer.h
+|       ClipboardMonitor.cpp
+|       ClipboardMonitor.h
 |       EventQueue.h
 |       KeyboardHook.cpp
 |       KeyboardHook.h
@@ -1107,6 +1113,7 @@ C:.
 |           
 +---tests
 |       BlockBuffer_test.cpp
+|       ClipboardMonitor_test.cpp
 |       EventQueue_test.cpp
 |       KeyboardHook_test.cpp
 |       KeyConverter_test.cpp
