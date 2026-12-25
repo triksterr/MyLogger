@@ -40,7 +40,7 @@
 Активная задача: T-006-writer-core
 
 ## Реестр
-[>] T-006-writer-core | P1 | Логика блоков писателя (5 с, Enter/Tab, разделители новых строк) | зависит: T-001, T-002 | тест: -
+[?] T-006-writer-core | P1 | Логика блоков писателя (5 с, Enter/Tab, разделители новых строк) | зависит: T-001, T-002 | тест: +
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-006-writer-core.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-006-writer-core.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-006-writer-core-log.md
