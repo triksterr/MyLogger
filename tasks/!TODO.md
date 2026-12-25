@@ -75,7 +75,7 @@ file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-019-release-workflow.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-019-release-workflow.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-019-release-workflow-log.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-019-release-workflow-log.md
-[>] T-023-pvs-fixes | P2 | Исправление замечаний PVS-Studio по собственному коду (V565, V809, V802, V1048) | зависит: T-012 | тест: -
+[?] T-023-pvs-fixes | P2 | Исправление замечаний PVS-Studio по собственному коду (V565, V809, V802, V1048) | зависит: T-012 | тест: +
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-023-pvs-fixes.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-023-pvs-fixes.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-023-pvs-fixes-log.md
