@@ -1,7 +1,7 @@
 # T-023-pvs-fixes — Исправление замечаний PVS-Studio по собственному коду
 
 Создана: 2026-12-25 12:36
-Изменена: 2026-12-25 12:36
+Изменена: 2026-12-25 12:37
 Фаза/этап: Рефакторинг, P2
 
 ## Цель
@@ -43,8 +43,8 @@ Coding_rules §7: Проверять результаты WinAPI-вызовов 
 Исправления в `src/LogWriter.cpp`, `src/LogWriter.h`, `src/LogPath.cpp`, `src/SingleInstance.cpp`, `src/KeyboardHook.cpp`, `tests/KeyConverter_test.cpp`, `tests/LogWriter_test.cpp`.
 
 ## Критерии готовности (Definition of Done)
-[ ] V565, V809, V802, V1048 в собственном коде исправлены; файлы GoogleTest не изменялись.
-[ ] `sizeof(WriterEvent) == 72` подтверждён `static_assert` в тесте.
-[ ] `scripts/build.bat Debug` → `EXIT=0`, `scripts/test.bat Debug` → `EXIT=0` (107/107).
-[ ] `scripts/build.bat Release` → `EXIT=0`, `scripts/test.bat Release` → `EXIT=0` (107/107).
-[ ] Коммит создан, hash указан в логе.
+[x] V565, V809, V802, V1048 в собственном коде исправлены; файлы GoogleTest не изменялись.
+[x] `sizeof(WriterEvent) == 72` подтверждён `static_assert` в тесте.
+[x] `scripts/build.bat Debug` → `EXIT=0`, `scripts/test.bat Debug` → `EXIT=0` (107/107).
+[x] `scripts/build.bat Release` → `EXIT=0`, `scripts/test.bat Release` → `EXIT=0` (107/107).
+[x] Коммит создан, hash указан в логе.
