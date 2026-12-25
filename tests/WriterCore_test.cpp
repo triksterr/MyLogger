@@ -204,6 +204,27 @@ TEST(WriterCoreTests, Should_IgnoreEmptyClipboard_When_OnClipboardEmpty)
     EXPECT_EQ(blocks[0].textUtf8, "text");
 }
 
+// onBackspace удаляет последние символы активного блока (исправление свитчера раскладки).
+TEST(WriterCoreTests, Should_RemoveLastChars_When_BackspaceBeforeCorrection)
+{
+    WriterCore core;
+
+    core.onBackspace(500);
+    EXPECT_FALSE(core.hasActiveBlock());
+
+    core.onText(L"ghb", kWall1, 1000);
+    core.onBackspace(1100);
+    core.onBackspace(1200);
+    core.onBackspace(1300);
+    core.onText(L"При", kWall1, 1400);
+    core.flushActiveBlock();
+
+    const auto blocks = core.takeCompletedBlocks();
+    ASSERT_EQ(blocks.size(), 1u);
+    EXPECT_EQ(blocks[0].textUtf8, "При");
+    EXPECT_EQ(blocks[0].timestamp.hour, kWall1.hour);
+}
+
 // flushActiveBlock закрывает активный блок один раз; takeCompletedBlocks очищает список.
 TEST(WriterCoreTests, Should_FlushOnce_When_FlushActiveBlockCalledTwice)
 {

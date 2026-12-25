@@ -25,6 +25,28 @@ void BlockBuffer::appendTab()
     m_text.push_back(L'\t');
 }
 
+bool BlockBuffer::removeLastChar()
+{
+    if (m_text.empty())
+    {
+        return false;
+    }
+
+    const wchar_t last = m_text.back();
+    m_text.pop_back();
+
+    // Если удалён младший суррогат, удаляем и предшествующий старший суррогат.
+    if (last >= 0xDC00 && last <= 0xDFFF && !m_text.empty())
+    {
+        const wchar_t previous = m_text.back();
+        if (previous >= 0xD800 && previous <= 0xDBFF)
+        {
+            m_text.pop_back();
+        }
+    }
+    return true;
+}
+
 void BlockBuffer::clear()
 {
     m_text.clear();

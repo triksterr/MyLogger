@@ -172,6 +172,31 @@ TEST(KeyConverterTests, Should_IgnoreCtrlC_WhenTranslated)
     EXPECT_TRUE(translation.text.empty());
 }
 
+// Инъектированные Backspace и VK_PACKET — исправления свитчера; прочая синтетика и физический Backspace игнорируются.
+TEST(KeyConverterTests, Should_ClassifyLayoutSwitcherCorrections_When_Injected)
+{
+    const KeyConverter converter;
+
+    WriterEvent injectedBackspace = makeKeyEvent(VK_BACK);
+    injectedBackspace.flags = LLKHF_INJECTED;
+    EXPECT_EQ(classifyKey(injectedBackspace), KeyClass::Backspace);
+    EXPECT_EQ(converter.translate(injectedBackspace).action, KeyAction::Backspace);
+
+    EXPECT_EQ(classifyKey(makeKeyEvent(VK_BACK)), KeyClass::Ignore);
+
+    WriterEvent injectedPacket = makeKeyEvent(VK_PACKET);
+    injectedPacket.flags = LLKHF_INJECTED;
+    injectedPacket.scanCode = L'П';
+    EXPECT_EQ(classifyKey(injectedPacket), KeyClass::Printable);
+    const KeyTranslation packetTranslation = converter.translate(injectedPacket);
+    EXPECT_EQ(packetTranslation.action, KeyAction::Text);
+    EXPECT_EQ(packetTranslation.text, L"П");
+
+    WriterEvent injectedLetter = makeKeyEvent('A');
+    injectedLetter.flags = LLKHF_INJECTED;
+    EXPECT_EQ(classifyKey(injectedLetter), KeyClass::Ignore);
+}
+
 // Печатаемая клавиша на текущей раскладке преобразуется ToUnicodeEx в непустой печатаемый текст.
 TEST(KeyConverterTests, Should_TranslatePrintableKey_WhenCurrentLayoutUsed)
 {

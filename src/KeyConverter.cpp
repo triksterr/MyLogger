@@ -8,6 +8,10 @@
 
 #include <windows.h>
 
+#ifndef LLKHF_INJECTED
+#define LLKHF_INJECTED 0x00000010
+#endif
+
 namespace mylogger
 {
 namespace
@@ -106,6 +110,18 @@ KeyTranslation translatePrintable(const WriterEvent& event)
 {
     KeyTranslation result;
 
+    // Инъектированный Unicode-символ свитчера раскладки (KEYEVENTF_UNICODE): scanCode содержит символ.
+    if (static_cast<UINT>(event.vkCode) == VK_PACKET)
+    {
+        const wchar_t ch = static_cast<wchar_t>(event.scanCode & 0xFFFFu);
+        if (ch >= 0x20 && ch != 0x7F)
+        {
+            result.action = KeyAction::Text;
+            result.text.assign(1, ch);
+        }
+        return result;
+    }
+
     BYTE keyState[256] = {};
     buildKeyboardState(event, keyState);
 
@@ -166,6 +182,22 @@ KeyClass classifyKey(const WriterEvent& event)
         return KeyClass::Ignore;
     }
 
+    // Инъектированные события: учитываем только исправления свитчеров раскладки
+    // (Backspace и Unicode-символы VK_PACKET), остальная синтетика игнорируется.
+    if ((event.flags & LLKHF_INJECTED) != 0)
+    {
+        const UINT vk = static_cast<UINT>(event.vkCode);
+        if (vk == VK_BACK)
+        {
+            return KeyClass::Backspace;
+        }
+        if (vk == VK_PACKET)
+        {
+            return KeyClass::Printable;
+        }
+        return KeyClass::Ignore;
+    }
+
     const std::uint32_t modifiers = event.modifiers & KeyModifier::kMask;
     if ((modifiers & KeyModifier::kWin) != 0)
     {
@@ -222,6 +254,9 @@ KeyTranslation KeyConverter::translate(const WriterEvent& event) const
         return result;
     case KeyClass::Separator:
         result.action = KeyAction::Separator;
+        return result;
+    case KeyClass::Backspace:
+        result.action = KeyAction::Backspace;
         return result;
     case KeyClass::Printable:
         return translatePrintable(event);

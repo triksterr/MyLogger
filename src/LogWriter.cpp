@@ -310,6 +310,9 @@ bool LogWriter::processEvent(const WriterEvent& event)
     case KeyAction::Separator:
         m_core.onSeparator(event.wallTime, event.monotonicMs);
         break;
+    case KeyAction::Backspace:
+        m_core.onBackspace(event.monotonicMs);
+        break;
     case KeyAction::Ignore:
     default:
         break;

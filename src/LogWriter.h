@@ -51,7 +51,8 @@ enum class KeyAction : std::uint8_t
     Text,
     Enter,
     Tab,
-    Separator
+    Separator,
+    Backspace
 };
 
 /// @brief Результат преобразования сырого события (текст или действие).

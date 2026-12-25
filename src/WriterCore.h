@@ -46,6 +46,11 @@ public:
     ///       в один перевод строки; сбрасывает таймер 5 секунд.
     void onSeparator(const LocalTime& wallTime, std::uint64_t monotonicMs);
 
+    /// @brief Удаляет последний символ активного блока (исправление свитчера раскладки).
+    /// @param monotonicMs Монотонное время события, мс.
+    /// @note При отсутствии активного блока или пустом буфере игнорируется.
+    void onBackspace(std::uint64_t monotonicMs);
+
     /// @brief Добавляет блок буфера обмена (непустой текст).
     /// @note Текущий текстовый блок принудительно закрывается; блок буфера всегда отдельный.
     void onClipboard(std::wstring_view text, const LocalTime& wallTime, std::uint64_t monotonicMs);

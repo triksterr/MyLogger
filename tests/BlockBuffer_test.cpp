@@ -95,6 +95,30 @@ TEST(BlockBufferTests, Should_AppendWholeString_When_StringAdded)
     EXPECT_EQ(buffer.getText(), L"Hello, мир!");
 }
 
+// removeLastChar удаляет последний символ; на пустом буфере возвращает false.
+TEST(BlockBufferTests, Should_RemoveLastChar_When_BufferNotEmpty)
+{
+    BlockBuffer buffer;
+
+    EXPECT_FALSE(buffer.removeLastChar());
+    buffer.append(L"abc");
+    EXPECT_TRUE(buffer.removeLastChar());
+    EXPECT_EQ(buffer.getText(), L"ab");
+    buffer.clear();
+    EXPECT_FALSE(buffer.removeLastChar());
+}
+
+// removeLastChar удаляет суррогатную пару (не-BMP символ) целиком.
+TEST(BlockBufferTests, Should_RemoveSurrogatePair_When_LastCharNonBmp)
+{
+    BlockBuffer buffer;
+    buffer.append(L"A");
+    buffer.append(L"\U0001F600");
+
+    EXPECT_TRUE(buffer.removeLastChar());
+    EXPECT_EQ(buffer.getText(), L"A");
+}
+
 // clear() очищает накопленный текст, после чего буфер снова пуст.
 TEST(BlockBufferTests, Should_ClearText_When_ClearCalled)
 {

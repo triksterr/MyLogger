@@ -103,6 +103,12 @@ KeyTranslation translateTestKey(const WriterEvent& event)
         return KeyTranslation{KeyAction::Text, L"C"};
     case 5:
         return KeyTranslation{KeyAction::Text, L"D"};
+    case 10:
+        return KeyTranslation{KeyAction::Text, L"При"};
+    case 11:
+        return KeyTranslation{KeyAction::Text, L"вет"};
+    case 100:
+        return KeyTranslation{KeyAction::Backspace, L""};
     case 13:
         return KeyTranslation{KeyAction::Enter, L""};
     case 14:
@@ -210,6 +216,29 @@ TEST(LogWriterTests, Should_FlushActiveBlockImmediately_When_FlushRequested)
     }, std::chrono::milliseconds(2000)));
 
     writer.stop();
+    EXPECT_EQ(readAllBytes(file.path()), expected);
+}
+
+// Исправление свитчера раскладки: Backspace удаляет ранее набранные символы, новый текст дописывается.
+TEST(LogWriterTests, Should_ApplyLayoutSwitcherCorrections_When_BackspaceAndTextPosted)
+{
+    TempFile file;
+    LogWriter writer(translateTestKey);
+
+    ASSERT_EQ(writer.start(file.path(), "1.0.0", kCreatedAt), LogWriterStatus::Success);
+    ASSERT_TRUE(writer.postEvent(makeKey(2, kEventTime, 1000)));
+    ASSERT_TRUE(writer.postEvent(makeKey(3, kEventTime, 1100)));
+    ASSERT_TRUE(writer.postEvent(makeKey(4, kEventTime, 1200)));
+    ASSERT_TRUE(writer.postEvent(makeKey(100, kEventTime, 1300)));
+    ASSERT_TRUE(writer.postEvent(makeKey(100, kEventTime, 1400)));
+    ASSERT_TRUE(writer.postEvent(makeKey(100, kEventTime, 1500)));
+    ASSERT_TRUE(writer.postEvent(makeKey(10, kEventTime, 1600)));
+    ASSERT_TRUE(writer.postEvent(makeKey(11, kEventTime, 1700)));
+
+    writer.stop();
+
+    const std::string expected = std::string(kUtf8Bom) + kHeader
+        + "25.12.2026 11:00:05\r\nПривет\r\n\r\n";
     EXPECT_EQ(readAllBytes(file.path()), expected);
 }
 

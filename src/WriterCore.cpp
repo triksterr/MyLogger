@@ -63,6 +63,21 @@ void WriterCore::onSeparator(const LocalTime& wallTime, std::uint64_t monotonicM
     m_lastDataMs = monotonicMs;
 }
 
+void WriterCore::onBackspace(std::uint64_t monotonicMs)
+{
+    expireIfNeeded(monotonicMs);
+    if (!m_isBlockOpen)
+    {
+        return;
+    }
+
+    if (m_buffer.removeLastChar())
+    {
+        m_lastDataMs = monotonicMs;
+        m_lastEventWasSeparator = false;
+    }
+}
+
 void WriterCore::onClipboard(std::wstring_view text, const LocalTime& wallTime, std::uint64_t monotonicMs)
 {
     (void)monotonicMs;

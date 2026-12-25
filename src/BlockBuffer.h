@@ -9,7 +9,8 @@ namespace mylogger
 {
 /// @brief Буфер текста текущего блока ввода.
 /// @note Хранит текст в UTF-16; перевод строки — `\n`, табуляция — `\t`.
-///       Backspace и Del в API отсутствуют: эти клавиши игнорируются по требованиям.
+///       Физические Backspace/Del игнорируются; removeLastChar применяется для
+///       исправлений автоматического переключения раскладки (Caramba Switcher и т.п.).
 class BlockBuffer
 {
 public:
@@ -26,6 +27,10 @@ public:
 
     /// @brief Добавляет символ табуляции (клавиша Tab).
     void appendTab();
+
+    /// @brief Удаляет последний Unicode-символ (с учётом суррогатной пары) из конца буфера.
+    /// @return true, если символ удалён; false, если буфер пуст.
+    bool removeLastChar();
 
     /// @brief Очищает буфер.
     void clear();

@@ -199,15 +199,23 @@ void KeyboardHook::handleKeyEvent(WPARAM wParam, const KBDLLHOOKSTRUCT& data) no
         return;
     }
 
-    if ((data.flags & (LLKHF_INJECTED | LLKHF_LOWER_IL_INJECTED)) != 0)
+    const bool isInjected = (data.flags & (LLKHF_INJECTED | LLKHF_LOWER_IL_INJECTED)) != 0;
+    if (isInjected)
     {
-        return;
+        // Учитываем только исправления свитчеров раскладки: инъектированные Backspace
+        // и Unicode-символы (VK_PACKET); состояние клавиатуры они не меняют.
+        if (!isDown || m_writer == nullptr || (data.vkCode != VK_BACK && data.vkCode != VK_PACKET))
+        {
+            return;
+        }
     }
-
-    m_state.update(data.vkCode, isDown);
-    if (!isDown || m_writer == nullptr)
+    else
     {
-        return;
+        m_state.update(data.vkCode, isDown);
+        if (!isDown || m_writer == nullptr)
+        {
+            return;
+        }
     }
 
     WriterEvent event;
