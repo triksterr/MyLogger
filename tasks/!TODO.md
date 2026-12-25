@@ -50,7 +50,7 @@ file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-005-event-queue.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-005-event-queue.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-005-event-queue-log.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-005-event-queue-log.md
-[ ] T-006-writer-core | P1 | Логика блоков писателя (5 с по событиям с данными, Enter/Tab) | зависит: T-001, T-002 | тест: -
+[ ] T-006-writer-core | P1 | Логика блоков писателя (5 с, Enter/Tab, разделители новых строк) | зависит: T-001, T-002 | тест: -
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-006-writer-core.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-006-writer-core.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-006-writer-core-log.md
@@ -60,17 +60,17 @@ file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-007-writer-thread.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-007-writer-thread.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-007-writer-thread-log.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-007-writer-thread-log.md
-[ ] T-008-key-converter | P1 | Конвертер клавиш в печатаемый текст (раскладка, AltGr, dead keys) | зависит: - | тест: -
+[ ] T-008-key-converter | P1 | Конвертер клавиш в печатаемый текст и разделители (раскладка, AltGr, dead keys, служебные комбинации) | зависит: - | тест: -
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-008-key-converter.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-008-key-converter.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-008-key-converter-log.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-008-key-converter-log.md
-[ ] T-009-keyboard-hook | P1 | Минимальный LL-хук: POD-события в очередь, состояние клавиатуры | зависит: T-005, T-008 | тест: -
+[ ] T-009-keyboard-hook | P1 | Минимальные LL-хуки клавиатуры и мыши: POD-события в очередь, состояние клавиатуры | зависит: T-005, T-008 | тест: -
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-009-keyboard-hook.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-009-keyboard-hook.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-009-keyboard-hook-log.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-009-keyboard-hook-log.md
-[ ] T-010-clipboard-monitor | P1 | Событийный монитор буфера обмена (Unicode/CF_TEXT/файлы) | зависит: - | тест: -
+[ ] T-010-clipboard-monitor | P1 | Событийный монитор буфера обмена и дедупликация последних 10 блоков (Unicode/CF_TEXT/файлы) | зависит: - | тест: -
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-010-clipboard-monitor.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-010-clipboard-monitor.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-010-clipboard-monitor-log.md
@@ -85,7 +85,7 @@ file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-012-app-lifecycle.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-012-app-lifecycle.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-012-app-lifecycle-log.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-012-app-lifecycle-log.md
-[ ] T-013-tray-icon | P1 | Иконка в трее, меню Open file/Exit, двойной клик, TaskbarCreated | зависит: T-011, T-012 | тест: -
+[ ] T-013-tray-icon | P1 | Иконка в трее, чекбоксы Keyboard/Clipboard, Open file/Exit, двойной клик, TaskbarCreated | зависит: T-011, T-012 | тест: -
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-013-tray-icon.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-013-tray-icon.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-013-tray-icon-log.md
