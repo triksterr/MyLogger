@@ -74,8 +74,6 @@ C:/Users/Alex/Documents/prog/mylogger
 +---tasks										# ** Система управления задачами
 |   |   !TODO.md
 |   |   README.md								# [RO]
-|   |   T-012-app-lifecycle-log.md
-|   |   T-012-app-lifecycle.md
 |   |   T-013-tray-icon-log.md
 |   |   T-013-tray-icon.md
 |   |   T-014-integrate-pipeline-log.md
@@ -96,6 +94,8 @@ C:/Users/Alex/Documents/prog/mylogger
 |   |   T-021-installer-autostart.md
 |   |   T-022-log-backup-pair-log.md
 |   |   T-022-log-backup-pair.md
+|   |   T-023-pvs-fixes-log.md
+|   |   T-023-pvs-fixes.md
 |   |   _log-template.md							# [RO]
 |   |   _task-template.md							# [RO]
 |   |   _todo-template.md							# [RO]
@@ -123,6 +123,8 @@ C:/Users/Alex/Documents/prog/mylogger
 |           T-010-clipboard-monitor.md
 |           T-011-resources-log.md
 |           T-011-resources.md
+|           T-012-app-lifecycle-log.md
+|           T-012-app-lifecycle.md
 |           
 +---tests											# ** Тесты
 |       BlockBuffer_test.cpp

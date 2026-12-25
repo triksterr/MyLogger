@@ -37,14 +37,9 @@
 
 ---
 
-Активная задача: T-012-app-lifecycle
+Активная задача: T-023-pvs-fixes
 
 ## Реестр
-[?] T-012-app-lifecycle | P1 | WinMain, скрытое окно, single instance, TaskDialog, жизненный цикл | зависит: T-011 | тест: +
-file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-012-app-lifecycle.md
-//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-012-app-lifecycle.md
-file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-012-app-lifecycle-log.md
-//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-012-app-lifecycle-log.md
 [ ] T-013-tray-icon | P1 | Иконка в трее, чекбоксы Keyboard/Clipboard, Open file/Exit, двойной клик, TaskbarCreated | зависит: T-011, T-012 | тест: -
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-013-tray-icon.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-013-tray-icon.md
@@ -80,6 +75,11 @@ file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-019-release-workflow.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-019-release-workflow.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-019-release-workflow-log.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-019-release-workflow-log.md
+[>] T-023-pvs-fixes | P2 | Исправление замечаний PVS-Studio по собственному коду (V565, V809, V802, V1048) | зависит: T-012 | тест: -
+file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-023-pvs-fixes.md
+//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-023-pvs-fixes.md
+file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-023-pvs-fixes-log.md
+//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-023-pvs-fixes-log.md
 
 ## Долгосрочные идеи (P3)
 [ ] T-020-win7-verify | P3 | Проверка работы и сборки на Windows 7 SP1 (ВМ) | зависит: T-019 | тест: - | создана: 2026-12-20
@@ -98,4 +98,5 @@ T-008-key-converter | P1 | Конвертер клавиш в печатаемы
 T-009-keyboard-hook | P1 | Минимальные LL-хуки клавиатуры и мыши: POD-события в очередь, состояние клавиатуры | выполнена: 2026-12-25
 T-010-clipboard-monitor | P1 | Событийный монитор буфера обмена и дедупликация последних 10 блоков (Unicode/CF_TEXT/файлы) | выполнена: 2026-12-25
 T-011-resources | P1 | Ресурсы приложения: манифест comctl32 v6, версия 1.0.0, иконка-заглушка | выполнена: 2026-12-25
+T-012-app-lifecycle | P1 | WinMain, скрытое окно, single instance, TaskDialog, жизненный цикл | выполнена: 2026-12-25
 

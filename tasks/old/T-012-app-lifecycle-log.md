@@ -1,7 +1,7 @@
 # T-012-app-lifecycle — Лог выполнения
 
 ## Состояние
-реализация завершена, сборка и тесты зелёные; ожидает проверки Alex
+готова; принята Alex; перенесена в архив
 
 ## Контроль
 [x] Приложение собирается как Windows GUI executable (`WIN32`).
@@ -13,7 +13,7 @@
 [x] `scripts/test.bat Release` → `EXIT=0` (107/107).
 [x] Коммит: `7b9fa3a`
 [x] `doc/file_structure.md` обновлён
-Проверил: -
+Проверил: Alex (2026-12-25)
 
 ## Примечания
 - `SingleInstance`: локальный мьютекс `Local\MyLogger` (`makeMutexName` добавляет префикс `Local\`, явный `Local\`/`Global\` сохраняется); статусы `Acquired`/`AlreadyRunning`/`Failed` с кодом ошибки; вторая копия тихо завершается с кодом 0; ошибка создания мьютекса — фатальная ошибка.
@@ -46,3 +46,14 @@ GUI-проверка Release-exe (PowerShell/user32) → все сценарии
 Отступления от ТЗ: нет.
 Открытые вопросы: нет.
 Предложение следующего шага: после проверки Alex перейти к `T-013-tray-icon`.
+
+2026-12-25 12:36, сессия 2
+Сделано: ревью Alex пройдено (включая проверку PVS-Studio); задача принята `[x]` и перенесена в архив (`tasks/old/`). По замечаниям PVS-Studio создана отдельная задача `T-023-pvs-fixes`.
+Файлы:
+изменены: `tasks/!TODO.md`, `tasks/T-012-app-lifecycle.md`, `tasks/T-012-app-lifecycle-log.md`, `doc/file_structure.md`, `doc/file_structure.txt`
+перемещены: `tasks/T-012-app-lifecycle.md` → `tasks/old/T-012-app-lifecycle.md`, `tasks/T-012-app-lifecycle-log.md` → `tasks/old/T-012-app-lifecycle-log.md`
+созданы: `tasks/T-023-pvs-fixes.md`, `tasks/T-023-pvs-fixes-log.md`
+Решения: замечания PVS по стороннему GoogleTest игнорируются; наши обрабатываются в `T-023-pvs-fixes`.
+Отступления от ТЗ: нет.
+Открытые вопросы: нет.
+Предложение следующего шага: выполнить `T-023-pvs-fixes`.

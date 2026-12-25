@@ -18,21 +18,22 @@ C:.
 |   \---mylogger
 |       +---FileContentIndex
 |       |       1dce2b84-5331-4969-beb6-b60286ec4ecd.vsidx
-|       |       3943ba1f-1772-44c3-ba67-648179971d38.vsidx
+|       |       2ad8bd0e-5ef5-4241-b282-aa2093ea4ac2.vsidx
 |       |       47dee528-05b4-478a-86fe-6cf9554d9666.vsidx
+|       |       8464cfe3-2203-4b23-b594-597217577da2.vsidx
 |       |       8f7e6458-ca86-4136-954d-a1c4b4fec4af.vsidx
-|       |       d27db986-ec3d-4813-8972-5340308207d9.vsidx
 |       |       
 |       \---v17
 |           |   Browse.VC.db
-|           |   Browse.VC.db-shm
-|           |   Browse.VC.db-wal
 |           |   DocumentLayout.backup.json
 |           |   DocumentLayout.json
 |           |   Solution.VC.db
 |           |   
 |           +---ipch
 |           |   \---AutoPCH
+|           |       +---12cd686e6e473255
+|           |       |       APP.ipch
+|           |       |       
 |           |       +---174647cc01249e6b
 |           |       |       LOGWRITER.ipch
 |           |       |       
@@ -1027,6 +1028,8 @@ C:.
 |   |   TS.md
 |   |   
 |   \---code
+|           App.cpp.brief.md
+|           App.h.brief.md
 |           BlockBuffer.cpp.brief.md
 |           BlockBuffer.h.brief.md
 |           ClipboardMonitor.cpp.brief.md
@@ -1047,6 +1050,10 @@ C:.
 |           MouseHook.cpp.brief.md
 |           MouseHook.h.brief.md
 |           mylogger.cpp.brief.md
+|           SingleInstance.cpp.brief.md
+|           SingleInstance.h.brief.md
+|           StartupDialog.cpp.brief.md
+|           StartupDialog.h.brief.md
 |           Utf8.cpp.brief.md
 |           Utf8.h.brief.md
 |           WriterCore.cpp.brief.md
@@ -1098,8 +1105,6 @@ C:.
 +---tasks
 |   |   !TODO.md
 |   |   README.md
-|   |   T-012-app-lifecycle-log.md
-|   |   T-012-app-lifecycle.md
 |   |   T-013-tray-icon-log.md
 |   |   T-013-tray-icon.md
 |   |   T-014-integrate-pipeline-log.md
@@ -1120,6 +1125,8 @@ C:.
 |   |   T-021-installer-autostart.md
 |   |   T-022-log-backup-pair-log.md
 |   |   T-022-log-backup-pair.md
+|   |   T-023-pvs-fixes-log.md
+|   |   T-023-pvs-fixes.md
 |   |   _log-template.md
 |   |   _task-template.md
 |   |   _todo-template.md
@@ -1147,6 +1154,8 @@ C:.
 |           T-010-clipboard-monitor.md
 |           T-011-resources-log.md
 |           T-011-resources.md
+|           T-012-app-lifecycle-log.md
+|           T-012-app-lifecycle.md
 |           
 +---tests
 |       BlockBuffer_test.cpp
