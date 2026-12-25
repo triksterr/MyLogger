@@ -6,7 +6,7 @@
 ## Контроль
 [x] Тесты пройдены (107/107, Debug и Release)
 [x] Критерии готовности выполнены
-[x] Коммит: `35d5d10`
+[x] Коммит: `35d5d10` (основной), `e3fbc8d` (V809 Intermodular)
 [x] `doc/file_structure.md` обновлён (не требовался: новые файлы не добавлялись)
 Проверил: -
 
@@ -17,6 +17,7 @@
 - V1048: удалены присваивания значений, совпадающих с инициализаторами по умолчанию: `src/LogPath.cpp` (`result.status = Success`), `src/SingleInstance.cpp` (два `Acquired`), `src/KeyboardHook.cpp` (`event.type = Key`), `tests/KeyConverter_test.cpp`, `tests/LogWriter_test.cpp`.
 - Сообщения PVS-Studio по стороннему GoogleTest (`gtest-*`) и V002/V690/V730/V783/V813/V814/V815/V823/V824/V832/V835 не трогались.
 - Поведение приложения не изменилось; все существующие 107 тестов зелёные; предупреждений `/W4` при сборке нет.
+- Повторный прогон PVS-Studio в режиме Intermodular (2026-12-25): по собственному коду осталось только V809 `src/LogPath.cpp:26` — `if (pointer != nullptr)` в `CoTaskMemDeleter` избыточна, так как `CoTaskMemFree(nullptr)` безопасна; проверка удалена, осталось `CoTaskMemFree(pointer)`. Остальные сообщения Intermodular — сторонний GoogleTest (`MyLoggerTests`, `gtest-*`: V002, V690, V730, V783, V813, V814, V815, V823, V824, V832, V835), игнорируются.
 
 ## Журнал
 2026-12-25 12:37, сессия 1
@@ -33,3 +34,17 @@
 Отступления от ТЗ: нет.
 Открытые вопросы: нет.
 Предложение следующего шага: после проверки Alex вернуться к очереди задач (`T-013-tray-icon`).
+
+2026-12-25 12:48, сессия 2
+Сделано: по результатам PVS-Studio Intermodular исправлено единственное замечание по собственному коду — V809 `src/LogPath.cpp` (`CoTaskMemDeleter`: удалена избыточная проверка `pointer != nullptr`, `CoTaskMemFree` безопасен для `nullptr`); остальные сообщения — сторонний GoogleTest.
+Команды:
+`scripts/build.bat Debug` → `EXIT=0`
+`scripts/test.bat Debug` → `EXIT=0` (107/107 тестов)
+`scripts/build.bat Release` → `EXIT=0`
+`scripts/test.bat Release` → `EXIT=0` (107/107 тестов)
+Файлы:
+изменены: `src/LogPath.cpp`, `tasks/T-023-pvs-fixes-log.md`
+Решения: `CoTaskMemFree` вызывается без предварительной проверки указателя.
+Отступления от ТЗ: нет.
+Открытые вопросы: нет.
+Предложение следующего шага: принять T-023 после повторной проверки PVS-Studio; затем `T-013-tray-icon`.
