@@ -98,7 +98,7 @@ C:.
 |   |           \---reply
 |   |                   cache-v2-e82f4a20a65711179b47.json
 |   |                   cmakeFiles-v1-97946db6898b4e518616.json
-|   |                   codemodel-v2-30441220159c132c9a5d.json
+|   |                   codemodel-v2-780c8bd76c43c559cbee.json
 |   |                   directory-.-Debug-d0094a50bb2071803777.json
 |   |                   directory-.-MinSizeRel-d0094a50bb2071803777.json
 |   |                   directory-.-Release-d0094a50bb2071803777.json
@@ -111,39 +111,39 @@ C:.
 |   |                   directory-_deps.googletest-build.googletest-MinSizeRel-2d593bbcceb5e12e57be.json
 |   |                   directory-_deps.googletest-build.googletest-Release-2d593bbcceb5e12e57be.json
 |   |                   directory-_deps.googletest-build.googletest-RelWithDebInfo-2d593bbcceb5e12e57be.json
-|   |                   index-2026-12-25T09-20-41-0304.json
-|   |                   target-ALL_BUILD-Debug-58b72b1e8840ac671441.json
-|   |                   target-ALL_BUILD-Debug-85afaf60e1fa2693dfc3.json
-|   |                   target-ALL_BUILD-Debug-9fa54896336bcf9a26dc.json
-|   |                   target-ALL_BUILD-MinSizeRel-58b72b1e8840ac671441.json
-|   |                   target-ALL_BUILD-MinSizeRel-85afaf60e1fa2693dfc3.json
-|   |                   target-ALL_BUILD-MinSizeRel-9fa54896336bcf9a26dc.json
-|   |                   target-ALL_BUILD-Release-58b72b1e8840ac671441.json
-|   |                   target-ALL_BUILD-Release-85afaf60e1fa2693dfc3.json
-|   |                   target-ALL_BUILD-Release-9fa54896336bcf9a26dc.json
-|   |                   target-ALL_BUILD-RelWithDebInfo-58b72b1e8840ac671441.json
-|   |                   target-ALL_BUILD-RelWithDebInfo-85afaf60e1fa2693dfc3.json
-|   |                   target-ALL_BUILD-RelWithDebInfo-9fa54896336bcf9a26dc.json
+|   |                   index-2026-12-25T09-53-08-0330.json
+|   |                   target-ALL_BUILD-Debug-08f4508f8ba8267d97cf.json
+|   |                   target-ALL_BUILD-Debug-4e7d21b5eae0c90a4366.json
+|   |                   target-ALL_BUILD-Debug-6caf4b0fa330fce0d92a.json
+|   |                   target-ALL_BUILD-MinSizeRel-08f4508f8ba8267d97cf.json
+|   |                   target-ALL_BUILD-MinSizeRel-4e7d21b5eae0c90a4366.json
+|   |                   target-ALL_BUILD-MinSizeRel-6caf4b0fa330fce0d92a.json
+|   |                   target-ALL_BUILD-Release-08f4508f8ba8267d97cf.json
+|   |                   target-ALL_BUILD-Release-4e7d21b5eae0c90a4366.json
+|   |                   target-ALL_BUILD-Release-6caf4b0fa330fce0d92a.json
+|   |                   target-ALL_BUILD-RelWithDebInfo-08f4508f8ba8267d97cf.json
+|   |                   target-ALL_BUILD-RelWithDebInfo-4e7d21b5eae0c90a4366.json
+|   |                   target-ALL_BUILD-RelWithDebInfo-6caf4b0fa330fce0d92a.json
 |   |                   target-gtest-Debug-22f3dae613c7be1beafc.json
 |   |                   target-gtest-MinSizeRel-cc72824c62dc71875e8a.json
 |   |                   target-gtest-Release-a82034d26b37f5e9142c.json
 |   |                   target-gtest-RelWithDebInfo-f31c125a1106a311d2fa.json
-|   |                   target-gtest_main-Debug-36ea7aa781a9f7813342.json
-|   |                   target-gtest_main-MinSizeRel-350e75d4b2df42549ff6.json
-|   |                   target-gtest_main-Release-d0f7833aec9a0741eacd.json
-|   |                   target-gtest_main-RelWithDebInfo-2820507c6712f51da61d.json
-|   |                   target-MyLogger-Debug-c2acdff61e7f51b47811.json
-|   |                   target-MyLogger-MinSizeRel-75d3a5aae1d2d26f050b.json
-|   |                   target-MyLogger-Release-0571729226efb01c1e35.json
-|   |                   target-MyLogger-RelWithDebInfo-0ff2add8d6fb3679aed4.json
+|   |                   target-gtest_main-Debug-415b27c790d3f6e897aa.json
+|   |                   target-gtest_main-MinSizeRel-bdadcf8c9609b3859501.json
+|   |                   target-gtest_main-Release-0e5cfaa84af16509ef07.json
+|   |                   target-gtest_main-RelWithDebInfo-7de1dc28c1561a8ed927.json
+|   |                   target-MyLogger-Debug-a4e6536f95fa36d95e38.json
+|   |                   target-MyLogger-MinSizeRel-7eb4b7b31b51779067a4.json
+|   |                   target-MyLogger-Release-ebfd5a78ea7bfdd38a16.json
+|   |                   target-MyLogger-RelWithDebInfo-05a9398e68c807630d9f.json
 |   |                   target-MyLoggerCore-Debug-806cf6200b88f53fb054.json
 |   |                   target-MyLoggerCore-MinSizeRel-6c488d69da7f83927d79.json
 |   |                   target-MyLoggerCore-Release-f8dde11d751f2edb5077.json
 |   |                   target-MyLoggerCore-RelWithDebInfo-0a7c0fd8996c6ff12281.json
-|   |                   target-MyLoggerTests-Debug-a24963348ba807e33d1f.json
-|   |                   target-MyLoggerTests-MinSizeRel-0c47f34490baa29245ab.json
-|   |                   target-MyLoggerTests-Release-2aa779114e49432159d2.json
-|   |                   target-MyLoggerTests-RelWithDebInfo-dabd946d7d2b2e5ed6e7.json
+|   |                   target-MyLoggerTests-Debug-9767247b235bfbae905f.json
+|   |                   target-MyLoggerTests-MinSizeRel-54eb7917120ddb305401.json
+|   |                   target-MyLoggerTests-Release-58f41b5dc867ba14c27d.json
+|   |                   target-MyLoggerTests-RelWithDebInfo-7a858c3fcc3374de856f.json
 |   |                   target-ZERO_CHECK-Debug-1e10e82c916674c0f354.json
 |   |                   target-ZERO_CHECK-MinSizeRel-1e10e82c916674c0f354.json
 |   |                   target-ZERO_CHECK-Release-1e10e82c916674c0f354.json
@@ -269,6 +269,7 @@ C:.
 |   |   |   |   MyLogger.ilk
 |   |   |   |   mylogger.obj
 |   |   |   |   StartupDialog.obj
+|   |   |   |   TrayIcon.obj
 |   |   |   |   vc143.pdb
 |   |   |   |   
 |   |   |   \---MyLogger.tlog
@@ -296,6 +297,7 @@ C:.
 |   |       |   mylogger.obj
 |   |       |   MyLogger.vcxproj.FileListAbsolute.txt
 |   |       |   StartupDialog.obj
+|   |       |   TrayIcon.obj
 |   |       |   
 |   |       \---MyLogger.tlog
 |   |               CL.command.1.tlog
@@ -1100,6 +1102,8 @@ C:.
 |       SingleInstance.h
 |       StartupDialog.cpp
 |       StartupDialog.h
+|       TrayIcon.cpp
+|       TrayIcon.h
 |       Utf8.cpp
 |       Utf8.h
 |       WriterCore.cpp

@@ -49,6 +49,7 @@ add_executable(MyLogger WIN32
     src/mylogger.cpp
     src/App.cpp
     src/StartupDialog.cpp
+    src/TrayIcon.cpp
     resources/app.rc
 )
 
@@ -62,6 +63,8 @@ target_compile_definitions(MyLogger PRIVATE
     MYLOGGER_VERSION="${PROJECT_VERSION}"
     _WIN32_WINNT=0x0601
     WINVER=0x0601
+    UNICODE
+    _UNICODE
 )
 
 if(MSVC)

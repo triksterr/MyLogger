@@ -66,6 +66,8 @@ C:/Users/Alex/Documents/prog/mylogger
 |       SingleInstance.h
 |       StartupDialog.cpp
 |       StartupDialog.h
+|       TrayIcon.cpp
+|       TrayIcon.h
 |       Utf8.cpp
 |       Utf8.h
 |       WriterCore.cpp

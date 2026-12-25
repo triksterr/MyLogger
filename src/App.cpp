@@ -4,12 +4,14 @@
 #include "App.h"
 
 #include <string>
+#include <utility>
 
 #include <windows.h>
 
 #include "LogPath.h"
 #include "SingleInstance.h"
 #include "StartupDialog.h"
+#include "TrayIcon.h"
 
 #ifndef MYLOGGER_VERSION
 #define MYLOGGER_VERSION "1.0.0"
@@ -92,13 +94,31 @@ private:
     /// @return true, если окно создано.
     bool createHiddenWindow(std::wstring& errorMessage, unsigned long& errorCode);
 
-    /// @brief Освобождает окно, класс окна и мьютекс (идемпотентно).
+    /// @brief Обрабатывает двойной клик/Open file (заглушка до T-016).
+    void handleOpenFile();
+
+    /// @brief Обрабатывает переключение канала клавиатуры из меню трея.
+    /// @param enabled Новое состояние пункта Keyboard.
+    void handleKeyboardToggled(bool enabled);
+
+    /// @brief Обрабатывает переключение канала буфера обмена из меню трея.
+    /// @param enabled Новое состояние пункта Clipboard.
+    void handleClipboardToggled(bool enabled);
+
+    /// @brief Инициирует штатное завершение приложения.
+    void requestExit();
+
+    /// @brief Освобождает трей, окно, класс окна и мьютекс (идемпотентно).
     void cleanup() noexcept;
 
     HINSTANCE m_instance = nullptr;         // Экземпляр приложения.
     SingleInstance m_singleInstance;        // Защита от второго экземпляра.
     HWND m_window = nullptr;                // Скрытое top-level окно.
+    TrayIcon m_tray;                        // Иконка приложения в трее.
+    UINT m_taskbarCreatedMessage = 0;       // Зарегистрированное сообщение TaskbarCreated.
     bool m_classRegistered = false;         // Класс окна зарегистрирован этим объектом.
+    bool m_keyboardEnabled = true;          // Состояние канала клавиатуры (сессия).
+    bool m_clipboardEnabled = true;         // Состояние канала буфера обмена (сессия).
     int m_exitCode = 0;                     // Код выхода процесса.
 };
 
@@ -176,11 +196,48 @@ bool Application::createHiddenWindow(std::wstring& errorMessage, unsigned long& 
     return true;
 }
 
+void Application::handleOpenFile()
+{
+    // Заглушка до T-016: открытие файла лога в редакторе по умолчанию.
+}
+
+void Application::handleKeyboardToggled(bool enabled)
+{
+    m_keyboardEnabled = enabled;
+    // Логика паузы/возобновления канала клавиатуры — в T-014.
+}
+
+void Application::handleClipboardToggled(bool enabled)
+{
+    m_clipboardEnabled = enabled;
+    // Логика паузы/возобновления канала буфера обмена — в T-014.
+}
+
+void Application::requestExit()
+{
+    if (m_window != nullptr)
+    {
+        PostMessageW(m_window, WM_CLOSE, 0, 0);
+    }
+}
+
 LRESULT Application::handleMessage(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
 {
+    if (m_taskbarCreatedMessage != 0 && msg == m_taskbarCreatedMessage)
+    {
+        // Ошибка повторного добавления иконки не прерывает логирование.
+        m_tray.restore();
+        return 0;
+    }
+
     switch (msg)
     {
+    case kMsgTrayCallback:
+        m_tray.handleCallbackMessage(wParam, lParam);
+        return 0;
+
     case WM_CLOSE:
+        m_tray.remove();
         DestroyWindow(hwnd);
         return 0;
 
@@ -195,6 +252,7 @@ LRESULT Application::handleMessage(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lP
     case WM_ENDSESSION:
         if (wParam != FALSE)
         {
+            m_tray.remove();
             DestroyWindow(hwnd);
         }
         return 0;
@@ -203,6 +261,7 @@ LRESULT Application::handleMessage(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lP
     {
         const unsigned long errorCode = static_cast<unsigned long>(wParam);
         m_exitCode = 1;
+        m_tray.remove();
         showFatalError(L"An error occurred while writing the log file. MyLogger will exit.", errorCode);
         DestroyWindow(hwnd);
         return 0;
@@ -215,6 +274,8 @@ LRESULT Application::handleMessage(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lP
 
 void Application::cleanup() noexcept
 {
+    m_tray.remove();
+
     if (m_window != nullptr)
     {
         DestroyWindow(m_window);
@@ -235,8 +296,7 @@ int Application::run()
     const SingleInstanceResult instanceResult = m_singleInstance.acquire(kMutexName);
     if (instanceResult.status == SingleInstanceStatus::AlreadyRunning)
     {
-        // Вторая копия тихо завершается с кодом 0.
-        return 0;
+        return 0; // Вторая копия тихо завершается с кодом 0.
     }
     if (instanceResult.status == SingleInstanceStatus::Failed)
     {
@@ -270,8 +330,7 @@ int Application::run()
         appVersion());
     if (dialogResult == StartupDialogResult::Exit)
     {
-        // Выход без установки хука и без записи лога.
-        return 0;
+        return 0; // Выход без установки хука и без записи лога.
     }
     if (dialogResult == StartupDialogResult::Failed)
     {
@@ -284,6 +343,32 @@ int Application::run()
     if (!createHiddenWindow(errorMessage, errorCode))
     {
         showFatalError(errorMessage, errorCode);
+        return 1;
+    }
+
+    m_taskbarCreatedMessage = RegisterWindowMessageW(L"TaskbarCreated");
+
+    TrayIconCallbacks trayCallbacks;
+    trayCallbacks.onOpenFile = [this]()
+    {
+        handleOpenFile();
+    };
+    trayCallbacks.onKeyboardToggled = [this](bool enabled)
+    {
+        handleKeyboardToggled(enabled);
+    };
+    trayCallbacks.onClipboardToggled = [this](bool enabled)
+    {
+        handleClipboardToggled(enabled);
+    };
+    trayCallbacks.onExit = [this]()
+    {
+        requestExit();
+    };
+
+    if (!m_tray.add(m_window, m_instance, appTitle(), std::move(trayCallbacks)))
+    {
+        showFatalError(L"Failed to add the tray icon. MyLogger will exit.");
         return 1;
     }
 
