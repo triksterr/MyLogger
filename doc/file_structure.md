@@ -68,8 +68,6 @@ C:/Users/Alex/Documents/prog/mylogger
 +---tasks										# ** Система управления задачами
 |   |   !TODO.md
 |   |   README.md								# [RO]
-|   |   T-011-resources-log.md
-|   |   T-011-resources.md
 |   |   T-012-app-lifecycle-log.md
 |   |   T-012-app-lifecycle.md
 |   |   T-013-tray-icon-log.md
@@ -117,6 +115,8 @@ C:/Users/Alex/Documents/prog/mylogger
 |           T-009-keyboard-hook.md
 |           T-010-clipboard-monitor-log.md
 |           T-010-clipboard-monitor.md
+|           T-011-resources-log.md
+|           T-011-resources.md
 |           
 +---tests											# ** Тесты
 |       BlockBuffer_test.cpp

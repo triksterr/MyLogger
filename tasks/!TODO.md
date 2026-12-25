@@ -37,15 +37,10 @@
 
 ---
 
-Активная задача: T-011-resources
+Активная задача: T-012-app-lifecycle
 
 ## Реестр
-[?] T-011-resources | P1 | Ресурсы приложения: манифест comctl32 v6, версия 1.0.0, иконка-заглушка | зависит: - | тест: +
-file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-011-resources.md
-//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-011-resources.md
-file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-011-resources-log.md
-//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-011-resources-log.md
-[ ] T-012-app-lifecycle | P1 | WinMain, скрытое окно, single instance, TaskDialog, жизненный цикл | зависит: T-011 | тест: -
+[>] T-012-app-lifecycle | P1 | WinMain, скрытое окно, single instance, TaskDialog, жизненный цикл | зависит: T-011 | тест: -
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-012-app-lifecycle.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-012-app-lifecycle.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-012-app-lifecycle-log.md
@@ -102,4 +97,5 @@ T-007-writer-thread | P1 | Поток-писатель и его останов�
 T-008-key-converter | P1 | Конвертер клавиш в печатаемый текст и разделители (раскладка, AltGr, dead keys, служебные комбинации) | выполнена: 2026-12-25
 T-009-keyboard-hook | P1 | Минимальные LL-хуки клавиатуры и мыши: POD-события в очередь, состояние клавиатуры | выполнена: 2026-12-25
 T-010-clipboard-monitor | P1 | Событийный монитор буфера обмена и дедупликация последних 10 блоков (Unicode/CF_TEXT/файлы) | выполнена: 2026-12-25
+T-011-resources | P1 | Ресурсы приложения: манифест comctl32 v6, версия 1.0.0, иконка-заглушка | выполнена: 2026-12-25
 

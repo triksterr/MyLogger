@@ -19,9 +19,9 @@ C:.
 |       +---FileContentIndex
 |       |       1dce2b84-5331-4969-beb6-b60286ec4ecd.vsidx
 |       |       8f7e6458-ca86-4136-954d-a1c4b4fec4af.vsidx
+|       |       9f17fe3b-76cd-4a33-8f3a-eb4dd2bc4ee1.vsidx
 |       |       bc354e9c-ba7a-451f-9e4c-40027ed7133b.vsidx
 |       |       d4514514-29c5-407b-b2fa-8bb40f824f4e.vsidx
-|       |       e29c8696-b158-46ae-9b70-cf2c0606c996.vsidx
 |       |       
 |       \---v17
 |           |   Browse.VC.db
@@ -1084,8 +1084,6 @@ C:.
 +---tasks
 |   |   !TODO.md
 |   |   README.md
-|   |   T-011-resources-log.md
-|   |   T-011-resources.md
 |   |   T-012-app-lifecycle-log.md
 |   |   T-012-app-lifecycle.md
 |   |   T-013-tray-icon-log.md
@@ -1133,6 +1131,8 @@ C:.
 |           T-009-keyboard-hook.md
 |           T-010-clipboard-monitor-log.md
 |           T-010-clipboard-monitor.md
+|           T-011-resources-log.md
+|           T-011-resources.md
 |           
 +---tests
 |       BlockBuffer_test.cpp
