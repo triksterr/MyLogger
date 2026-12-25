@@ -43,6 +43,8 @@ C:/Users/Alex/Documents/prog/mylogger
 |       LogFormatter.h
 |       LogPath.cpp
 |       LogPath.h
+|       LogWriter.cpp
+|       LogWriter.h
 |       mylogger.cpp
 |       Utf8.cpp
 |       Utf8.h
@@ -108,6 +110,7 @@ C:/Users/Alex/Documents/prog/mylogger
 |       LogFile_test.cpp
 |       LogFormatter_test.cpp
 |       LogPath_test.cpp
+|       LogWriter_test.cpp
 |       smoke_test.cpp
 |       Utf8_test.cpp
 |       WriterCore_test.cpp

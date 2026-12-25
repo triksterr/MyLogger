@@ -21,6 +21,7 @@ add_library(MyLoggerCore STATIC
     src/LogFile.cpp
     src/LogFormatter.cpp
     src/LogPath.cpp
+    src/LogWriter.cpp
     src/Utf8.cpp
     src/WriterCore.cpp
 )
@@ -76,6 +77,7 @@ if(MYLOGGER_BUILD_TESTS)
         tests/LogFile_test.cpp
         tests/LogFormatter_test.cpp
         tests/LogPath_test.cpp
+        tests/LogWriter_test.cpp
         tests/Utf8_test.cpp
         tests/WriterCore_test.cpp
     )
