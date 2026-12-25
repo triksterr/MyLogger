@@ -40,7 +40,7 @@
 Активная задача: T-008-key-converter
 
 ## Реестр
-[>] T-008-key-converter | P1 | Конвертер клавиш в печатаемый текст и разделители (раскладка, AltGr, dead keys, служебные комбинации) | зависит: - | тест: -
+[?] T-008-key-converter | P1 | Конвертер клавиш в печатаемый текст и разделители (раскладка, AltGr, dead keys, служебные комбинации) | зависит: - | тест: +
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-008-key-converter.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-008-key-converter.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-008-key-converter-log.md
