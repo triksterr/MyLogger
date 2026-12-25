@@ -168,6 +168,29 @@ bool LogWriter::postClipboard(const std::wstring& text, const LocalTime& wallTim
     return true;
 }
 
+bool LogWriter::flushActiveBlock()
+{
+    if (!m_running.load(std::memory_order_acquire))
+    {
+        return false;
+    }
+
+    WriterEvent event;
+    event.type = WriterEventType::FlushActiveBlock;
+
+    if (!m_queue.tryPush(event))
+    {
+        return false;
+    }
+
+    const HANDLE wakeEvent = m_wakeEvent.load(std::memory_order_acquire);
+    if (wakeEvent != nullptr)
+    {
+        SetEvent(wakeEvent);
+    }
+    return true;
+}
+
 size_t LogWriter::droppedEventCount() const noexcept
 {
     return m_queue.droppedCount();
@@ -249,6 +272,12 @@ void LogWriter::threadMain()
 
 bool LogWriter::processEvent(const WriterEvent& event)
 {
+    if (event.type == WriterEventType::FlushActiveBlock)
+    {
+        m_core.flushActiveBlock();
+        return flushCompletedBlocks();
+    }
+
     if (event.type == WriterEventType::Clipboard)
     {
         std::wstring* textPtr = event.clipboardText;

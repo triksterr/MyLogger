@@ -24,7 +24,8 @@ enum class WriterEventType : std::uint8_t
 {
     Key,
     MouseButton,
-    Clipboard
+    Clipboard,
+    FlushActiveBlock
 };
 
 /// @brief POD-событие, передаваемое от UI-потока к потоку-писателю.
@@ -123,6 +124,11 @@ public:
     /// @param monotonicMs Монотонное время события, мс.
     /// @return true при успешной постановке в очередь.
     bool postClipboard(const std::wstring& text, const LocalTime& wallTime, std::uint64_t monotonicMs);
+
+    /// @brief Неблокирующе запрашивает немедленное закрытие активного текстового блока.
+    /// @note Событие обрабатывается в хронологическом порядке очереди (снятие Keyboard).
+    /// @return true при успешной постановке запроса в очередь.
+    bool flushActiveBlock();
 
     /// @brief Количество событий, отброшенных очередью при переполнении.
     size_t droppedEventCount() const noexcept;

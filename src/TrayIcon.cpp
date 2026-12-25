@@ -112,6 +112,16 @@ bool TrayIcon::isClipboardEnabled() const noexcept
     return m_clipboardEnabled;
 }
 
+void TrayIcon::setKeyboardEnabled(bool enabled) noexcept
+{
+    m_keyboardEnabled = enabled;
+}
+
+void TrayIcon::setClipboardEnabled(bool enabled) noexcept
+{
+    m_clipboardEnabled = enabled;
+}
+
 void TrayIcon::handleCallbackMessage(WPARAM wParam, LPARAM lParam)
 {
     (void)wParam;

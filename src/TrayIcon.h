@@ -63,6 +63,14 @@ public:
     /// @return true, если пункт Clipboard отмечен.
     bool isClipboardEnabled() const noexcept;
 
+    /// @brief Устанавливает состояние пункта Keyboard без вызова колбэка.
+    /// @param enabled Новое состояние галочки.
+    void setKeyboardEnabled(bool enabled) noexcept;
+
+    /// @brief Устанавливает состояние пункта Clipboard без вызова колбэка.
+    /// @param enabled Новое состояние галочки.
+    void setClipboardEnabled(bool enabled) noexcept;
+
     /// @brief Обрабатывает сообщение иконки трея (kMsgTrayCallback).
     /// @param wParam Параметр сообщения (идентификатор иконки).
     /// @param lParam Событие мыши над иконкой (WM_LBUTTONDBLCLK, WM_RBUTTONUP и т.п.).

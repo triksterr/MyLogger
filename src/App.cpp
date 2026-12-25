@@ -3,12 +3,20 @@
 
 #include "App.h"
 
+#include <atomic>
 #include <string>
+#include <string_view>
 #include <utility>
 
 #include <windows.h>
 
+#include "ClipboardMonitor.h"
+#include "KeyConverter.h"
+#include "KeyboardHook.h"
+#include "LogFormatter.h"
 #include "LogPath.h"
+#include "LogWriter.h"
+#include "MouseHook.h"
 #include "SingleInstance.h"
 #include "StartupDialog.h"
 #include "TrayIcon.h"
@@ -23,12 +31,19 @@ namespace
 {
 constexpr wchar_t kWindowClassName[] = L"MyLoggerHiddenWindow";
 constexpr wchar_t kMutexName[] = L"MyLogger";
+constexpr char kVersion[] = MYLOGGER_VERSION;
+
+/// @brief Возвращает версию приложения в виде узкой строки.
+/// @return Версия приложения.
+std::string_view appVersionString()
+{
+    return std::string_view(kVersion, sizeof(kVersion) - 1);
+}
 
 /// @brief Возвращает версию приложения в виде широкой строки.
 /// @return Версия приложения.
 std::wstring appVersion()
 {
-    constexpr char kVersion[] = MYLOGGER_VERSION;
     return std::wstring(kVersion, kVersion + sizeof(kVersion) - 1);
 }
 
@@ -57,13 +72,35 @@ void showFatalError(const std::wstring& message, unsigned long errorCode = 0)
         MB_OK | MB_ICONERROR | MB_SETFOREGROUND);
 }
 
+/// @brief Показывает предупреждение о некритичной ошибке в UI-потоке (на английском).
+/// @param message Текст предупреждения на английском.
+void showWarning(const std::wstring& message)
+{
+    MessageBoxW(
+        nullptr,
+        message.c_str(),
+        appTitle().c_str(),
+        MB_OK | MB_ICONWARNING | MB_SETFOREGROUND);
+}
+
 /// @brief Класс приложения: владеет мьютексом, окном и классом окна.
 class Application
 {
 public:
     /// @brief Конструктор.
     /// @param instance Экземпляр приложения.
-    explicit Application(HINSTANCE instance) : m_instance(instance)
+    explicit Application(HINSTANCE instance)
+        : m_instance(instance)
+        , m_writer(
+              [this](const WriterEvent& event)
+              {
+                  return m_keyConverter.translate(event);
+              },
+              [this](LogFileStatus status)
+              {
+                  reportWriterError(status);
+              })
+        , m_clipboardMonitor(m_writer)
     {
     }
 
@@ -97,6 +134,10 @@ private:
     /// @brief Обрабатывает двойной клик/Open file (заглушка до T-016).
     void handleOpenFile();
 
+    /// @brief Пробрасывает ошибку записи из потока-писателя в UI-поток через PostMessage.
+    /// @param status Статус ошибки файлового писателя.
+    void reportWriterError(LogFileStatus status);
+
     /// @brief Обрабатывает переключение канала клавиатуры из меню трея.
     /// @param enabled Новое состояние пункта Keyboard.
     void handleKeyboardToggled(bool enabled);
@@ -108,18 +149,24 @@ private:
     /// @brief Инициирует штатное завершение приложения.
     void requestExit();
 
-    /// @brief Освобождает трей, окно, класс окна и мьютекс (идемпотентно).
+    /// @brief Освобождает приём событий, трей, писатель, окно, класс окна и мьютекс (идемпотентно).
     void cleanup() noexcept;
 
-    HINSTANCE m_instance = nullptr;         // Экземпляр приложения.
-    SingleInstance m_singleInstance;        // Защита от второго экземпляра.
-    HWND m_window = nullptr;                // Скрытое top-level окно.
-    TrayIcon m_tray;                        // Иконка приложения в трее.
-    UINT m_taskbarCreatedMessage = 0;       // Зарегистрированное сообщение TaskbarCreated.
-    bool m_classRegistered = false;         // Класс окна зарегистрирован этим объектом.
-    bool m_keyboardEnabled = true;          // Состояние канала клавиатуры (сессия).
-    bool m_clipboardEnabled = true;         // Состояние канала буфера обмена (сессия).
-    int m_exitCode = 0;                     // Код выхода процесса.
+    HINSTANCE m_instance = nullptr;            // Экземпляр приложения.
+    SingleInstance m_singleInstance;           // Защита от второго экземпляра.
+    KeyConverter m_keyConverter;               // Конвертер событий клавиатуры/мыши.
+    LogWriter m_writer;                        // Поток-писатель лога.
+    ClipboardMonitor m_clipboardMonitor;       // Мониторинг буфера обмена.
+    HWND m_window = nullptr;                   // Скрытое top-level окно.
+    std::atomic<HWND> m_notifyWindow{nullptr}; // Окно для PostMessage из потока-писателя.
+    KeyboardHook m_keyboardHook;               // Хук клавиатуры.
+    MouseHook m_mouseHook;                     // Хук мыши.
+    TrayIcon m_tray;                           // Иконка приложения в трее.
+    UINT m_taskbarCreatedMessage = 0;          // Зарегистрированное сообщение TaskbarCreated.
+    bool m_classRegistered = false;            // Класс окна зарегистрирован этим объектом.
+    bool m_keyboardEnabled = true;             // Состояние канала клавиатуры (сессия).
+    bool m_clipboardEnabled = true;            // Состояние канала буфера обмена (сессия).
+    int m_exitCode = 0;                        // Код выхода процесса.
 };
 
 /// @brief Процедура окна скрытого top-level окна.
@@ -201,16 +248,69 @@ void Application::handleOpenFile()
     // Заглушка до T-016: открытие файла лога в редакторе по умолчанию.
 }
 
+void Application::reportWriterError(LogFileStatus status)
+{
+    HWND window = m_notifyWindow.load(std::memory_order_acquire);
+    if (window != nullptr)
+    {
+        PostMessageW(
+            window,
+            kMsgAppFatalError,
+            static_cast<WPARAM>(status),
+            0);
+    }
+}
+
 void Application::handleKeyboardToggled(bool enabled)
 {
     m_keyboardEnabled = enabled;
-    // Логика паузы/возобновления канала клавиатуры — в T-014.
+    if (!enabled)
+    {
+        // Снятие Keyboard: приём событий клавиатуры/мыши остановлен,
+        // активный текстовый блок немедленно закрывается и сбрасывается на диск.
+        m_mouseHook.stop();
+        m_keyboardHook.stop();
+        m_writer.flushActiveBlock();
+        return;
+    }
+
+    if (!m_keyboardHook.start(m_writer))
+    {
+        m_keyboardEnabled = false;
+        m_tray.setKeyboardEnabled(false);
+        showWarning(L"Failed to install the keyboard hook. Keyboard logging remains disabled.");
+        return;
+    }
+    if (!m_mouseHook.start(m_writer, m_keyboardHook.state()))
+    {
+        m_keyboardHook.stop();
+        m_keyboardEnabled = false;
+        m_tray.setKeyboardEnabled(false);
+        showWarning(L"Failed to install the mouse hook. Keyboard logging remains disabled.");
+    }
 }
 
 void Application::handleClipboardToggled(bool enabled)
 {
-    m_clipboardEnabled = enabled;
-    // Логика паузы/возобновления канала буфера обмена — в T-014.
+    if (!enabled)
+    {
+        // Снятие Clipboard: события WM_CLIPBOARDUPDATE игнорируются, активный текстовый блок не затрагивается.
+        m_clipboardEnabled = false;
+        return;
+    }
+
+    if (!m_clipboardMonitor.isListening())
+    {
+        if (!m_clipboardMonitor.start(m_window))
+        {
+            m_clipboardEnabled = false;
+            m_tray.setClipboardEnabled(false);
+            showWarning(L"Failed to enable clipboard monitoring. Clipboard logging remains disabled.");
+            return;
+        }
+    }
+
+    m_clipboardEnabled = true;
 }
 
 void Application::requestExit()
@@ -236,12 +336,20 @@ LRESULT Application::handleMessage(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lP
         m_tray.handleCallbackMessage(wParam, lParam);
         return 0;
 
+    case WM_CLIPBOARDUPDATE:
+        if (m_clipboardEnabled)
+        {
+            m_clipboardMonitor.handleClipboardUpdate();
+        }
+        return 0;
+
     case WM_CLOSE:
         m_tray.remove();
         DestroyWindow(hwnd);
         return 0;
 
     case WM_DESTROY:
+        m_notifyWindow.store(nullptr, std::memory_order_release);
         m_window = nullptr;
         PostQuitMessage(0);
         return 0;
@@ -274,7 +382,12 @@ LRESULT Application::handleMessage(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lP
 
 void Application::cleanup() noexcept
 {
+    m_notifyWindow.store(nullptr, std::memory_order_release);
     m_tray.remove();
+    m_clipboardMonitor.stop();
+    m_mouseHook.stop();
+    m_keyboardHook.stop();
+    m_writer.stop();
 
     if (m_window != nullptr)
     {
@@ -346,6 +459,50 @@ int Application::run()
         return 1;
     }
 
+    m_notifyWindow.store(m_window, std::memory_order_release);
+
+    const LogWriterStatus writerStatus = m_writer.start(
+        logPath.path,
+        appVersionString(),
+        getCurrentLocalTime());
+    if (writerStatus != LogWriterStatus::Success)
+    {
+        std::wstring message = L"Failed to start the log writer. MyLogger will exit.";
+        if (writerStatus == LogWriterStatus::LogOpenFailed)
+        {
+            message = L"Failed to open the log file. MyLogger will exit.";
+        }
+        else if (writerStatus == LogWriterStatus::LogWriteFailed)
+        {
+            message = L"Failed to write the log file header. MyLogger will exit.";
+        }
+        else if (writerStatus == LogWriterStatus::ThreadStartFailed)
+        {
+            message = L"Failed to start the writer thread. MyLogger will exit.";
+        }
+        showFatalError(message);
+        return 1;
+    }
+
+    if (!m_keyboardHook.start(m_writer))
+    {
+        showFatalError(L"Failed to install the keyboard hook. MyLogger will exit.");
+        return 1;
+    }
+    if (!m_mouseHook.start(m_writer, m_keyboardHook.state()))
+    {
+        showFatalError(L"Failed to install the mouse hook. MyLogger will exit.");
+        return 1;
+    }
+
+    if (!m_clipboardMonitor.start(m_window))
+    {
+        // Некритичная ошибка: предупреждение, канал Clipboard отключён, клавиатура продолжает работать.
+        m_clipboardEnabled = false;
+        showWarning(L"Failed to enable clipboard monitoring. Clipboard logging is disabled. "
+                    L"Keyboard logging will continue.");
+    }
+
     m_taskbarCreatedMessage = RegisterWindowMessageW(L"TaskbarCreated");
 
     TrayIconCallbacks trayCallbacks;
@@ -371,6 +528,8 @@ int Application::run()
         showFatalError(L"Failed to add the tray icon. MyLogger will exit.");
         return 1;
     }
+    m_tray.setKeyboardEnabled(m_keyboardEnabled);
+    m_tray.setClipboardEnabled(m_clipboardEnabled);
 
     MSG msg{};
     for (;;)
