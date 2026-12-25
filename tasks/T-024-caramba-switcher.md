@@ -1,7 +1,7 @@
 # T-024-caramba-switcher — Учёт автоматического переключения раскладки (Caramba Switcher) в логе
 
 Создана: 2026-12-25 13:43
-Изменена: 2026-12-25 13:43
+Изменена: 2026-12-25 13:47
 Фаза/этап: Рефакторинг, P1
 
 ## Цель
@@ -43,11 +43,11 @@
 Обновлённые модули реконструкции текста/обработки событий, unit-тесты, обновлённый `doc/Requirements.md` §4, лог задачи.
 
 ## Критерии готовности (Definition of Done)
-[ ] Паттерн событий Caramba зафиксирован в логе.
-[ ] Реализован учёт правок свитчера; unit-тесты зелёные.
+[x] Паттерн событий Caramba зафиксирован в логе.
+[x] Реализован учёт правок свитчера; unit-тесты зелёные.
 [ ] Ручной сценарий с Caramba проверен и описан в логе.
-[ ] `doc/Requirements.md` §4 обновлён (согласовано с Alex).
-[ ] `scripts/build.bat Debug` → `EXIT=0`, `scripts/test.bat Debug` → `EXIT=0`.
-[ ] `scripts/build.bat Release` → `EXIT=0`, `scripts/test.bat Release` → `EXIT=0`.
-[ ] `doc/file_structure.md` обновлён (если добавлялись файлы).
-[ ] Коммит создан, hash указан в логе.
+[x] `doc/Requirements.md` §4 обновлён (согласовано с Alex).
+[x] `scripts/build.bat Debug` → `EXIT=0`, `scripts/test.bat Debug` → `EXIT=0`.
+[x] `scripts/build.bat Release` → `EXIT=0`, `scripts/test.bat Release` → `EXIT=0`.
+[x] `doc/file_structure.md` обновлён (не требовался: новые файлы не добавлялись).
+[x] Коммит создан, hash указан в логе.
