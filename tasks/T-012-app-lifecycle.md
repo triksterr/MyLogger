@@ -1,7 +1,7 @@
 # T-012-app-lifecycle — WinMain, скрытое окно, single instance, TaskDialog, жизненный цикл
 
 Создана: 2026-12-20 13:47
-Изменена: 2026-12-25 08:37
+Изменена: 2026-12-25 12:21
 Фаза/этап: Рефакторинг, P1
 
 ## Цель
@@ -44,10 +44,10 @@
 Каркас GUI-приложения и TaskDialog, обработка ошибок по политике, подключение ресурсов и `WIN32` цели.
 
 ## Критерии готовности (Definition of Done)
-[ ] Приложение собирается как Windows GUI executable (`WIN32`).
-[ ] TaskDialog, single instance, политика ошибок и каркас завершения работают согласно §2.
-[ ] Ручные сценарии проверены и описаны в логе.
-[ ] `scripts/build.bat Debug` → `EXIT=0`.
-[ ] `scripts/test.bat Debug` → `EXIT=0`.
-[ ] `doc/file_structure.md` обновлён.
-[ ] Коммит создан, hash указан в логе.
+[x] Приложение собирается как Windows GUI executable (`WIN32`).
+[x] TaskDialog, single instance, политика ошибок и каркас завершения работают согласно §2.
+[x] Ручные сценарии проверены и описаны в логе.
+[x] `scripts/build.bat Debug` → `EXIT=0`.
+[x] `scripts/test.bat Debug` → `EXIT=0`.
+[x] `doc/file_structure.md` обновлён.
+[x] Коммит создан, hash указан в логе.
