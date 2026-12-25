@@ -40,7 +40,7 @@
 Активная задача: T-009-keyboard-hook
 
 ## Реестр
-[>] T-009-keyboard-hook | P1 | Минимальные LL-хуки клавиатуры и мыши: POD-события в очередь, состояние клавиатуры | зависит: T-005, T-008 | тест: -
+[?] T-009-keyboard-hook | P1 | Минимальные LL-хуки клавиатуры и мыши: POD-события в очередь, состояние клавиатуры | зависит: T-005, T-008 | тест: +
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-009-keyboard-hook.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-009-keyboard-hook.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-009-keyboard-hook-log.md
