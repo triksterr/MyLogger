@@ -37,15 +37,10 @@
 
 ---
 
-Активная задача: T-007-writer-thread
+Активная задача: T-008-key-converter
 
 ## Реестр
-[?] T-007-writer-thread | P1 | Поток-писатель и его остановка/join | зависит: T-004, T-005, T-006 | тест: +
-file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-007-writer-thread.md
-//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-007-writer-thread.md
-file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-007-writer-thread-log.md
-//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-007-writer-thread-log.md
-[ ] T-008-key-converter | P1 | Конвертер клавиш в печатаемый текст и разделители (раскладка, AltGr, dead keys, служебные комбинации) | зависит: - | тест: -
+[>] T-008-key-converter | P1 | Конвертер клавиш в печатаемый текст и разделители (раскладка, AltGr, dead keys, служебные комбинации) | зависит: - | тест: -
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-008-key-converter.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-008-key-converter.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-008-key-converter-log.md
@@ -118,4 +113,5 @@ T-003-log-path | P1 | Путь к файлу лога и санитизация 
 T-004-log-file | P1 | Файловый писатель лога (append, шапка, BOM, flush) | выполнена: 2026-12-20
 T-005-event-queue | P1 | Неблокирующая SPSC-очередь событий | выполнена: 2026-12-20
 T-006-writer-core | P1 | Логика блоков писателя (5 с, Enter/Tab, разделители новых строк) | выполнена: 2026-12-20
+T-007-writer-thread | P1 | Поток-писатель и его остановка/join | выполнена: 2026-12-20
 

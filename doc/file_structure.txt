@@ -17,11 +17,11 @@ C:.
 |   |   
 |   \---mylogger
 |       +---FileContentIndex
-|       |       657f4bad-b746-4764-a1da-32268340e7d0.vsidx
+|       |       7ed85a6f-c3d5-4945-ae87-5e04060b6794.vsidx
+|       |       8d25570a-64df-4a9a-b460-e828402d5d69.vsidx
+|       |       9132be8a-1b7d-4110-9b8b-1ca1a483bb3e.vsidx
 |       |       932ceb70-e393-4a10-9824-ed27f00ec0e5.vsidx
-|       |       b40f7fcd-218c-41b5-88c8-3d17691a3d5e.vsidx
-|       |       b952d35c-a8e2-4cc0-9f2d-9ee649db3d2e.vsidx
-|       |       dc408b2d-29a8-4c00-a671-efc3a005b1c0.vsidx
+|       |       f9bbf6f8-9842-429d-918d-ff8056207fb9.vsidx
 |       |       
 |       \---v17
 |           |   Browse.VC.db
@@ -33,8 +33,14 @@ C:.
 |           |   
 |           +---ipch
 |           |   \---AutoPCH
+|           |       +---174647cc01249e6b
+|           |       |       LOGWRITER.ipch
+|           |       |       
 |           |       +---230bafca35f5ea17
 |           |       |       GTEST-ALL.ipch
+|           |       |       
+|           |       +---6f5414a99c694ccb
+|           |       |       LOGWRITER_TEST.ipch
 |           |       |       
 |           |       +---765d3b61c0a5f1f4
 |           |       |       LOGFILE_TEST.ipch
@@ -1019,8 +1025,6 @@ C:.
 +---tasks
 |   |   !TODO.md
 |   |   README.md
-|   |   T-007-writer-thread-log.md
-|   |   T-007-writer-thread.md
 |   |   T-008-key-converter-log.md
 |   |   T-008-key-converter.md
 |   |   T-009-keyboard-hook-log.md
@@ -1068,6 +1072,8 @@ C:.
 |           T-005-event-queue.md
 |           T-006-writer-core-log.md
 |           T-006-writer-core.md
+|           T-007-writer-thread-log.md
+|           T-007-writer-thread.md
 |           
 +---tests
 |       BlockBuffer_test.cpp
