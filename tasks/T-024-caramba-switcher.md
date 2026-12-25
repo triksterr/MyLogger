@@ -1,7 +1,7 @@
 # T-024-caramba-switcher — Учёт автоматического переключения раскладки (Caramba Switcher) в логе
 
 Создана: 2026-12-25 13:43
-Изменена: 2026-12-25 13:47
+Изменена: 2026-12-25 13:53
 Фаза/этап: Рефакторинг, P1
 
 ## Цель
@@ -45,7 +45,7 @@
 ## Критерии готовности (Definition of Done)
 [x] Паттерн событий Caramba зафиксирован в логе.
 [x] Реализован учёт правок свитчера; unit-тесты зелёные.
-[ ] Ручной сценарий с Caramba проверен и описан в логе.
+[x] Ручной сценарий с Caramba проверен и описан в логе.
 [x] `doc/Requirements.md` §4 обновлён (согласовано с Alex).
 [x] `scripts/build.bat Debug` → `EXIT=0`, `scripts/test.bat Debug` → `EXIT=0`.
 [x] `scripts/build.bat Release` → `EXIT=0`, `scripts/test.bat Release` → `EXIT=0`.
