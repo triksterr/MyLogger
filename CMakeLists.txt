@@ -19,10 +19,12 @@ option(MYLOGGER_BUILD_TESTS "Build unit tests" ON)
 add_library(MyLoggerCore STATIC
     src/BlockBuffer.cpp
     src/KeyConverter.cpp
+    src/KeyboardHook.cpp
     src/LogFile.cpp
     src/LogFormatter.cpp
     src/LogPath.cpp
     src/LogWriter.cpp
+    src/MouseHook.cpp
     src/Utf8.cpp
     src/WriterCore.cpp
 )
@@ -76,10 +78,12 @@ if(MYLOGGER_BUILD_TESTS)
         tests/BlockBuffer_test.cpp
         tests/EventQueue_test.cpp
         tests/KeyConverter_test.cpp
+        tests/KeyboardHook_test.cpp
         tests/LogFile_test.cpp
         tests/LogFormatter_test.cpp
         tests/LogPath_test.cpp
         tests/LogWriter_test.cpp
+        tests/MouseHook_test.cpp
         tests/Utf8_test.cpp
         tests/WriterCore_test.cpp
     )

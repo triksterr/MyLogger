@@ -37,6 +37,8 @@ C:/Users/Alex/Documents/prog/mylogger
 |       BlockBuffer.cpp
 |       BlockBuffer.h
 |       EventQueue.h
+|       KeyboardHook.cpp
+|       KeyboardHook.h
 |       KeyConverter.cpp
 |       KeyConverter.h
 |       LogFile.cpp
@@ -47,6 +49,8 @@ C:/Users/Alex/Documents/prog/mylogger
 |       LogPath.h
 |       LogWriter.cpp
 |       LogWriter.h
+|       MouseHook.cpp
+|       MouseHook.h
 |       mylogger.cpp
 |       Utf8.cpp
 |       Utf8.h
@@ -109,11 +113,13 @@ C:/Users/Alex/Documents/prog/mylogger
 +---tests											# ** Тесты
 |       BlockBuffer_test.cpp
 |       EventQueue_test.cpp
+|       KeyboardHook_test.cpp
 |       KeyConverter_test.cpp
 |       LogFile_test.cpp
 |       LogFormatter_test.cpp
 |       LogPath_test.cpp
 |       LogWriter_test.cpp
+|       MouseHook_test.cpp
 |       smoke_test.cpp
 |       Utf8_test.cpp
 |       WriterCore_test.cpp
