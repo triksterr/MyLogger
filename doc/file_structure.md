@@ -60,8 +60,6 @@ C:/Users/Alex/Documents/prog/mylogger
 +---tasks										# ** Система управления задачами
 |   |   !TODO.md
 |   |   README.md								# [RO]
-|   |   T-009-keyboard-hook-log.md
-|   |   T-009-keyboard-hook.md
 |   |   T-010-clipboard-monitor-log.md
 |   |   T-010-clipboard-monitor.md
 |   |   T-011-resources-log.md
@@ -109,6 +107,8 @@ C:/Users/Alex/Documents/prog/mylogger
 |           T-007-writer-thread.md
 |           T-008-key-converter-log.md
 |           T-008-key-converter.md
+|           T-009-keyboard-hook-log.md
+|           T-009-keyboard-hook.md
 |           
 +---tests											# ** Тесты
 |       BlockBuffer_test.cpp
