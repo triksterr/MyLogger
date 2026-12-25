@@ -17,7 +17,7 @@
   - `flushActiveBlock()` обрезает ведущие и концевые `\n`; блок из одних переводов строк не пишется.
   - Удалён флаг `m_lastEventWasSeparator` (заменён проверкой последнего символа буфера).
   - Обновлены/добавлены тесты `WriterCoreTests`: схлопывание, Enter без текста, обрезка краёв, блок только из `\n` не пишется.
-- «Залипание» Shift/CapsLock: анализ кода показал, что `KeyboardHook` брал модификаторы/тоглы только из `KeyboardStateTracker`; при потерянном/перехваченном другим хуком keyup (или устаревшем начальном `GetKeyState` в потоке без клавиатурных сообщений) состояние оставалось нажатым. Исправление: добавлены `getSystemModifiers()`/`getSystemToggles()` на основе `GetAsyncKeyState`; `KeyboardHook::handleKeyEvent` и `MouseHook::handleMouseEvent` берут модификаторы/тоглы из ОС на каждом событии; начальное состояние трекера в `KeyboardHook::start` — через `GetAsyncKeyState`. `MouseHook::start` сохраняет прежнюю сигнатуру (параметр `state` не используется).
+- «Залипание» Shift/CapsLock: анализ кода показал, что `KeyboardHook` брал модификаторы/тоглы только из `KeyboardStateTracker`; при потерянном/перехваченном другим хуком keyup состояние Shift/Ctrl/Alt/Win оставалось нажатым. Исправление: добавлена `getSystemModifiers()` на основе `GetAsyncKeyState` (бит 0x8000 — текущее нажатие); `KeyboardHook::handleKeyEvent` и `MouseHook::handleMouseEvent` берут модификаторы из ОС на каждом событии. Тоглы (`CapsLock`/`NumLock`/`ScrollLock`) остаются на `KeyboardStateTracker` (переключается по физическим нажатиям, начальное состояние — `GetKeyState`), т.к. младший бит `GetAsyncKeyState` — «нажата с прошлого вызова», а не состояние переключателя (ошибочный вариант был отловлен ручным тестом с CapsLock ON: `TERP` → `Terp`). `MouseHook::start` сохраняет прежнюю сигнатуру.
 - `doc/Requirements.md` §4 обновлён: `Shift+Enter` = `Enter`; правило переводов строк (без пустых блоков, схлопывание, обрезка ведущих/концевых `\n`).
 - Проверка всех служебных комбинаций: расширены unit-тесты (`KeyConverterTests.Should_TreatShiftEnterAsEnter_WhenShiftHeld`, дополнен `Should_IgnoreShortcutCombinations_WhenModifiersUsed`); ручная проверка раздела 4 — в общем чек-листе.
 - AltGr: раскладки с AltGr в системе нет — ручной пункт 1.7 не применим.
@@ -39,3 +39,17 @@
 Отступления от ТЗ: нет (ТЗ §4 обновлено по согласованию с Alex).
 Открытые вопросы: ручная перепроверка Alex (раздел 1, служебные комбинации, CapsLock/Shift в разных приложениях).
 Предложение следующего шага: перепроверить ручные тесты раздела 1 и продолжить чек-лист.
+
+2026-12-25 15:10, сессия 2
+Сделано: по замечанию ручного теста (CapsLock ON, ввод `TERP` в npp → в логе `Terp`, далее lowercase) исправлено чтение тоглов: убран ошибочный `getSystemToggles()` на `GetAsyncKeyState & 0x0001`; тоглы снова ведутся `KeyboardStateTracker` (начальное состояние — `GetKeyState`, переключение по физическим CapsLock/NumLock/ScrollLock), модификаторы — через `getSystemModifiers()` (`GetAsyncKeyState & 0x8000`). `MouseHook` снова использует `m_state` для тоглов и ОС для модификаторов.
+Команды:
+`scripts/build.bat Debug` → `EXIT=0`
+`scripts/test.bat Debug` → `EXIT=0` (116/116 тестов)
+`scripts/build.bat Release` → `EXIT=0`
+`scripts/test.bat Release` → `EXIT=0` (116/116 тестов)
+Файлы:
+изменены: `src/KeyboardHook.h`, `src/KeyboardHook.cpp`, `src/MouseHook.h`, `src/MouseHook.cpp`, `tasks/T-025-manual-test-fixes-log.md`
+Решения: модификаторы синхронизируются с ОС через `GetAsyncKeyState` (high bit), тоглы — через трекер/`GetKeyState`.
+Отступления от ТЗ: нет.
+Открытые вопросы: ручная перепроверка CapsLock (ON при старте и переключение во время работы) и Shift в разных приложениях.
+Предложение следующего шага: перепроверить раздел 1.

@@ -47,24 +47,6 @@ std::uint32_t getSystemModifiers() noexcept
     return result;
 }
 
-std::uint32_t getSystemToggles() noexcept
-{
-    std::uint32_t result = 0;
-    if ((GetAsyncKeyState(VK_CAPITAL) & 0x0001) != 0)
-    {
-        result |= KeyToggle::kCapsLock;
-    }
-    if ((GetAsyncKeyState(VK_NUMLOCK) & 0x0001) != 0)
-    {
-        result |= KeyToggle::kNumLock;
-    }
-    if ((GetAsyncKeyState(VK_SCROLL) & 0x0001) != 0)
-    {
-        result |= KeyToggle::kScrollLock;
-    }
-    return result;
-}
-
 KeyboardStateTracker::KeyboardStateTracker(bool capsLock, bool numLock, bool scrollLock) noexcept
     : m_capsLock(capsLock)
     , m_numLock(numLock)
@@ -188,9 +170,9 @@ bool KeyboardHook::start(LogWriter& writer)
     }
 
     m_state = KeyboardStateTracker(
-        (GetAsyncKeyState(VK_CAPITAL) & 0x0001) != 0,
-        (GetAsyncKeyState(VK_NUMLOCK) & 0x0001) != 0,
-        (GetAsyncKeyState(VK_SCROLL) & 0x0001) != 0);
+        (GetKeyState(VK_CAPITAL) & 0x0001) != 0,
+        (GetKeyState(VK_NUMLOCK) & 0x0001) != 0,
+        (GetKeyState(VK_SCROLL) & 0x0001) != 0);
     m_writer = &writer;
 
     HHOOK hook = SetWindowsHookExW(WH_KEYBOARD_LL, &KeyboardHook::hookProc, GetModuleHandleW(nullptr), 0);
@@ -278,10 +260,11 @@ void KeyboardHook::handleKeyEvent(WPARAM wParam, const KBDLLHOOKSTRUCT& data) no
     const HKL layout = GetKeyboardLayout(foregroundThread);
     event.hkl = reinterpret_cast<std::uintptr_t>(layout);
 
-    // Синхронизация с ОС: потерянный/перехваченный keyup или внешнее переключение
-    // не должны приводить к «залипанию» Shift/Ctrl/Alt/Win и CapsLock/NumLock/ScrollLock.
+    // Синхронизация модификаторов с ОС: потерянный/перехваченный keyup не должен
+    // приводить к «залипанию» Shift/Ctrl/Alt/Win. Тоглы (CapsLock/NumLock/ScrollLock)
+    // ведутся трекером по физическим нажатиям (младший бит GetAsyncKeyState — не тогл).
     event.modifiers = getSystemModifiers();
-    event.toggles = getSystemToggles();
+    event.toggles = m_state.toggles();
 
     m_writer->postEvent(event);
 }

@@ -68,18 +68,19 @@ MouseHook::~MouseHook()
 
 bool MouseHook::start(LogWriter& writer, const KeyboardStateTracker& state)
 {
-    (void)state;
     if (m_hook != nullptr || s_activeMouseHook != nullptr)
     {
         return false;
     }
 
     m_writer = &writer;
+    m_state = &state;
 
     HHOOK hook = SetWindowsHookExW(WH_MOUSE_LL, &MouseHook::hookProc, GetModuleHandleW(nullptr), 0);
     if (hook == nullptr)
     {
         m_writer = nullptr;
+        m_state = nullptr;
         return false;
     }
 
@@ -100,6 +101,7 @@ void MouseHook::stop()
         m_hook = nullptr;
     }
     m_writer = nullptr;
+    m_state = nullptr;
 }
 
 bool MouseHook::isInstalled() const noexcept
@@ -118,7 +120,7 @@ LRESULT CALLBACK MouseHook::hookProc(int nCode, WPARAM wParam, LPARAM lParam)
 
 void MouseHook::handleMouseEvent(WPARAM wParam, const MSLLHOOKSTRUCT& data) noexcept
 {
-    if (m_writer == nullptr)
+    if (m_writer == nullptr || m_state == nullptr)
     {
         return;
     }
@@ -128,7 +130,7 @@ void MouseHook::handleMouseEvent(WPARAM wParam, const MSLLHOOKSTRUCT& data) noex
             static_cast<UINT>(wParam),
             data.flags,
             getSystemModifiers(),
-            getSystemToggles(),
+            m_state->toggles(),
             getCurrentLocalTime(),
             static_cast<std::uint64_t>(GetTickCount64()),
             event))

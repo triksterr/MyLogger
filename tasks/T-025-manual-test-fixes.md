@@ -46,7 +46,7 @@
 ## Критерии готовности (Definition of Done)
 [x] `Shift+Enter` обрабатывается как Enter, `Shift+Tab` и прочие служебные комбинации игнорируются; покрыто тестами.
 [x] Блоки только из переводов строк не пишутся; серия `\n` схлопывается; края обрезаются; покрыто тестами.
-[x] Модификаторы/тоглы синхронизируются с ОС (`GetAsyncKeyState`) на физических событиях; «залипание» Shift/CapsLock устранено (анализ кода, ручная перепроверка — в чек-листе).
+[x] Модификаторы синхронизируются с ОС (`GetAsyncKeyState`), тоглы — трекером/`GetKeyState`; «залипание» Shift и учёт CapsLock исправлены (ручная перепроверка — в чек-листе).
 [x] `doc/Requirements.md` §4 обновлён.
 [x] `scripts/build.bat Debug` → `EXIT=0`, `scripts/test.bat Debug` → `EXIT=0`.
 [x] `scripts/build.bat Release` → `EXIT=0`, `scripts/test.bat Release` → `EXIT=0`.

@@ -14,10 +14,6 @@ namespace mylogger
 /// @return Маска KeyModifier.
 std::uint32_t getSystemModifiers() noexcept;
 
-/// @brief Возвращает актуальную маску переключателей из состояния ОС (GetAsyncKeyState).
-/// @return Маска KeyToggle.
-std::uint32_t getSystemToggles() noexcept;
-
 /// @brief Чистый трекер состояния модификаторов и переключателей клавиатуры.
 class KeyboardStateTracker
 {
