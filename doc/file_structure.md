@@ -54,8 +54,6 @@ C:/Users/Alex/Documents/prog/mylogger
 +---tasks										# ** Система управления задачами
 |   |   !TODO.md
 |   |   README.md								# [RO]
-|   |   T-006-writer-core-log.md
-|   |   T-006-writer-core.md
 |   |   T-007-writer-thread-log.md
 |   |   T-007-writer-thread.md
 |   |   T-008-key-converter-log.md
@@ -103,6 +101,8 @@ C:/Users/Alex/Documents/prog/mylogger
 |           T-004-log-file.md
 |           T-005-event-queue-log.md
 |           T-005-event-queue.md
+|           T-006-writer-core-log.md
+|           T-006-writer-core.md
 |           
 +---tests											# ** Тесты
 |       BlockBuffer_test.cpp

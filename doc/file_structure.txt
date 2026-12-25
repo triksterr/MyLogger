@@ -17,9 +17,9 @@ C:.
 |   |   
 |   \---mylogger
 |       +---FileContentIndex
-|       |       11621999-3c75-4f41-b507-c7c09afab887.vsidx
-|       |       7d15901e-3bdb-46a4-a444-5be74133202a.vsidx
+|       |       657f4bad-b746-4764-a1da-32268340e7d0.vsidx
 |       |       932ceb70-e393-4a10-9824-ed27f00ec0e5.vsidx
+|       |       b40f7fcd-218c-41b5-88c8-3d17691a3d5e.vsidx
 |       |       b952d35c-a8e2-4cc0-9f2d-9ee649db3d2e.vsidx
 |       |       dc408b2d-29a8-4c00-a671-efc3a005b1c0.vsidx
 |       |       
@@ -984,6 +984,8 @@ C:.
 |           LogFormatter.h.brief.md
 |           LogPath.cpp.brief.md
 |           LogPath.h.brief.md
+|           LogWriter.cpp.brief.md
+|           LogWriter.h.brief.md
 |           mylogger.cpp.brief.md
 |           Utf8.cpp.brief.md
 |           Utf8.h.brief.md
@@ -1017,8 +1019,6 @@ C:.
 +---tasks
 |   |   !TODO.md
 |   |   README.md
-|   |   T-006-writer-core-log.md
-|   |   T-006-writer-core.md
 |   |   T-007-writer-thread-log.md
 |   |   T-007-writer-thread.md
 |   |   T-008-key-converter-log.md
@@ -1066,6 +1066,8 @@ C:.
 |           T-004-log-file.md
 |           T-005-event-queue-log.md
 |           T-005-event-queue.md
+|           T-006-writer-core-log.md
+|           T-006-writer-core.md
 |           
 +---tests
 |       BlockBuffer_test.cpp

@@ -37,14 +37,9 @@
 
 ---
 
-Активная задача: T-006-writer-core
+Активная задача: T-007-writer-thread
 
 ## Реестр
-[?] T-006-writer-core | P1 | Логика блоков писателя (5 с, Enter/Tab, разделители новых строк) | зависит: T-001, T-002 | тест: +
-file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-006-writer-core.md
-//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-006-writer-core.md
-file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-006-writer-core-log.md
-//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-006-writer-core-log.md
 [ ] T-007-writer-thread | P1 | Поток-писатель и его остановка/join | зависит: T-004, T-005, T-006 | тест: -
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-007-writer-thread.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-007-writer-thread.md
@@ -122,4 +117,5 @@ T-002-log-formatter | P1 | Форматирование лога, временн
 T-003-log-path | P1 | Путь к файлу лога и санитизация имени пользователя | выполнена: 2026-12-20
 T-004-log-file | P1 | Файловый писатель лога (append, шапка, BOM, flush) | выполнена: 2026-12-20
 T-005-event-queue | P1 | Неблокирующая SPSC-очередь событий | выполнена: 2026-12-20
+T-006-writer-core | P1 | Логика блоков писателя (5 с, Enter/Tab, разделители новых строк) | выполнена: 2026-12-20
 
