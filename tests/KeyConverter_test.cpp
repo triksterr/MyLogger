@@ -21,7 +21,6 @@ namespace
 WriterEvent makeKeyEvent(std::uint32_t vkCode, std::uint32_t modifiers = 0, std::uint32_t toggles = 0)
 {
     WriterEvent event;
-    event.type = WriterEventType::Key;
     event.vkCode = vkCode;
     event.modifiers = modifiers;
     event.toggles = toggles;

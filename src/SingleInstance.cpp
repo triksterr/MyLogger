@@ -25,7 +25,6 @@ SingleInstanceResult SingleInstance::acquire(const std::wstring& name)
     SingleInstanceResult result;
     if (m_mutex != nullptr)
     {
-        result.status = SingleInstanceStatus::Acquired;
         return result;
     }
 
@@ -48,7 +47,6 @@ SingleInstanceResult SingleInstance::acquire(const std::wstring& name)
     }
 
     m_mutex = mutex;
-    result.status = SingleInstanceStatus::Acquired;
     return result;
 }
 

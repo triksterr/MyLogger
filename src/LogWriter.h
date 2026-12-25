@@ -31,16 +31,16 @@ enum class WriterEventType : std::uint8_t
 /// @note Для Clipboard поле clipboardText указывает на heap-строку, владение переходит писателю.
 struct WriterEvent
 {
-    WriterEventType type = WriterEventType::Key;
     LocalTime wallTime{};
     std::uint64_t monotonicMs = 0;
+    std::uintptr_t hkl = 0;
+    std::wstring* clipboardText = nullptr;
     std::uint32_t vkCode = 0;
     std::uint32_t scanCode = 0;
     std::uint32_t flags = 0;
-    std::uintptr_t hkl = 0;
     std::uint32_t modifiers = 0;
     std::uint32_t toggles = 0;
-    std::wstring* clipboardText = nullptr;
+    WriterEventType type = WriterEventType::Key;
 };
 
 /// @brief Действие, полученное из сырого события клавиатуры/мыши.

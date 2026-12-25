@@ -211,7 +211,6 @@ void KeyboardHook::handleKeyEvent(WPARAM wParam, const KBDLLHOOKSTRUCT& data) no
     }
 
     WriterEvent event;
-    event.type = WriterEventType::Key;
     event.wallTime = getCurrentLocalTime();
     event.monotonicMs = static_cast<std::uint64_t>(GetTickCount64());
     event.vkCode = data.vkCode;

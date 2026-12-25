@@ -3,6 +3,7 @@
 
 #include "LogPath.h"
 
+#include <memory>
 #include <string>
 
 #include <windows.h>
@@ -14,6 +15,22 @@ namespace
 {
 constexpr wchar_t kFallbackUserName[] = L"user";
 constexpr wchar_t kLogFileSuffix[] = L"_keylog.txt";
+
+/// @brief Освобождает строку, выделенную SHGetKnownFolderPath, через CoTaskMemFree.
+struct CoTaskMemDeleter
+{
+    /// @brief Освобождает память, если указатель не пуст.
+    /// @param pointer Указатель на строку, выделенную CoTaskMemAlloc/SHGetKnownFolderPath.
+    void operator()(wchar_t* pointer) const noexcept
+    {
+        if (pointer != nullptr)
+        {
+            CoTaskMemFree(pointer);
+        }
+    }
+};
+
+using CoTaskMemString = std::unique_ptr<wchar_t, CoTaskMemDeleter>;
 
 bool isForbiddenUserNameChar(wchar_t ch)
 {
@@ -114,7 +131,6 @@ LogPathResult buildLogPath(std::wstring_view documentsPath, std::wstring_view us
     }
     path += makeLogFileName(userName);
 
-    result.status = LogPathStatus::Success;
     result.path = std::move(path);
     return result;
 }
@@ -123,13 +139,10 @@ LogPathResult getLogFilePath()
 {
     PWSTR rawDocumentsPath = nullptr;
     const HRESULT hr = SHGetKnownFolderPath(FOLDERID_Documents, 0, nullptr, &rawDocumentsPath);
+    const CoTaskMemString documentsHolder(rawDocumentsPath);
+
     if (FAILED(hr) || rawDocumentsPath == nullptr || rawDocumentsPath[0] == L'\0')
     {
-        if (rawDocumentsPath != nullptr)
-        {
-            CoTaskMemFree(rawDocumentsPath);
-        }
-
         LogPathResult result;
         result.status = LogPathStatus::DocumentsUnavailable;
         result.errorCode = static_cast<unsigned long>(hr);
@@ -137,7 +150,6 @@ LogPathResult getLogFilePath()
     }
 
     std::wstring documentsPath(rawDocumentsPath);
-    CoTaskMemFree(rawDocumentsPath);
 
     std::wstring userName;
     if (!getCurrentUserName(userName))

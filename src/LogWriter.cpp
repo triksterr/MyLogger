@@ -321,6 +321,8 @@ void LogWriter::reportError(LogFileStatus status)
         }
         catch (...)
         {
+            // Исключение из колбэка не должно ронять поток-писатель; фиксируем факт в отладочном выводе.
+            OutputDebugStringW(L"LogWriter: exception in error callback\n");
         }
     }
 }

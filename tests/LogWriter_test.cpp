@@ -19,6 +19,9 @@ namespace mylogger
 {
 namespace
 {
+// V802: поля WriterEvent упорядочены по убыванию размера — структура занимает 72 байта на x64.
+static_assert(sizeof(WriterEvent) == 72, "WriterEvent must be 72 bytes on x64");
+
 const LocalTime kCreatedAt{2026, 12, 25, 11, 0, 0};
 const LocalTime kEventTime{2026, 12, 25, 11, 0, 5};
 const LocalTime kClipboardTime{2026, 12, 25, 11, 0, 7};
@@ -80,7 +83,6 @@ bool waitUntil(const std::function<bool()>& predicate, std::chrono::milliseconds
 WriterEvent makeKey(std::uint32_t vkCode, const LocalTime& wallTime, std::uint64_t monotonicMs)
 {
     WriterEvent event;
-    event.type = WriterEventType::Key;
     event.vkCode = vkCode;
     event.wallTime = wallTime;
     event.monotonicMs = monotonicMs;
