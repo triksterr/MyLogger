@@ -6,6 +6,7 @@ C:.
 |   AGENTS.md
 |   CMakeLists.txt
 |   CMakePresets.json
+|   MyLogger_Release.exe.lnk
 |   prj_path.bat
 |   README.md
 |   
@@ -17,11 +18,11 @@ C:.
 |   |   
 |   \---mylogger
 |       +---FileContentIndex
-|       |       1b51f7bf-a5c6-45cc-92c1-d13c6c254dfb.vsidx
-|       |       1dce2b84-5331-4969-beb6-b60286ec4ecd.vsidx
-|       |       3df78910-ebfc-4616-b396-3ded108b88ec.vsidx
-|       |       47dee528-05b4-478a-86fe-6cf9554d9666.vsidx
-|       |       ae4c97f4-013b-45ef-8357-1b4f4fa3932b.vsidx
+|       |       03b53a23-e885-4fe2-af58-4292882e41d9.vsidx
+|       |       4d7114da-36f4-4baf-9c00-48002d2b635a.vsidx
+|       |       6a90f698-190b-4d40-97c1-ab48aea5b5f5.vsidx
+|       |       843ff9df-ed9e-4a05-9221-1c7fb52d994a.vsidx
+|       |       c85e61b3-fcc3-4fe0-9834-0ac1d962a680.vsidx
 |       |       
 |       \---v17
 |           |   Browse.VC.db
@@ -60,12 +61,15 @@ C:.
 |           |       +---b855556f4a4eafae
 |           |       |       MYLOGGER.ipch
 |           |       |       
-|           |       \---d7e23c5a3c28c310
-|           |               CLIPBOARDMONITOR.ipch
+|           |       +---d7e23c5a3c28c310
+|           |       |       CLIPBOARDMONITOR.ipch
+|           |       |       
+|           |       \---ea71039971bdc811
+|           |               APP.ipch
 |           |               
 |           \---TestStore
 |               \---0
-|                       005.testlog
+|                       006.testlog
 |                       testlog.manifest
 |                       
 +---build
@@ -100,7 +104,7 @@ C:.
 |   |           \---reply
 |   |                   cache-v2-5f925aa2aae66ca91369.json
 |   |                   cmakeFiles-v1-97946db6898b4e518616.json
-|   |                   codemodel-v2-d33e39e488a213fe6c1f.json
+|   |                   codemodel-v2-ba1295f098704d4ea366.json
 |   |                   directory-.-Debug-d0094a50bb2071803777.json
 |   |                   directory-.-MinSizeRel-d0094a50bb2071803777.json
 |   |                   directory-.-Release-d0094a50bb2071803777.json
@@ -113,19 +117,19 @@ C:.
 |   |                   directory-_deps.googletest-build.googletest-MinSizeRel-2d593bbcceb5e12e57be.json
 |   |                   directory-_deps.googletest-build.googletest-Release-2d593bbcceb5e12e57be.json
 |   |                   directory-_deps.googletest-build.googletest-RelWithDebInfo-2d593bbcceb5e12e57be.json
-|   |                   index-2026-12-25T09-56-33-0003.json
-|   |                   target-ALL_BUILD-Debug-411a3a488f2fa0d86a84.json
-|   |                   target-ALL_BUILD-Debug-58b72b1e8840ac671441.json
-|   |                   target-ALL_BUILD-Debug-9fa54896336bcf9a26dc.json
-|   |                   target-ALL_BUILD-MinSizeRel-411a3a488f2fa0d86a84.json
-|   |                   target-ALL_BUILD-MinSizeRel-58b72b1e8840ac671441.json
-|   |                   target-ALL_BUILD-MinSizeRel-9fa54896336bcf9a26dc.json
-|   |                   target-ALL_BUILD-Release-411a3a488f2fa0d86a84.json
-|   |                   target-ALL_BUILD-Release-58b72b1e8840ac671441.json
-|   |                   target-ALL_BUILD-Release-9fa54896336bcf9a26dc.json
-|   |                   target-ALL_BUILD-RelWithDebInfo-411a3a488f2fa0d86a84.json
-|   |                   target-ALL_BUILD-RelWithDebInfo-58b72b1e8840ac671441.json
-|   |                   target-ALL_BUILD-RelWithDebInfo-9fa54896336bcf9a26dc.json
+|   |                   index-2026-12-25T10-15-16-0495.json
+|   |                   target-ALL_BUILD-Debug-22d92c1c705fa0883b5a.json
+|   |                   target-ALL_BUILD-Debug-32f53a0096474b82a215.json
+|   |                   target-ALL_BUILD-Debug-4ed9b7409092a8904aa5.json
+|   |                   target-ALL_BUILD-MinSizeRel-22d92c1c705fa0883b5a.json
+|   |                   target-ALL_BUILD-MinSizeRel-32f53a0096474b82a215.json
+|   |                   target-ALL_BUILD-MinSizeRel-4ed9b7409092a8904aa5.json
+|   |                   target-ALL_BUILD-Release-22d92c1c705fa0883b5a.json
+|   |                   target-ALL_BUILD-Release-32f53a0096474b82a215.json
+|   |                   target-ALL_BUILD-Release-4ed9b7409092a8904aa5.json
+|   |                   target-ALL_BUILD-RelWithDebInfo-22d92c1c705fa0883b5a.json
+|   |                   target-ALL_BUILD-RelWithDebInfo-32f53a0096474b82a215.json
+|   |                   target-ALL_BUILD-RelWithDebInfo-4ed9b7409092a8904aa5.json
 |   |                   target-gtest-Debug-22f3dae613c7be1beafc.json
 |   |                   target-gtest-MinSizeRel-cc72824c62dc71875e8a.json
 |   |                   target-gtest-Release-a82034d26b37f5e9142c.json
@@ -142,10 +146,10 @@ C:.
 |   |                   target-MyLoggerCore-MinSizeRel-6c488d69da7f83927d79.json
 |   |                   target-MyLoggerCore-Release-f8dde11d751f2edb5077.json
 |   |                   target-MyLoggerCore-RelWithDebInfo-0a7c0fd8996c6ff12281.json
-|   |                   target-MyLoggerTests-Debug-b77f51aab59d161bda67.json
-|   |                   target-MyLoggerTests-MinSizeRel-dffe79d325a6a2d316ef.json
-|   |                   target-MyLoggerTests-Release-77612fb9d5362a4180f0.json
-|   |                   target-MyLoggerTests-RelWithDebInfo-fb219fbe474162120600.json
+|   |                   target-MyLoggerTests-Debug-20406013c37270d38776.json
+|   |                   target-MyLoggerTests-MinSizeRel-2ac25ddb588f57aa7426.json
+|   |                   target-MyLoggerTests-Release-6a8627733f5bd7c48ae9.json
+|   |                   target-MyLoggerTests-RelWithDebInfo-f6ccb87a2ccca087b5af.json
 |   |                   target-ZERO_CHECK-Debug-1e10e82c916674c0f354.json
 |   |                   target-ZERO_CHECK-MinSizeRel-1e10e82c916674c0f354.json
 |   |                   target-ZERO_CHECK-Release-1e10e82c916674c0f354.json
@@ -1116,8 +1120,6 @@ C:.
 +---tasks
 |   |   !TODO.md
 |   |   README.md
-|   |   T-014-integrate-pipeline-log.md
-|   |   T-014-integrate-pipeline.md
 |   |   T-015-password-protection-log.md
 |   |   T-015-password-protection.md
 |   |   T-016-open-log-file-log.md
@@ -1134,6 +1136,8 @@ C:.
 |   |   T-021-installer-autostart.md
 |   |   T-022-log-backup-pair-log.md
 |   |   T-022-log-backup-pair.md
+|   |   T-024-caramba-switcher-log.md
+|   |   T-024-caramba-switcher.md
 |   |   _log-template.md
 |   |   _task-template.md
 |   |   _todo-template.md
@@ -1165,6 +1169,8 @@ C:.
 |           T-012-app-lifecycle.md
 |           T-013-tray-icon-log.md
 |           T-013-tray-icon.md
+|           T-014-integrate-pipeline-log.md
+|           T-014-integrate-pipeline.md
 |           T-023-pvs-fixes-log.md
 |           T-023-pvs-fixes.md
 |           

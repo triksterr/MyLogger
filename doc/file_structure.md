@@ -12,6 +12,7 @@ C:/Users/Alex/Documents/prog/mylogger
 |   AGENTS.md									# [RO]
 |   CMakeLists.txt
 |   CMakePresets.json
+|   MyLogger_Release.exe.lnk
 |   prj_path.bat
 |   README.md									# Стандартное описание проекта
 |   
@@ -76,8 +77,6 @@ C:/Users/Alex/Documents/prog/mylogger
 +---tasks										# ** Система управления задачами
 |   |   !TODO.md
 |   |   README.md								# [RO]
-|   |   T-014-integrate-pipeline-log.md
-|   |   T-014-integrate-pipeline.md
 |   |   T-015-password-protection-log.md
 |   |   T-015-password-protection.md
 |   |   T-016-open-log-file-log.md
@@ -94,6 +93,8 @@ C:/Users/Alex/Documents/prog/mylogger
 |   |   T-021-installer-autostart.md
 |   |   T-022-log-backup-pair-log.md
 |   |   T-022-log-backup-pair.md
+|   |   T-024-caramba-switcher-log.md
+|   |   T-024-caramba-switcher.md
 |   |   _log-template.md							# [RO]
 |   |   _task-template.md							# [RO]
 |   |   _todo-template.md							# [RO]
@@ -125,6 +126,8 @@ C:/Users/Alex/Documents/prog/mylogger
 |           T-012-app-lifecycle.md
 |           T-013-tray-icon-log.md
 |           T-013-tray-icon.md
+|           T-014-integrate-pipeline-log.md
+|           T-014-integrate-pipeline.md
 |           T-023-pvs-fixes-log.md
 |           T-023-pvs-fixes.md
 |           
