@@ -20,6 +20,7 @@ C:/Users/Alex/Documents/prog/mylogger
 |       analysis_1.md							# [RO]
 |       analysis_2.md							# [RO]
 |       Coding_rules.md							# [RO]
+|       Current_summary.md
 |       file_structure.md						# [RO]
 |       file_structure.txt						# [RO]
 |       my.md									# [RO]
@@ -62,8 +63,6 @@ C:/Users/Alex/Documents/prog/mylogger
 +---tasks										# ** Система управления задачами
 |   |   !TODO.md
 |   |   README.md								# [RO]
-|   |   T-010-clipboard-monitor-log.md
-|   |   T-010-clipboard-monitor.md
 |   |   T-011-resources-log.md
 |   |   T-011-resources.md
 |   |   T-012-app-lifecycle-log.md
@@ -111,6 +110,8 @@ C:/Users/Alex/Documents/prog/mylogger
 |           T-008-key-converter.md
 |           T-009-keyboard-hook-log.md
 |           T-009-keyboard-hook.md
+|           T-010-clipboard-monitor-log.md
+|           T-010-clipboard-monitor.md
 |           
 +---tests											# ** Тесты
 |       BlockBuffer_test.cpp

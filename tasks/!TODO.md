@@ -37,15 +37,10 @@
 
 ---
 
-Активная задача: T-010-clipboard-monitor
+Активная задача: T-011-resources
 
 ## Реестр
-[?] T-010-clipboard-monitor | P1 | Событийный монитор буфера обмена и дедупликация последних 10 блоков (Unicode/CF_TEXT/файлы) | зависит: - | тест: +
-file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-010-clipboard-monitor.md
-//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-010-clipboard-monitor.md
-file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-010-clipboard-monitor-log.md
-//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-010-clipboard-monitor-log.md
-[ ] T-011-resources | P1 | Ресурсы приложения: манифест comctl32 v6, версия 1.0.0, иконка-заглушка | зависит: - | тест: -
+[>] T-011-resources | P1 | Ресурсы приложения: манифест comctl32 v6, версия 1.0.0, иконка-заглушка | зависит: - | тест: -
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-011-resources.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-011-resources.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-011-resources-log.md
@@ -106,4 +101,5 @@ T-006-writer-core | P1 | Логика блоков писателя (5 с, Enter
 T-007-writer-thread | P1 | Поток-писатель и его остановка/join | выполнена: 2026-12-25
 T-008-key-converter | P1 | Конвертер клавиш в печатаемый текст и разделители (раскладка, AltGr, dead keys, служебные комбинации) | выполнена: 2026-12-25
 T-009-keyboard-hook | P1 | Минимальные LL-хуки клавиатуры и мыши: POD-события в очередь, состояние клавиатуры | выполнена: 2026-12-25
+T-010-clipboard-monitor | P1 | Событийный монитор буфера обмена и дедупликация последних 10 блоков (Unicode/CF_TEXT/файлы) | выполнена: 2026-12-25
 

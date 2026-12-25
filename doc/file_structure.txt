@@ -17,11 +17,11 @@ C:.
 |   |   
 |   \---mylogger
 |       +---FileContentIndex
-|       |       36bd0eb5-6aaa-4f19-a720-9d6f67818afc.vsidx
-|       |       66da75e9-2a31-4603-b5f9-1891e020009c.vsidx
-|       |       7321942c-bc4a-4243-9304-7e2d3d63c8cf.vsidx
-|       |       d42ae526-b8c0-44aa-9886-c72a1b0f1672.vsidx
+|       |       3bcd77f1-b40b-430e-b63a-0bfedfc5c84c.vsidx
+|       |       630d4292-2530-4efb-825d-62f0984756eb.vsidx
+|       |       8f7e6458-ca86-4136-954d-a1c4b4fec4af.vsidx
 |       |       d4514514-29c5-407b-b2fa-8bb40f824f4e.vsidx
+|       |       e33677d0-85e9-4da4-94d0-1406ae141339.vsidx
 |       |       
 |       \---v17
 |           |   Browse.VC.db
@@ -39,6 +39,9 @@ C:.
 |           |       +---230bafca35f5ea17
 |           |       |       GTEST-ALL.ipch
 |           |       |       
+|           |       +---575aad22288024d0
+|           |       |       CLIPBOARDMONITOR_TEST.ipch
+|           |       |       
 |           |       +---6f5414a99c694ccb
 |           |       |       LOGWRITER_TEST.ipch
 |           |       |       
@@ -51,12 +54,15 @@ C:.
 |           |       +---b76332bb92cfe8c1
 |           |       |       KEYCONVERTER.ipch
 |           |       |       
-|           |       \---b855556f4a4eafae
-|           |               MYLOGGER.ipch
+|           |       +---b855556f4a4eafae
+|           |       |       MYLOGGER.ipch
+|           |       |       
+|           |       \---d7e23c5a3c28c310
+|           |               CLIPBOARDMONITOR.ipch
 |           |               
 |           \---TestStore
 |               \---0
-|                       002.testlog
+|                       003.testlog
 |                       testlog.manifest
 |                       
 +---build
@@ -994,6 +1000,7 @@ C:.
 |   |   analysis_1.md
 |   |   analysis_2.md
 |   |   Coding_rules.md
+|   |   Current_summary.md
 |   |   file_structure.md
 |   |   file_structure.md.bak
 |   |   file_structure.txt
@@ -1005,6 +1012,8 @@ C:.
 |   \---code
 |           BlockBuffer.cpp.brief.md
 |           BlockBuffer.h.brief.md
+|           ClipboardMonitor.cpp.brief.md
+|           ClipboardMonitor.h.brief.md
 |           EventQueue.h.brief.md
 |           KeyboardHook.cpp.brief.md
 |           KeyboardHook.h.brief.md
@@ -1061,8 +1070,6 @@ C:.
 +---tasks
 |   |   !TODO.md
 |   |   README.md
-|   |   T-010-clipboard-monitor-log.md
-|   |   T-010-clipboard-monitor.md
 |   |   T-011-resources-log.md
 |   |   T-011-resources.md
 |   |   T-012-app-lifecycle-log.md
@@ -1110,6 +1117,8 @@ C:.
 |           T-008-key-converter.md
 |           T-009-keyboard-hook-log.md
 |           T-009-keyboard-hook.md
+|           T-010-clipboard-monitor-log.md
+|           T-010-clipboard-monitor.md
 |           
 +---tests
 |       BlockBuffer_test.cpp
