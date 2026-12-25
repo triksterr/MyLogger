@@ -36,6 +36,7 @@ C:/Users/Alex/Documents/prog/mylogger
 +---src											# ** Файлы исходного кода
 |       BlockBuffer.cpp
 |       BlockBuffer.h
+|       EventQueue.h
 |       LogFile.cpp
 |       LogFile.h
 |       LogFormatter.cpp
@@ -101,6 +102,7 @@ C:/Users/Alex/Documents/prog/mylogger
 |           
 +---tests											# ** Тесты
 |       BlockBuffer_test.cpp
+|       EventQueue_test.cpp
 |       LogFile_test.cpp
 |       LogFormatter_test.cpp
 |       LogPath_test.cpp

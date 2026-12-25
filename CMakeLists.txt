@@ -71,6 +71,7 @@ if(MYLOGGER_BUILD_TESTS)
     add_executable(MyLoggerTests
         tests/smoke_test.cpp
         tests/BlockBuffer_test.cpp
+        tests/EventQueue_test.cpp
         tests/LogFile_test.cpp
         tests/LogFormatter_test.cpp
         tests/LogPath_test.cpp
