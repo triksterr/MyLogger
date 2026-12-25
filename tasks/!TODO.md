@@ -40,7 +40,7 @@
 Активная задача: T-012-app-lifecycle
 
 ## Реестр
-[>] T-012-app-lifecycle | P1 | WinMain, скрытое окно, single instance, TaskDialog, жизненный цикл | зависит: T-011 | тест: -
+[?] T-012-app-lifecycle | P1 | WinMain, скрытое окно, single instance, TaskDialog, жизненный цикл | зависит: T-011 | тест: +
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-012-app-lifecycle.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-012-app-lifecycle.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-012-app-lifecycle-log.md
