@@ -40,7 +40,7 @@
 Активная задача: T-011-resources
 
 ## Реестр
-[>] T-011-resources | P1 | Ресурсы приложения: манифест comctl32 v6, версия 1.0.0, иконка-заглушка | зависит: - | тест: -
+[?] T-011-resources | P1 | Ресурсы приложения: манифест comctl32 v6, версия 1.0.0, иконка-заглушка | зависит: - | тест: +
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-011-resources.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-011-resources.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-011-resources-log.md
