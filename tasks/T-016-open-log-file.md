@@ -8,7 +8,7 @@
 Реализовать открытие файла лога редактором по умолчанию для `.txt`: `flush` перед открытием, best-effort readonly, безопасная попытка прокрутки в конец (`Ctrl+End`) без отправки ввода чужому окну.
 
 ## Область (scope)
-Создавать/изменять: `src/LogOpener.h`, `src/LogOpener.cpp`, `tests/LogOpener_test.cpp`, `src/App.h`, `src/App.cpp`, `src/TrayIcon.cpp`, `src/mylogger.cpp`, `CMakeLists.txt`.
+Создавать/изменять: `src/LogOpener.h`, `src/LogOpener.cpp`, `tests/LogOpener_test.cpp`, `src/App.h`, `src/App.cpp`, `src/LogWriter.h`, `src/LogWriter.cpp` (синхронный flush перед открытием), `src/TrayIcon.cpp`, `src/mylogger.cpp`, `CMakeLists.txt`, `tests/LogWriter_test.cpp`.
 **Не трогать!**: файлы с `READONLY!`/«ТОЛЬКО ДЛЯ ЧТЕНИЯ!» в заголовке или `[RO]` в `doc/file_structure.md`, а также `scripts/`, `utils/`, `tasks/!TODO.md`, шаблоны `tasks/_*-template.md`, файлы других задач.
 
 ## Контекст и ссылки

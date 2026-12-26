@@ -37,10 +37,10 @@
 
 ---
 
-Активная задача: -
+Активная задача: T-016-open-log-file
 
 ## Реестр
-[ ] T-016-open-log-file | P2 | Открытие лога в редакторе по умолчанию + безопасная попытка Ctrl+End | зависит: T-013, T-014 | тест: -
+[>] T-016-open-log-file | P2 | Открытие лога в редакторе по умолчанию + безопасная попытка Ctrl+End | зависит: T-013, T-014 | тест: -
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-016-open-log-file.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-016-open-log-file.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-016-open-log-file-log.md
