@@ -6,7 +6,7 @@
 
 #pragma code_page(65001)
 
-// Иконка приложения-заглушка.
+// Иконка приложения
 IDI_APP_ICON ICON "app.ico"
 
 // Манифест comctl32 v6, supportedOS и DPI (RT_MANIFEST = 24).
