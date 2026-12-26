@@ -81,6 +81,8 @@ C:/Users/Alex/Documents/prog/mylogger
 |       MouseHook.cpp
 |       MouseHook.h
 |       mylogger.cpp
+|       PasswordGuard.cpp
+|       PasswordGuard.h
 |       SingleInstance.cpp
 |       SingleInstance.h
 |       StartupDialog.cpp
@@ -170,6 +172,7 @@ C:/Users/Alex/Documents/prog/mylogger
 |       LogWriter_test.cpp
 |       manual_tests.md
 |       MouseHook_test.cpp
+|       PasswordGuard_test.cpp
 |       SingleInstance_test.cpp
 |       smoke_test.cpp
 |       Utf8_test.cpp

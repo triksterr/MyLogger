@@ -162,7 +162,7 @@ KeyboardHook::~KeyboardHook()
     stop();
 }
 
-bool KeyboardHook::start(LogWriter& writer)
+bool KeyboardHook::start(LogWriter& writer, const PasswordGuard* passwordGuard)
 {
     if (m_hook != nullptr || s_activeKeyboardHook != nullptr)
     {
@@ -174,11 +174,13 @@ bool KeyboardHook::start(LogWriter& writer)
         (GetKeyState(VK_NUMLOCK) & 0x0001) != 0,
         (GetKeyState(VK_SCROLL) & 0x0001) != 0);
     m_writer = &writer;
+    m_passwordGuard = passwordGuard;
 
     HHOOK hook = SetWindowsHookExW(WH_KEYBOARD_LL, &KeyboardHook::hookProc, GetModuleHandleW(nullptr), 0);
     if (hook == nullptr)
     {
         m_writer = nullptr;
+        m_passwordGuard = nullptr;
         return false;
     }
 
@@ -199,6 +201,7 @@ void KeyboardHook::stop()
         m_hook = nullptr;
     }
     m_writer = nullptr;
+    m_passwordGuard = nullptr;
 }
 
 bool KeyboardHook::isInstalled() const noexcept
@@ -246,6 +249,13 @@ void KeyboardHook::handleKeyEvent(WPARAM wParam, const KBDLLHOOKSTRUCT& data) no
         {
             return;
         }
+    }
+
+    if (m_passwordGuard != nullptr && m_passwordGuard->shouldBlockInput())
+    {
+        // Фокус в поле пароля: не логируем ввод и принудительно закрываем активный блок.
+        m_writer->flushActiveBlock();
+        return;
     }
 
     WriterEvent event;

@@ -66,7 +66,10 @@ MouseHook::~MouseHook()
     stop();
 }
 
-bool MouseHook::start(LogWriter& writer, const KeyboardStateTracker& state)
+bool MouseHook::start(
+    LogWriter& writer,
+    const KeyboardStateTracker& state,
+    const PasswordGuard* passwordGuard)
 {
     if (m_hook != nullptr || s_activeMouseHook != nullptr)
     {
@@ -75,12 +78,14 @@ bool MouseHook::start(LogWriter& writer, const KeyboardStateTracker& state)
 
     m_writer = &writer;
     m_state = &state;
+    m_passwordGuard = passwordGuard;
 
     HHOOK hook = SetWindowsHookExW(WH_MOUSE_LL, &MouseHook::hookProc, GetModuleHandleW(nullptr), 0);
     if (hook == nullptr)
     {
         m_writer = nullptr;
         m_state = nullptr;
+        m_passwordGuard = nullptr;
         return false;
     }
 
@@ -102,6 +107,7 @@ void MouseHook::stop()
     }
     m_writer = nullptr;
     m_state = nullptr;
+    m_passwordGuard = nullptr;
 }
 
 bool MouseHook::isInstalled() const noexcept
@@ -122,6 +128,14 @@ void MouseHook::handleMouseEvent(WPARAM wParam, const MSLLHOOKSTRUCT& data) noex
 {
     if (m_writer == nullptr || m_state == nullptr)
     {
+        return;
+    }
+
+    if (m_passwordGuard != nullptr && m_passwordGuard->shouldBlockInput()
+        && isSupportedMouseButtonDown(static_cast<UINT>(wParam)))
+    {
+        // Клик в поле пароля: не добавляем разделитель и закрываем активный блок.
+        m_writer->flushActiveBlock();
         return;
     }
 

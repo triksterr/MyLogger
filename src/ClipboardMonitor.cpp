@@ -3,6 +3,8 @@
 
 #include "ClipboardMonitor.h"
 
+#include <cstring>
+
 #include <shellapi.h>
 
 #include "LogFormatter.h"
@@ -129,6 +131,45 @@ std::wstring readAnsiClipboardText()
     GlobalUnlock(data);
     return decodeClipboardAnsiText(text);
 }
+
+/// @brief Проверяет форматы исключения буфера (вызывать при открытом буфере обмена).
+/// @return true, если содержимое нужно исключить из логирования.
+bool isClipboardExcludedFromMonitoring()
+{
+    const UINT excludeFormat = RegisterClipboardFormatW(L"ExcludeClipboardContentFromMonitorProcessing");
+    if (excludeFormat != 0 && IsClipboardFormatAvailable(excludeFormat))
+    {
+        return true;
+    }
+
+    const UINT canIncludeFormat = RegisterClipboardFormatW(L"CanIncludeInClipboardHistory");
+    if (canIncludeFormat == 0 || !IsClipboardFormatAvailable(canIncludeFormat))
+    {
+        return false;
+    }
+
+    const HANDLE data = GetClipboardData(canIncludeFormat);
+    if (data == nullptr)
+    {
+        return false;
+    }
+
+    const void* locked = GlobalLock(data);
+    if (locked == nullptr)
+    {
+        return false;
+    }
+
+    bool excluded = false;
+    if (GlobalSize(data) >= sizeof(std::uint32_t))
+    {
+        std::uint32_t value = 0;
+        std::memcpy(&value, locked, sizeof(value));
+        excluded = isClipboardExcludedByHistoryFlag(value);
+    }
+    GlobalUnlock(data);
+    return excluded;
+}
 }
 
 std::wstring normalizeClipboardLineEndings(std::wstring_view text)
@@ -204,6 +245,11 @@ std::wstring decodeClipboardAnsiText(std::string_view text)
     return result;
 }
 
+bool isClipboardExcludedByHistoryFlag(std::uint32_t value) noexcept
+{
+    return value == 0;
+}
+
 ClipboardDeduplicator::ClipboardDeduplicator(std::size_t maxEntries)
     : m_maxEntries(maxEntries)
 {
@@ -257,8 +303,12 @@ std::size_t ClipboardDeduplicator::size() const noexcept
     return m_recent.size();
 }
 
-ClipboardMonitor::ClipboardMonitor(LogWriter& writer, std::size_t maxEntries)
+ClipboardMonitor::ClipboardMonitor(
+    LogWriter& writer,
+    std::size_t maxEntries,
+    bool secretProtectionEnabled)
     : m_writer(writer)
+    , m_secretProtectionEnabled(secretProtectionEnabled)
     , m_dedup(maxEntries)
 {
 }
@@ -313,6 +363,11 @@ bool ClipboardMonitor::processClipboardChange()
 {
     ClipboardScope clipboard(m_window);
     if (!clipboard.isOpen())
+    {
+        return false;
+    }
+
+    if (m_secretProtectionEnabled && isClipboardExcludedFromMonitoring())
     {
         return false;
     }

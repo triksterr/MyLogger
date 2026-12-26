@@ -7,6 +7,7 @@
 
 #include "KeyboardHook.h"
 #include "LogWriter.h"
+#include "PasswordGuard.h"
 
 namespace mylogger
 {
@@ -46,8 +47,12 @@ public:
     /// @brief Устанавливает хук мыши.
     /// @param writer Поток-писатель, получающий POD-события.
     /// @param state Трекер состояния клавиатуры (тоглы; модификаторы читаются из ОС).
+    /// @param passwordGuard Защита секретов (может быть nullptr).
     /// @return true при успешной установке хука.
-    bool start(LogWriter& writer, const KeyboardStateTracker& state);
+    bool start(
+        LogWriter& writer,
+        const KeyboardStateTracker& state,
+        const PasswordGuard* passwordGuard = nullptr);
 
     /// @brief Снимает хук (идемпотентно).
     void stop();
@@ -71,6 +76,7 @@ private:
 
     LogWriter* m_writer = nullptr;                  ///< Поток-писатель (не владеет).
     const KeyboardStateTracker* m_state = nullptr;  ///< Состояние клавиатуры (не владеет).
+    const PasswordGuard* m_passwordGuard = nullptr; ///< Защита секретов (не владеет).
     HHOOK m_hook = nullptr;                         ///< Хэндл установленного хука.
 };
 }

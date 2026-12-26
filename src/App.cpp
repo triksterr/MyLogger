@@ -19,6 +19,7 @@
 #include "LogPath.h"
 #include "LogWriter.h"
 #include "MouseHook.h"
+#include "PasswordGuard.h"
 #include "SingleInstance.h"
 #include "StartupDialog.h"
 #include "TrayIcon.h"
@@ -90,8 +91,10 @@ class Application
 public:
     /// @brief Конструктор.
     /// @param instance Экземпляр приложения.
-    explicit Application(HINSTANCE instance)
+    /// @param secretProtectionEnabled Включена ли защита секретов.
+    explicit Application(HINSTANCE instance, bool secretProtectionEnabled)
         : m_instance(instance)
+        , m_passwordGuard(secretProtectionEnabled)
         , m_writer(
               [this](const WriterEvent& event)
               {
@@ -101,7 +104,7 @@ public:
               {
                   reportWriterError(status);
               })
-        , m_clipboardMonitor(m_writer)
+        , m_clipboardMonitor(m_writer, 10, m_passwordGuard.isEnabled())
     {
     }
 
@@ -155,6 +158,7 @@ private:
 
     HINSTANCE m_instance = nullptr;            // Экземпляр приложения.
     SingleInstance m_singleInstance;           // Защита от второго экземпляра.
+    PasswordGuard m_passwordGuard;             // Защита секретов (ES_PASSWORD, форматы буфера).
     KeyConverter m_keyConverter;               // Конвертер событий клавиатуры/мыши.
     LogWriter m_writer;                        // Поток-писатель лога.
     ClipboardMonitor m_clipboardMonitor;       // Мониторинг буфера обмена.
@@ -291,14 +295,14 @@ void Application::handleKeyboardToggled(bool enabled)
         return;
     }
 
-    if (!m_keyboardHook.start(m_writer))
+    if (!m_keyboardHook.start(m_writer, &m_passwordGuard))
     {
         m_keyboardEnabled = false;
         m_tray.setKeyboardEnabled(false);
         showWarning(L"Failed to install the keyboard hook. Keyboard logging remains disabled.");
         return;
     }
-    if (!m_mouseHook.start(m_writer, m_keyboardHook.state()))
+    if (!m_mouseHook.start(m_writer, m_keyboardHook.state(), &m_passwordGuard))
     {
         m_keyboardHook.stop();
         m_keyboardEnabled = false;
@@ -502,12 +506,12 @@ int Application::run()
         return 1;
     }
 
-    if (!m_keyboardHook.start(m_writer))
+    if (!m_keyboardHook.start(m_writer, &m_passwordGuard))
     {
         showFatalError(L"Failed to install the keyboard hook. MyLogger will exit.");
         return 1;
     }
-    if (!m_mouseHook.start(m_writer, m_keyboardHook.state()))
+    if (!m_mouseHook.start(m_writer, m_keyboardHook.state(), &m_passwordGuard))
     {
         showFatalError(L"Failed to install the mouse hook. MyLogger will exit.");
         return 1;
@@ -574,14 +578,14 @@ int Application::run()
 }
 }
 
-int runApplication(HINSTANCE instance, int showCommand)
+int runApplication(HINSTANCE instance, int showCommand, bool secretProtectionEnabled)
 {
     (void)showCommand;
 
     try
     {
         // Application содержит LogWriter с очередью событий (~295 КБ) — размещаем в куче, а не на стеке.
-        auto app = std::make_unique<Application>(instance);
+        auto app = std::make_unique<Application>(instance, secretProtectionEnabled);
         return app->run();
     }
     catch (...)

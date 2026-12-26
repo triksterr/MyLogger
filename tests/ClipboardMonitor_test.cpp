@@ -43,6 +43,14 @@ TEST(ClipboardMonitorTests, Should_DecodeAnsiText_When_AsciiGiven)
     EXPECT_TRUE(decodeClipboardAnsiText("").empty());
 }
 
+// Формат CanIncludeInClipboardHistory со значением 0 исключает содержимое буфера.
+TEST(ClipboardMonitorTests, Should_ExcludeClipboard_When_HistoryFlagValueZero)
+{
+    EXPECT_TRUE(isClipboardExcludedByHistoryFlag(0));
+    EXPECT_FALSE(isClipboardExcludedByHistoryFlag(1));
+    EXPECT_FALSE(isClipboardExcludedByHistoryFlag(0xFFFFFFFFu));
+}
+
 // После запоминания текст считается дубликатом и находится в истории.
 TEST(ClipboardMonitorTests, Should_FindTextAfterRemember_When_TextRemembered)
 {

@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.21)
 
-project(MyLogger VERSION 1.1.0 LANGUAGES CXX RC)
+project(MyLogger VERSION 1.2.0 LANGUAGES CXX RC)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -27,6 +27,7 @@ add_library(MyLoggerCore STATIC
     src/LogPath.cpp
     src/LogWriter.cpp
     src/MouseHook.cpp
+    src/PasswordGuard.cpp
     src/SingleInstance.cpp
     src/Utf8.cpp
     src/WriterCore.cpp
@@ -105,6 +106,7 @@ if(MYLOGGER_BUILD_TESTS)
         tests/LogPath_test.cpp
         tests/LogWriter_test.cpp
         tests/MouseHook_test.cpp
+        tests/PasswordGuard_test.cpp
         tests/SingleInstance_test.cpp
         tests/Utf8_test.cpp
         tests/WriterCore_test.cpp

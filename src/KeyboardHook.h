@@ -7,6 +7,7 @@
 
 #include "KeyConverter.h"
 #include "LogWriter.h"
+#include "PasswordGuard.h"
 
 namespace mylogger
 {
@@ -69,8 +70,9 @@ public:
 
     /// @brief Устанавливает хук клавиатуры.
     /// @param writer Поток-писатель, получающий POD-события.
+    /// @param passwordGuard Защита секретов (может быть nullptr — без проверки парольных полей).
     /// @return true при успешной установке хука.
-    bool start(LogWriter& writer);
+    bool start(LogWriter& writer, const PasswordGuard* passwordGuard = nullptr);
 
     /// @brief Снимает хук (идемпотентно).
     void stop();
@@ -96,8 +98,9 @@ private:
     /// @param data Данные KBDLLHOOKSTRUCT.
     void handleKeyEvent(WPARAM wParam, const KBDLLHOOKSTRUCT& data) noexcept;
 
-    LogWriter* m_writer = nullptr;          ///< Поток-писатель (не владеет).
-    HHOOK m_hook = nullptr;                 ///< Хэндл установленного хука.
+    LogWriter* m_writer = nullptr;                  ///< Поток-писатель (не владеет).
+    const PasswordGuard* m_passwordGuard = nullptr; ///< Защита секретов (не владеет).
+    HHOOK m_hook = nullptr;                         ///< Хэндл установленного хука.
     KeyboardStateTracker m_state;           ///< Состояние модификаторов/тоглов.
 };
 }

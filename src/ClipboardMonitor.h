@@ -4,6 +4,7 @@
 #pragma once
 
 #include <cstddef>
+#include <cstdint>
 #include <deque>
 #include <string>
 #include <string_view>
@@ -29,6 +30,11 @@ std::wstring formatClipboardFileList(const std::vector<std::wstring>& filePaths)
 /// @param text ANSI-текст из буфера обмена.
 /// @return Строка UTF-16 либо пустая строка при ошибке/пустом входе.
 std::wstring decodeClipboardAnsiText(std::string_view text);
+
+/// @brief Проверяет, исключён ли буфер по значению формата CanIncludeInClipboardHistory.
+/// @param value Значение формата CanIncludeInClipboardHistory.
+/// @return true, если значение равно 0 (содержимое нужно исключить из логирования).
+bool isClipboardExcludedByHistoryFlag(std::uint32_t value) noexcept;
 
 /// @brief Кольцевая история последних буферных блоков для дедупликации.
 class ClipboardDeduplicator
@@ -66,7 +72,11 @@ public:
     /// @brief Конструктор.
     /// @param writer Поток-писатель, получающий буферные события.
     /// @param maxEntries Размер окна дедупликации (по умолчанию 10).
-    explicit ClipboardMonitor(LogWriter& writer, std::size_t maxEntries = 10);
+    /// @param secretProtectionEnabled Учитывать форматы исключения буфера (по умолчанию true).
+    explicit ClipboardMonitor(
+        LogWriter& writer,
+        std::size_t maxEntries = 10,
+        bool secretProtectionEnabled = true);
     ~ClipboardMonitor();
 
     ClipboardMonitor(const ClipboardMonitor&) = delete;
@@ -96,6 +106,7 @@ private:
     LogWriter& m_writer;          // Поток-писатель (не владеет).
     HWND m_window = nullptr;      // Скрытое окно-владелец слушателя.
     bool m_isListening = false;   // Признак активного слушателя.
+    bool m_secretProtectionEnabled = true; // Учитывать форматы исключения буфера.
     ClipboardDeduplicator m_dedup; // История последних буферных блоков.
 };
 }
