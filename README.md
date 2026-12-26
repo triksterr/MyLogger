@@ -80,7 +80,7 @@ scripts\test.bat Debug
 
 ## CI и релизы
 
-- `.github/workflows/ci.yml` — сборка и тесты Debug/Release на `windows-latest` при `push`, `pull_request` и ручном запуске.
+- `.github/workflows/ci.yml` — сборка и тесты Debug/Release на `windows-2022` (Visual Studio 2022) при `push`, `pull_request` и ручном запуске.
 - `.github/workflows/release.yml` — сборка Release, тесты и публикация GitHub Release с артефактом `MyLogger-win-x64.exe` по тегам `v*`.
 
 ## Ограничения и известные особенности (текущее состояние 1.0.0)
