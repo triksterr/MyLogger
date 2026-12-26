@@ -33,3 +33,11 @@
 Отступления от ТЗ: нет.
 Открытые вопросы: тестовый прогон на GitHub после пуша/тега Alex.
 Предложение следующего шага: возврат к T-015 (версия 1.1.0).
+
+2026-12-26, сессия 3 (после пуша на GitHub)
+Сделано: Release workflow успешно выполнен на GitHub (сборка Release, тесты, артефакт `MyLogger-win-x64.exe`, GitHub Release). Получены предупреждения о Node.js 20 у `actions/checkout@v4`, `actions/upload-artifact@v4`, `actions/download-artifact@v4`, `softprops/action-gh-release@v2`. Версии actions обновлены до поддерживающих `node24` (`bd159b3`): `checkout@v7`, `upload-artifact@v7`, `download-artifact@v8`, `action-gh-release@v3` (проверено по их `action.yml`).
+Файлы: изменены `.github/workflows/ci.yml`, `.github/workflows/release.yml`, `tasks/!TODO.md`, `tasks/old/T-019-release-workflow-log.md`; созданы `tasks/T-028-readme-github.md`, `tasks/T-028-readme-github-log.md`.
+Решения: использовать актуальные версии actions на Node 24; предупреждения должны исчезнуть при следующих запусках (release — на следующем теге).
+Отступления от ТЗ: нет.
+Открытые вопросы: проверить отсутствие предупреждений на следующем запуске CI/новом теге.
+Предложение следующего шага: зафиксировать изменения, перейти к T-016 (после перестановки), затем T-015; T-028 — после T-015/T-016.
