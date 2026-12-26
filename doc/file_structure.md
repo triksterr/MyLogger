@@ -97,8 +97,6 @@ C:/Users/Alex/Documents/prog/mylogger
 +---tasks										# ** Система управления задачами
 |   |   !TODO.md
 |   |   README.md								# [RO]
-|   |   T-015-password-protection-log.md
-|   |   T-015-password-protection.md
 |   |   T-020-win7-verify-log.md
 |   |   T-020-win7-verify.md
 |   |   T-021-installer-autostart-log.md
@@ -142,6 +140,8 @@ C:/Users/Alex/Documents/prog/mylogger
 |           T-013-tray-icon.md
 |           T-014-integrate-pipeline-log.md
 |           T-014-integrate-pipeline.md
+|           T-015-password-protection-log.md
+|           T-015-password-protection.md
 |           T-016-open-log-file-log.md
 |           T-016-open-log-file.md
 |           T-017-ci-build-tests-log.md

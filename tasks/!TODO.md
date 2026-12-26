@@ -37,20 +37,15 @@
 
 ---
 
-Активная задача: T-015-password-protection
+Активная задача: T-028-readme-github
 
 ## Реестр
-[?] T-015-password-protection | P2 | Best-effort защита паролей (ES_PASSWORD, форматы исключения буфера) | зависит: T-010, T-014 | тест: +
-file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-015-password-protection.md
-//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-015-password-protection.md
-file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-015-password-protection-log.md
-//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-015-password-protection-log.md
 [ ] T-026-log-file-control | P3 | Контроль внешнего изменения/удаления файла лога (обнаружение и переоткрытие, best-effort) | зависит: T-014 | тест: -
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-026-log-file-control.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-026-log-file-control.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-026-log-file-control-log.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-026-log-file-control-log.md
-[ ] T-028-readme-github | P2 | Полноценный README для GitHub (включая английскую версию) | зависит: T-015, T-016 | тест: -
+[>] T-028-readme-github | P2 | Полноценный README для GitHub (включая английскую версию) | зависит: T-015, T-016 | тест: -
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-028-readme-github.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-028-readme-github.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-028-readme-github-log.md
@@ -81,7 +76,8 @@ T-025-manual-test-fixes | P1 | Исправления по ручным тест
 T-023-pvs-fixes | P2 | Исправление замечаний PVS-Studio по собственному коду (V565, V809, V802, V1048) | выполнена: 2026-12-25
 T-017-ci-build-tests | P2 | GitHub Actions: сборка и тесты (windows-latest) | выполнена: 2026-12-26
 T-016-open-log-file | P2 | Открытие лога в редакторе по умолчанию + безопасная попытка Ctrl+End | выполнена: 2026-12-26
+T-015-password-protection | P2 | Best-effort защита паролей (ES_PASSWORD, форматы исключения буфера) | выполнена: 2026-12-26
 T-018-readme | P2 | Переписать README (возможности, формат, сборка, ограничения) | выполнена: 2026-12-26
-T-019-release-workflow | P2 | GitHub Actions: автоматический релиз по тегам v* (как в BriefMaker) | выполнена: 2026-12-26
+T-019-release-workflow | P2 | GitHub Actions: автоматический релиз по тегам vN.N.N (как в BriefMaker) | выполнена: 2026-12-26
 T-027-github-hygiene | P1 | Гигиена репозитория для GitHub: .gitignore, LICENSE (MIT), tests/manual_tests.md | выполнена: 2026-12-26
 

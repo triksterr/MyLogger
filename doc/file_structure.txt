@@ -26,16 +26,14 @@ C:.
 |   |   
 |   \---mylogger
 |       +---FileContentIndex
+|       |       0e6562cb-62bd-4a89-8334-59d69ed1d65e.vsidx
 |       |       2709a04d-58c1-4c1d-be41-cb10d3aa4ebe.vsidx
-|       |       28f78699-fa47-47cf-a099-d79714b77964.vsidx
 |       |       5d0556d5-443d-4369-8599-ad48e25dc914.vsidx
 |       |       c23fba7f-c624-48be-b45d-78821d0733b6.vsidx
 |       |       fec70516-beba-41dc-aea7-26af4189bc74.vsidx
 |       |       
 |       \---v17
 |           |   Browse.VC.db
-|           |   Browse.VC.db-shm
-|           |   Browse.VC.db-wal
 |           |   DocumentLayout.backup.json
 |           |   DocumentLayout.json
 |           |   Solution.VC.db
@@ -1152,8 +1150,6 @@ C:.
 +---tasks
 |   |   !TODO.md
 |   |   README.md
-|   |   T-015-password-protection-log.md
-|   |   T-015-password-protection.md
 |   |   T-020-win7-verify-log.md
 |   |   T-020-win7-verify.md
 |   |   T-021-installer-autostart-log.md
@@ -1197,6 +1193,8 @@ C:.
 |           T-013-tray-icon.md
 |           T-014-integrate-pipeline-log.md
 |           T-014-integrate-pipeline.md
+|           T-015-password-protection-log.md
+|           T-015-password-protection.md
 |           T-016-open-log-file-log.md
 |           T-016-open-log-file.md
 |           T-017-ci-build-tests-log.md
