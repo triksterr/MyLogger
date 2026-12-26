@@ -3,8 +3,13 @@
 
 #include "LogOpener.h"
 
+#include <cwchar>
+#include <filesystem>
+#include <string>
+
 #include <windows.h>
 #include <shellapi.h>
+#include <shlwapi.h>
 
 namespace mylogger
 {
@@ -13,6 +18,95 @@ namespace
 constexpr wchar_t kVerbOpenReadonly[] = L"openreadonly";
 constexpr wchar_t kVerbOpen[] = L"open";
 constexpr DWORD kForegroundPollMs = 50;
+constexpr DWORD kPathBufferSize = 1024;
+
+/// @brief Возвращает путь к исполняемому файлу обработчика `.txt` по умолчанию.
+/// @return Полный путь к exe либо пустая строка, если ассоциация недоступна.
+std::wstring getDefaultTextEditorExecutable()
+{
+    wchar_t buffer[kPathBufferSize] = {};
+    DWORD size = kPathBufferSize;
+    const HRESULT hr = AssocQueryStringW(
+        ASSOCF_NONE,
+        ASSOCSTR_EXECUTABLE,
+        L".txt",
+        L"open",
+        buffer,
+        &size);
+    if (FAILED(hr))
+    {
+        return {};
+    }
+    return std::wstring(buffer);
+}
+
+/// @brief Проверяет, что процесс с указанным PID запущен из заданного exe-файла.
+/// @param processId PID процесса.
+/// @param executablePath Ожидаемый полный путь к exe.
+/// @return true, если путь к образу процесса совпадает с ожидаемым.
+bool processMatchesExecutable(DWORD processId, const std::wstring& executablePath)
+{
+    if (processId == 0 || executablePath.empty())
+    {
+        return false;
+    }
+
+    HANDLE process = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, processId);
+    if (process == nullptr)
+    {
+        return false;
+    }
+
+    wchar_t imagePath[kPathBufferSize] = {};
+    DWORD size = kPathBufferSize;
+    const BOOL isQueried = QueryFullProcessImageNameW(process, 0, imagePath, &size);
+    CloseHandle(process);
+    if (!isQueried)
+    {
+        return false;
+    }
+
+    return _wcsicmp(imagePath, executablePath.c_str()) == 0;
+}
+
+/// @brief Проверяет, что активное окно — окно редактора с открытым файлом лога.
+/// @param window Хэндл активного окна.
+/// @param launchedProcessId PID процесса, возвращённый ShellExecuteExW (может быть 0).
+/// @param editorExecutable Путь к exe обработчика `.txt` по умолчанию (может быть пустым).
+/// @param fileName Имя файла лога для проверки в заголовке окна.
+/// @return true, если окно принадлежит редактору и показывает файл лога.
+bool isEditorForegroundWindow(
+    HWND window,
+    DWORD launchedProcessId,
+    const std::wstring& editorExecutable,
+    const std::wstring& fileName)
+{
+    if (window == nullptr || fileName.empty())
+    {
+        return false;
+    }
+
+    wchar_t title[1024] = {};
+    if (GetWindowTextW(window, title, static_cast<int>(_countof(title))) <= 0)
+    {
+        return false;
+    }
+    if (StrStrIW(title, fileName.c_str()) == nullptr)
+    {
+        return false;
+    }
+
+    DWORD windowProcessId = 0;
+    GetWindowThreadProcessId(window, &windowProcessId);
+    if (canSendScrollToProcess(launchedProcessId, windowProcessId))
+    {
+        return true;
+    }
+
+    // Одноэкземплярный редактор (например, уже запущенный Notepad++): ShellExecuteExW
+    // возвращает короткоживущий лаунчер, а окно принадлежит существующему процессу редактора.
+    return processMatchesExecutable(windowProcessId, editorExecutable);
+}
 
 /// @brief Запускает ShellExecuteExW с указанным verb.
 /// @param logPath Путь к файлу лога.
@@ -53,14 +147,19 @@ bool shellOpen(
     return true;
 }
 
-/// @brief Ждёт, пока активным станет окно процесса редактора (или процесс завершится/таймаут).
-/// @param processHandle Хэндл процесса редактора (может быть nullptr).
-/// @param processId PID процесса редактора.
+/// @brief Ждёт, пока активным станет окно редактора с файлом лога.
+/// @param processId PID процесса из ShellExecuteExW (может быть 0).
+/// @param editorExecutable Путь к exe обработчика `.txt` по умолчанию.
+/// @param fileName Имя файла лога.
 /// @param timeoutMs Таймаут ожидания, мс.
-/// @return true, если активное окно принадлежит процессу редактора.
-bool waitForEditorForeground(HANDLE processHandle, DWORD processId, std::uint32_t timeoutMs)
+/// @return true, если активное окно принадлежит редактору и показывает файл лога.
+bool waitForEditorForeground(
+    DWORD processId,
+    const std::wstring& editorExecutable,
+    const std::wstring& fileName,
+    std::uint32_t timeoutMs)
 {
-    if (processId == 0 || timeoutMs == 0)
+    if (timeoutMs == 0)
     {
         return false;
     }
@@ -68,19 +167,11 @@ bool waitForEditorForeground(HANDLE processHandle, DWORD processId, std::uint32_
     const ULONGLONG deadline = GetTickCount64() + timeoutMs;
     while (GetTickCount64() < deadline)
     {
-        if (processHandle != nullptr && WaitForSingleObject(processHandle, 0) == WAIT_OBJECT_0)
-        {
-            // Процесс-лаунчер завершился — безопасно не отправлять ввод.
-            return false;
-        }
-
-        HWND foreground = GetForegroundWindow();
-        DWORD foregroundPid = 0;
-        if (foreground != nullptr)
-        {
-            GetWindowThreadProcessId(foreground, &foregroundPid);
-        }
-        if (canSendScrollToProcess(processId, foregroundPid))
+        if (isEditorForegroundWindow(
+                GetForegroundWindow(),
+                processId,
+                editorExecutable,
+                fileName))
         {
             return true;
         }
@@ -133,22 +224,24 @@ LogOpenStatus openLogFile(const std::wstring& logPath, std::uint32_t scrollTimeo
         }
     }
 
+    const std::wstring fileName = std::filesystem::path(logPath).filename().wstring();
+    const std::wstring editorExecutable = getDefaultTextEditorExecutable();
+
+    if (waitForEditorForeground(processId, editorExecutable, fileName, scrollTimeoutMs))
+    {
+        // Финальная проверка непосредственно перед вводом: не отправлять чужому окну.
+        if (isEditorForegroundWindow(
+                GetForegroundWindow(),
+                processId,
+                editorExecutable,
+                fileName))
+        {
+            sendCtrlEnd();
+        }
+    }
+
     if (processHandle != nullptr)
     {
-        if (waitForEditorForeground(processHandle, processId, scrollTimeoutMs))
-        {
-            // Финальная проверка непосредственно перед вводом: не отправлять чужому окну.
-            HWND foreground = GetForegroundWindow();
-            DWORD foregroundPid = 0;
-            if (foreground != nullptr)
-            {
-                GetWindowThreadProcessId(foreground, &foregroundPid);
-            }
-            if (canSendScrollToProcess(processId, foregroundPid))
-            {
-                sendCtrlEnd();
-            }
-        }
         CloseHandle(processHandle);
     }
 

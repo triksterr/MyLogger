@@ -40,6 +40,7 @@ target_link_libraries(MyLoggerCore PUBLIC
     shell32
     ole32
     advapi32
+    shlwapi
 )
 
 if(MSVC)
