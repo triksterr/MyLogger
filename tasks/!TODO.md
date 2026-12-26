@@ -37,14 +37,9 @@
 
 ---
 
-Активная задача: T-016-open-log-file
+Активная задача: -
 
 ## Реестр
-[?] T-016-open-log-file | P2 | Открытие лога в редакторе по умолчанию + безопасная попытка Ctrl+End | зависит: T-013, T-014 | тест: +
-file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-016-open-log-file.md
-//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-016-open-log-file.md
-file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-016-open-log-file-log.md
-//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-016-open-log-file-log.md
 [ ] T-015-password-protection | P2 | Best-effort защита паролей (ES_PASSWORD, форматы исключения буфера) | зависит: T-010, T-014 | тест: -
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-015-password-protection.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-015-password-protection.md
@@ -85,6 +80,7 @@ T-024-caramba-switcher | P1 | Учёт Caramba Switcher: правки раскл
 T-025-manual-test-fixes | P1 | Исправления по ручным тестам: Shift+Enter, переводы строк, синхронизация Shift/CapsLock, служебные комбинации | выполнена: 2026-12-26
 T-023-pvs-fixes | P2 | Исправление замечаний PVS-Studio по собственному коду (V565, V809, V802, V1048) | выполнена: 2026-12-25
 T-017-ci-build-tests | P2 | GitHub Actions: сборка и тесты (windows-latest) | выполнена: 2026-12-26
+T-016-open-log-file | P2 | Открытие лога в редакторе по умолчанию + безопасная попытка Ctrl+End | выполнена: 2026-12-26
 T-018-readme | P2 | Переписать README (возможности, формат, сборка, ограничения) | выполнена: 2026-12-26
 T-019-release-workflow | P2 | GitHub Actions: автоматический релиз по тегам v* (как в BriefMaker) | выполнена: 2026-12-26
 T-027-github-hygiene | P1 | Гигиена репозитория для GitHub: .gitignore, LICENSE (MIT), tests/manual_tests.md | выполнена: 2026-12-26

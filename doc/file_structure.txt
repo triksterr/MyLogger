@@ -26,11 +26,11 @@ C:.
 |   |   
 |   \---mylogger
 |       +---FileContentIndex
-|       |       173870d0-3e75-4d1a-a9a3-f2c69d0ae793.vsidx
-|       |       6e3a8556-9a84-4cf0-8609-89af8aa1c86f.vsidx
-|       |       ab1f99be-3c4e-4156-8198-5d2e35efcc26.vsidx
+|       |       0c2c98f6-e5ee-4b31-8e70-5721c589ac67.vsidx
+|       |       155dad3c-e2f6-47ce-b2e6-1d75792be757.vsidx
+|       |       9e41023e-e1bb-4258-864c-ceed34d43213.vsidx
 |       |       ae542c10-ccaf-4bd9-8786-79ad1e41344b.vsidx
-|       |       edb9bda8-70db-4154-b198-852ded2eda9c.vsidx
+|       |       c6f289aa-ddd1-46c6-bf22-e74f47eb0d73.vsidx
 |       |       
 |       \---v17
 |           |   Browse.VC.db
@@ -112,7 +112,7 @@ C:.
 |   |           \---reply
 |   |                   cache-v2-c8bea37b8640c047bf8f.json
 |   |                   cmakeFiles-v1-97946db6898b4e518616.json
-|   |                   codemodel-v2-7e9f60f1cc7335e6d59e.json
+|   |                   codemodel-v2-37434105734d59d09c24.json
 |   |                   directory-.-Debug-d0094a50bb2071803777.json
 |   |                   directory-.-MinSizeRel-d0094a50bb2071803777.json
 |   |                   directory-.-Release-d0094a50bb2071803777.json
@@ -125,19 +125,19 @@ C:.
 |   |                   directory-_deps.googletest-build.googletest-MinSizeRel-2d593bbcceb5e12e57be.json
 |   |                   directory-_deps.googletest-build.googletest-Release-2d593bbcceb5e12e57be.json
 |   |                   directory-_deps.googletest-build.googletest-RelWithDebInfo-2d593bbcceb5e12e57be.json
-|   |                   index-2026-12-26T05-14-22-0445.json
-|   |                   target-ALL_BUILD-Debug-08f4508f8ba8267d97cf.json
-|   |                   target-ALL_BUILD-Debug-6caf4b0fa330fce0d92a.json
-|   |                   target-ALL_BUILD-Debug-e2b237a2fb5b48589df0.json
-|   |                   target-ALL_BUILD-MinSizeRel-08f4508f8ba8267d97cf.json
-|   |                   target-ALL_BUILD-MinSizeRel-6caf4b0fa330fce0d92a.json
-|   |                   target-ALL_BUILD-MinSizeRel-e2b237a2fb5b48589df0.json
-|   |                   target-ALL_BUILD-Release-08f4508f8ba8267d97cf.json
-|   |                   target-ALL_BUILD-Release-6caf4b0fa330fce0d92a.json
-|   |                   target-ALL_BUILD-Release-e2b237a2fb5b48589df0.json
-|   |                   target-ALL_BUILD-RelWithDebInfo-08f4508f8ba8267d97cf.json
-|   |                   target-ALL_BUILD-RelWithDebInfo-6caf4b0fa330fce0d92a.json
-|   |                   target-ALL_BUILD-RelWithDebInfo-e2b237a2fb5b48589df0.json
+|   |                   index-2026-12-26T05-23-28-0231.json
+|   |                   target-ALL_BUILD-Debug-32e5345ddd8edb141dfb.json
+|   |                   target-ALL_BUILD-Debug-687675dbf3669a1e2e86.json
+|   |                   target-ALL_BUILD-Debug-7e8b9d5f843c672d8f64.json
+|   |                   target-ALL_BUILD-MinSizeRel-32e5345ddd8edb141dfb.json
+|   |                   target-ALL_BUILD-MinSizeRel-687675dbf3669a1e2e86.json
+|   |                   target-ALL_BUILD-MinSizeRel-7e8b9d5f843c672d8f64.json
+|   |                   target-ALL_BUILD-Release-32e5345ddd8edb141dfb.json
+|   |                   target-ALL_BUILD-Release-687675dbf3669a1e2e86.json
+|   |                   target-ALL_BUILD-Release-7e8b9d5f843c672d8f64.json
+|   |                   target-ALL_BUILD-RelWithDebInfo-32e5345ddd8edb141dfb.json
+|   |                   target-ALL_BUILD-RelWithDebInfo-687675dbf3669a1e2e86.json
+|   |                   target-ALL_BUILD-RelWithDebInfo-7e8b9d5f843c672d8f64.json
 |   |                   target-gtest-Debug-22f3dae613c7be1beafc.json
 |   |                   target-gtest-MinSizeRel-cc72824c62dc71875e8a.json
 |   |                   target-gtest-Release-a82034d26b37f5e9142c.json
@@ -146,18 +146,18 @@ C:.
 |   |                   target-gtest_main-MinSizeRel-bdadcf8c9609b3859501.json
 |   |                   target-gtest_main-Release-0e5cfaa84af16509ef07.json
 |   |                   target-gtest_main-RelWithDebInfo-7de1dc28c1561a8ed927.json
-|   |                   target-MyLogger-Debug-714136770de9b58e5696.json
-|   |                   target-MyLogger-MinSizeRel-9071454799254c830a4d.json
-|   |                   target-MyLogger-Release-3ff03224ae976b424cd0.json
-|   |                   target-MyLogger-RelWithDebInfo-3b763893e1b8efb513d0.json
-|   |                   target-MyLoggerCore-Debug-13e65bf1103bfc453707.json
-|   |                   target-MyLoggerCore-MinSizeRel-e95ba71797f4c978dcaa.json
-|   |                   target-MyLoggerCore-Release-85183a3b08d03a2eac3e.json
-|   |                   target-MyLoggerCore-RelWithDebInfo-34e07d02bd248ca642b2.json
-|   |                   target-MyLoggerTests-Debug-57521e27051b806a6b3d.json
-|   |                   target-MyLoggerTests-MinSizeRel-4499b75f131b47816ab7.json
-|   |                   target-MyLoggerTests-Release-ee0454f6e6473e645ea5.json
-|   |                   target-MyLoggerTests-RelWithDebInfo-7960fbb406cf2ed86b55.json
+|   |                   target-MyLogger-Debug-6c6dd1e00569ff91e79f.json
+|   |                   target-MyLogger-MinSizeRel-dbb2b198401c472274a5.json
+|   |                   target-MyLogger-Release-eedb3a5d4b15e141369f.json
+|   |                   target-MyLogger-RelWithDebInfo-986b0d868a746b276dcc.json
+|   |                   target-MyLoggerCore-Debug-542021b363081d5ae3dd.json
+|   |                   target-MyLoggerCore-MinSizeRel-1efa2dea03341eeb079c.json
+|   |                   target-MyLoggerCore-Release-ca0eaef80d1de1a8476a.json
+|   |                   target-MyLoggerCore-RelWithDebInfo-9ad8ed1505d4621f2245.json
+|   |                   target-MyLoggerTests-Debug-267d850f060bab318080.json
+|   |                   target-MyLoggerTests-MinSizeRel-52c4ff4f5c5a35b8435d.json
+|   |                   target-MyLoggerTests-Release-18a03cf5d8b440309d8f.json
+|   |                   target-MyLoggerTests-RelWithDebInfo-2debe01cad936a495ea9.json
 |   |                   target-ZERO_CHECK-Debug-1e10e82c916674c0f354.json
 |   |                   target-ZERO_CHECK-MinSizeRel-1e10e82c916674c0f354.json
 |   |                   target-ZERO_CHECK-Release-1e10e82c916674c0f354.json
@@ -1066,6 +1066,8 @@ C:.
 |           LogFile.h.brief.md
 |           LogFormatter.cpp.brief.md
 |           LogFormatter.h.brief.md
+|           LogOpener.cpp.brief.md
+|           LogOpener.h.brief.md
 |           LogPath.cpp.brief.md
 |           LogPath.h.brief.md
 |           LogWriter.cpp.brief.md
@@ -1093,6 +1095,7 @@ C:.
 |       ico.png
 |       ico32.png
 |       PNG to ICO Converter - Free Online ICO & Icon Converter.url
+|       RCa00732
 |       resource.h
 |       Резервная_копия_ico.cdr
 |       
@@ -1142,8 +1145,6 @@ C:.
 |   |   README.md
 |   |   T-015-password-protection-log.md
 |   |   T-015-password-protection.md
-|   |   T-016-open-log-file-log.md
-|   |   T-016-open-log-file.md
 |   |   T-020-win7-verify-log.md
 |   |   T-020-win7-verify.md
 |   |   T-021-installer-autostart-log.md
@@ -1187,6 +1188,8 @@ C:.
 |           T-013-tray-icon.md
 |           T-014-integrate-pipeline-log.md
 |           T-014-integrate-pipeline.md
+|           T-016-open-log-file-log.md
+|           T-016-open-log-file.md
 |           T-017-ci-build-tests-log.md
 |           T-017-ci-build-tests.md
 |           T-018-readme-log.md
