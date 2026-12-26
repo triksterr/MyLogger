@@ -48,8 +48,27 @@ jobs:
           path: artifacts
           merge-multiple: true
 
+      - name: Compute SHA-256
+        id: sha
+        shell: bash
+        run: echo "sha256=$(sha256sum artifacts/MyLogger-win-x64.exe | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v3
         with:
+          name: MyLogger ${{ github.ref_name }}
+          body: |
+            **MyLogger** — Windows-приложение для логирования вводимого с клавиатуры текста и изменений буфера обмена в файл в папке «Документы».
+
+            ### Установка и запуск
+            1. Скачайте `MyLogger-win-x64.exe` из раздела Assets ниже.
+            2. Запустите файл — откроется стартовый диалог с кнопками `OK` / `Exit`.
+            3. Приложение работает в трее: меню `Open file`, `Keyboard`, `Clipboard`, `Exit`.
+
+            ### Проверка файла
+            - SHA-256: `${{ steps.sha.outputs.sha256 }}`
+            - VirusTotal: [отчёт](https://www.virustotal.com/gui/file/${{ steps.sha.outputs.sha256 }}/detection)
+
+            Подробности, ограничения и приватность — в [README](https://github.com/${{ github.repository }}/blob/master/README.md).
           files: artifacts/*
           generate_release_notes: true
