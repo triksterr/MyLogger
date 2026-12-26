@@ -67,8 +67,8 @@ jobs:
 
             ### Проверка файла
             - SHA-256: `${{ steps.sha.outputs.sha256 }}`
-            - VirusTotal: [отчёт](https://www.virustotal.com/gui/file/${{ steps.sha.outputs.sha256 }}/detection)
+            - Проверка антивирусами: отчёты VirusTotal по версиям — в [doc/antivirus.md](https://github.com/${{ github.repository }}/blob/master/doc/antivirus.md)
 
-            Подробности, ограничения и приватность — в [README](https://github.com/${{ github.repository }}/blob/master/README.md).
+            Подробности, ограничения и приватность — в [README](https://github.com/${{ github.repository }}/blob/master/README.md) ([English](https://github.com/${{ github.repository }}/blob/master/README.en.md)).
           files: artifacts/*
           generate_release_notes: true

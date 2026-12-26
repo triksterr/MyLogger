@@ -130,6 +130,10 @@ MyLogger.exe -no-secret
 
 Отчёты VirusTotal по релизным файлам ведутся в [doc/antivirus.md](doc/antivirus.md).
 
+Для релиза `v1.2.0` (`MyLogger-win-x64.exe`):
+- SHA-256: `4481ad46615d8ee852e21441ec2dd3ee80b593dec5ca7b781028ce1f43450f99`
+- VirusTotal: проверка ещё не выполнялась
+
 Для релиза `v1.1.0` (`MyLogger-win-x64.exe`):
 - SHA-256: `f5a75e265eeb62338dcfb55fb31fd56201d565822657399f782df515d7deb673`
 - VirusTotal: [отчёт по файлу](https://www.virustotal.com/gui/file/f5a75e265eeb62338dcfb55fb31fd56201d565822657399f782df515d7deb673/detection)
