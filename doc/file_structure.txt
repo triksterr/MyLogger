@@ -8,6 +8,7 @@ C:.
 |   CMakePresets.json
 |   LICENSE
 |   prj_path.bat
+|   README.en.md
 |   README.md
 |   _del_log.cmd
 |   _MyLogger_Release.exe.lnk

@@ -14,6 +14,7 @@ C:/Users/Alex/Documents/prog/mylogger
 |   CMakePresets.json
 |   LICENSE
 |   prj_path.bat
+|   README.en.md
 |   README.md									# Стандартное описание проекта
 |   _del_log.cmd
 |   _MyLogger_Release.exe.lnk
