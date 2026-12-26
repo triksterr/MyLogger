@@ -16,6 +16,7 @@ C:.
 +---.github
 |   \---workflows
 |           ci.yml
+|           release.yml
 |           
 +---.vs
 |   |   CMake Overview

@@ -22,6 +22,7 @@ C:/Users/Alex/Documents/prog/mylogger
 +---.github
 |   +---workflows
 |           ci.yml
+|           release.yml
 |           
 +---doc											# ** Текущая проектная документация
 |       !fs.bat									# [RO]
