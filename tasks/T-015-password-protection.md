@@ -42,7 +42,7 @@
 
 ## Критерии готовности (Definition of Done)
 [x] Фильтр `ES_PASSWORD` и фильтры буфера реализованы.
-[ ] Ручные сценарии проверены и описаны в логе.
+[x] Ручные сценарии проверены и описаны в логе.
 [x] `scripts/build.bat Debug` → `EXIT=0`.
 [x] `scripts/test.bat Debug` → `EXIT=0`.
 [x] `doc/file_structure.md` обновлён.
