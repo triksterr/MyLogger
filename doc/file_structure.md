@@ -12,9 +12,11 @@ C:/Users/Alex/Documents/prog/mylogger
 |   AGENTS.md									# [RO]
 |   CMakeLists.txt
 |   CMakePresets.json
-|   MyLogger_Release.exe.lnk
 |   prj_path.bat
 |   README.md									# Стандартное описание проекта
+|   _del_log.cmd
+|   _MyLogger_Release.exe.lnk
+|   _Read_keylog.txt.lnk
 |   
 +---doc											# ** Текущая проектная документация
 |       !fs.bat									# [RO]
@@ -33,7 +35,13 @@ C:/Users/Alex/Documents/prog/mylogger
 |       app.ico
 |       app.manifest
 |       app.rc
+|       app_.ico
+|       ico.cdr
+|       ico.png
+|       ico32.png
+|       PNG to ICO Converter - Free Online ICO & Icon Converter.url
 |       resource.h
+|       Резервная_копия_ico.cdr
 |       
 +---scripts										# ** Скрипты для автоматизации [RO]
 |       build.bat
@@ -93,8 +101,6 @@ C:/Users/Alex/Documents/prog/mylogger
 |   |   T-021-installer-autostart.md
 |   |   T-022-log-backup-pair-log.md
 |   |   T-022-log-backup-pair.md
-|   |   T-025-manual-test-fixes-log.md
-|   |   T-025-manual-test-fixes.md
 |   |   T-026-log-file-control-log.md
 |   |   T-026-log-file-control.md
 |   |   _log-template.md							# [RO]
@@ -134,6 +140,8 @@ C:/Users/Alex/Documents/prog/mylogger
 |           T-023-pvs-fixes.md
 |           T-024-caramba-switcher-log.md
 |           T-024-caramba-switcher.md
+|           T-025-manual-test-fixes-log.md
+|           T-025-manual-test-fixes.md
 |           
 +---tests											# ** Тесты
 |       BlockBuffer_test.cpp

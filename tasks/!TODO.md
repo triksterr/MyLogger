@@ -37,7 +37,7 @@
 
 ---
 
-Активная задача: T-025-manual-test-fixes
+Активная задача: -
 
 ## Реестр
 [ ] T-015-password-protection | P2 | Best-effort защита паролей (ES_PASSWORD, форматы исключения буфера) | зависит: T-010, T-014 | тест: -
@@ -65,11 +65,6 @@ file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-019-release-workflow.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-019-release-workflow.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-019-release-workflow-log.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-019-release-workflow-log.md
-[>] T-025-manual-test-fixes | P1 | Исправления по ручным тестам: Shift+Enter, переводы строк, синхронизация Shift/CapsLock, служебные комбинации | зависит: T-014, T-024 | тест: -
-file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-025-manual-test-fixes.md
-//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-025-manual-test-fixes.md
-file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-025-manual-test-fixes-log.md
-//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-025-manual-test-fixes-log.md
 [ ] T-026-log-file-control | P3 | Контроль внешнего изменения/удаления файла лога (обнаружение и переоткрытие, best-effort) | зависит: T-014 | тест: -
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-026-log-file-control.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-026-log-file-control.md
@@ -97,5 +92,6 @@ T-012-app-lifecycle | P1 | WinMain, скрытое окно, single instance, Ta
 T-013-tray-icon | P1 | Иконка в трее, чекбоксы Keyboard/Clipboard, Open file/Exit, двойной клик, TaskbarCreated | выполнена: 2026-12-25
 T-014-integrate-pipeline | P1 | Интеграция пайплайна: хук → очередь → писатель → лог; буфер → очередь | выполнена: 2026-12-25
 T-024-caramba-switcher | P1 | Учёт Caramba Switcher: правки раскладки (Backspace/Delete и синтетический повторный ввод) в LL-хуке | выполнена: 2026-12-25
+T-025-manual-test-fixes | P1 | Исправления по ручным тестам: Shift+Enter, переводы строк, синхронизация Shift/CapsLock, служебные комбинации | выполнена: 2026-12-26
 T-023-pvs-fixes | P2 | Исправление замечаний PVS-Studio по собственному коду (V565, V809, V802, V1048) | выполнена: 2026-12-25
 
