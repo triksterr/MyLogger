@@ -80,3 +80,14 @@ MyLogger 1.0.0 — Windows-приложение для логирования в
 - `utils/txtEdit/` — точечное чтение/редактирование файлов через портативный awk (см. `utils/txtEdit/README.md`).
 - `utils/mass/` — массовый обход дерева файлов (см. `utils/mass/README.md`).
 - `utils/common/gen_file_structure.*` — генератор структуры проекта, вызывается через `doc/!fs.bat`.
+
+## 9. Версионирование
+
+- Формат версии: `MAJOR.MINOR.PATCH` (текущая — `1.0.0`).
+- При исправлениях (багфиксах) увеличивать последнюю цифру (`PATCH`) на 1; новые возможности — увеличивать `MINOR`; несовместимые изменения — `MAJOR`.
+- При изменении версии синхронизировать:
+  - `CMakeLists.txt` — `project(MyLogger VERSION X.Y.Z ...)`;
+  - `resources/app.rc` — `VERSIONINFO` (`FILEVERSION`, `PRODUCTVERSION`, `FileVersion`, `ProductVersion`);
+  - `resources/app.manifest` — `assemblyIdentity version="X.Y.Z.0"`.
+- Заголовок окна/диалогов, ресурсы и шапка лога используют текущую версию сборки (`PROJECT_VERSION` → `MYLOGGER_VERSION`).
+- Правило действует со следующего изменения после 2026-12-25; правки T-025 остаются в версии `1.0.0`.
