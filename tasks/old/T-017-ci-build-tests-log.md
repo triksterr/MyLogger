@@ -36,3 +36,11 @@
 Отступления от ТЗ: нет.
 Открытые вопросы: прогон workflow на GitHub после пуша Alex.
 Предложение следующего шага: возврат к T-015 (версия 1.1.0).
+
+2026-12-26, сессия 3 (после пуша на GitHub)
+Сделано: CI workflow проверен на GitHub после пуша: первый запуск упал на `scripts\configure.bat` — `windows-latest` указывает на `windows-2025-vs2026` (VS 2026), а скрипт использует генератор `Visual Studio 17 2022`. Исправлено (`b5eac46`): `ci.yml` и `release.yml` переведены на `runs-on: windows-2022` (там VS 2022 Enterprise 17.14), README обновлён. После пуша исправления CI (`Build and Test`) зелёный для Debug и Release.
+Файлы: изменены `.github/workflows/ci.yml`, `.github/workflows/release.yml`, `README.md`, `tasks/old/T-017-ci-build-tests-log.md`
+Решения: использовать `windows-2022` для генератора `Visual Studio 17 2022`.
+Отступления от ТЗ: нет.
+Открытые вопросы: проверить release workflow тегом `v*` (T-019).
+Предложение следующего шага: проверить release workflow тегом; затем T-016.
