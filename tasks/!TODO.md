@@ -37,7 +37,7 @@
 
 ---
 
-Активная задача: T-027-github-hygiene
+Активная задача: T-017-ci-build-tests
 
 ## Реестр
 [ ] T-015-password-protection | P2 | Best-effort защита паролей (ES_PASSWORD, форматы исключения буфера) | зависит: T-010, T-014 | тест: -
@@ -50,7 +50,7 @@ file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-016-open-log-file.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-016-open-log-file.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-016-open-log-file-log.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-016-open-log-file-log.md
-[ ] T-017-ci-build-tests | P2 | GitHub Actions: сборка и тесты (windows-latest) | зависит: T-014 | тест: -
+[>] T-017-ci-build-tests | P2 | GitHub Actions: сборка и тесты (windows-latest) | зависит: T-014 | тест: -
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-017-ci-build-tests.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-017-ci-build-tests.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-017-ci-build-tests-log.md
@@ -70,7 +70,7 @@ file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-026-log-file-control.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-026-log-file-control.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-026-log-file-control-log.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-026-log-file-control-log.md
-[>] T-027-github-hygiene | P1 | Гигиена репозитория для GitHub: .gitignore, LICENSE (MIT), tests/manual_tests.md | зависит: - | тест: -
+[?] T-027-github-hygiene | P1 | Гигиена репозитория для GitHub: .gitignore, LICENSE (MIT), tests/manual_tests.md | зависит: - | тест: +
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-027-github-hygiene.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-027-github-hygiene.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-027-github-hygiene-log.md
