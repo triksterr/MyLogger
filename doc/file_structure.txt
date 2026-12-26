@@ -26,14 +26,16 @@ C:.
 |   |   
 |   \---mylogger
 |       +---FileContentIndex
-|       |       11e280bd-6c2d-4363-a8eb-13878ac3e5a0.vsidx
-|       |       4a107873-c434-4a4a-b13d-141039e78fb9.vsidx
+|       |       0ba2d8c2-52f4-45ef-b0fe-186ee8a20dde.vsidx
 |       |       9f33871b-673b-4b4c-85c5-2586dca17e52.vsidx
+|       |       b44b94a6-3b3c-447f-a96d-8d621c27f581.vsidx
+|       |       c6307b22-6668-43c2-a602-41902284d060.vsidx
 |       |       cf4f56f5-effb-4c17-acf0-e2b5d86f07a3.vsidx
-|       |       d9425107-caa2-4709-bfbf-5d21ed6ced3a.vsidx
 |       |       
 |       \---v17
 |           |   Browse.VC.db
+|           |   Browse.VC.db-shm
+|           |   Browse.VC.db-wal
 |           |   DocumentLayout.backup.json
 |           |   DocumentLayout.json
 |           |   Solution.VC.db
@@ -1144,6 +1146,8 @@ C:.
 |   |   T-022-log-backup-pair.md
 |   |   T-026-log-file-control-log.md
 |   |   T-026-log-file-control.md
+|   |   T-028-readme-github-log.md
+|   |   T-028-readme-github.md
 |   |   _log-template.md
 |   |   _task-template.md
 |   |   _todo-template.md

@@ -55,6 +55,11 @@ file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-026-log-file-control.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-026-log-file-control.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-026-log-file-control-log.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-026-log-file-control-log.md
+[ ] T-028-readme-github | P2 | Полноценный README для GitHub (включая английскую версию) | зависит: T-015, T-016 | тест: -
+file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-028-readme-github.md
+//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-028-readme-github.md
+file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-028-readme-github-log.md
+//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-028-readme-github-log.md
 
 ## Долгосрочные идеи (P3)
 [ ] T-020-win7-verify | P3 | Проверка работы и сборки на Windows 7 SP1 (ВМ) | зависит: T-019 | тест: - | создана: 2026-12-20
