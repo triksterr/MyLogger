@@ -40,16 +40,16 @@
 Активная задача: -
 
 ## Реестр
-[ ] T-015-password-protection | P2 | Best-effort защита паролей (ES_PASSWORD, форматы исключения буфера) | зависит: T-010, T-014 | тест: -
-file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-015-password-protection.md
-//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-015-password-protection.md
-file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-015-password-protection-log.md
-//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-015-password-protection-log.md
 [ ] T-016-open-log-file | P2 | Открытие лога в редакторе по умолчанию + безопасная попытка Ctrl+End | зависит: T-013, T-014 | тест: -
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-016-open-log-file.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-016-open-log-file.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-016-open-log-file-log.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-016-open-log-file-log.md
+[ ] T-015-password-protection | P2 | Best-effort защита паролей (ES_PASSWORD, форматы исключения буфера) | зависит: T-010, T-014 | тест: -
+file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-015-password-protection.md
+//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-015-password-protection.md
+file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-015-password-protection-log.md
+//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-015-password-protection-log.md
 [ ] T-026-log-file-control | P3 | Контроль внешнего изменения/удаления файла лога (обнаружение и переоткрытие, best-effort) | зависит: T-014 | тест: -
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-026-log-file-control.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-026-log-file-control.md
