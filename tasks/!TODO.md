@@ -37,7 +37,7 @@
 
 ---
 
-Активная задача: T-017-ci-build-tests
+Активная задача: T-018-readme
 
 ## Реестр
 [ ] T-015-password-protection | P2 | Best-effort защита паролей (ES_PASSWORD, форматы исключения буфера) | зависит: T-010, T-014 | тест: -
@@ -50,12 +50,12 @@ file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-016-open-log-file.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-016-open-log-file.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-016-open-log-file-log.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-016-open-log-file-log.md
-[>] T-017-ci-build-tests | P2 | GitHub Actions: сборка и тесты (windows-latest) | зависит: T-014 | тест: -
+[?] T-017-ci-build-tests | P2 | GitHub Actions: сборка и тесты (windows-latest) | зависит: T-014 | тест: +
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-017-ci-build-tests.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-017-ci-build-tests.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-017-ci-build-tests-log.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-017-ci-build-tests-log.md
-[ ] T-018-readme | P2 | Переписать README (возможности, формат, сборка, ограничения) | зависит: T-015, T-016 | тест: -
+[>] T-018-readme | P2 | Переписать README (возможности, формат, сборка, ограничения) | зависит: T-015, T-016 | тест: -
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-018-readme.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-018-readme.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-018-readme-log.md
