@@ -148,7 +148,7 @@ private:
     void handleClipboardToggled(bool enabled);
 
     /// @brief Инициирует штатное завершение приложения.
-    void requestExit();
+    void requestExit() const;
 
     /// @brief Освобождает приём событий, трей, писатель, окно, класс окна и мьютекс (идемпотентно).
     void cleanup() noexcept;
@@ -330,7 +330,7 @@ void Application::handleClipboardToggled(bool enabled)
     m_clipboardEnabled = true;
 }
 
-void Application::requestExit()
+void Application::requestExit() const
 {
     if (m_window != nullptr)
     {
