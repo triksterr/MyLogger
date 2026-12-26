@@ -4,6 +4,7 @@
 #include "App.h"
 
 #include <atomic>
+#include <memory>
 #include <string>
 #include <string_view>
 #include <utility>
@@ -61,9 +62,8 @@ void showFatalError(const std::wstring& message, unsigned long errorCode = 0)
 {
     std::wstring text = message;
     if (errorCode != 0)
-    {
         text += L"\n\nError code: " + std::to_wstring(errorCode);
-    }
+
 
     MessageBoxW(
         nullptr,
@@ -562,8 +562,9 @@ int runApplication(HINSTANCE instance, int showCommand)
 
     try
     {
-        Application app(instance);
-        return app.run();
+        // Application содержит LogWriter с очередью событий (~295 КБ) — размещаем в куче, а не на стеке.
+        auto app = std::make_unique<Application>(instance);
+        return app->run();
     }
     catch (...)
     {
