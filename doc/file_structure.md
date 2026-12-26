@@ -28,6 +28,7 @@ C:/Users/Alex/Documents/prog/mylogger
 |       !fs.bat									# [RO]
 |       analysis_1.md							# [RO]
 |       analysis_2.md							# [RO]
+|       antivirus.md
 |       Coding_rules.md							# [RO]
 |       Current_summary.md
 |       file_structure.md						# [RO]

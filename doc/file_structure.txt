@@ -28,9 +28,9 @@ C:.
 |       +---FileContentIndex
 |       |       0c2c98f6-e5ee-4b31-8e70-5721c589ac67.vsidx
 |       |       155dad3c-e2f6-47ce-b2e6-1d75792be757.vsidx
-|       |       9e41023e-e1bb-4258-864c-ceed34d43213.vsidx
+|       |       2709a04d-58c1-4c1d-be41-cb10d3aa4ebe.vsidx
+|       |       6f2efeb1-7293-4275-990b-d44b07ce9510.vsidx
 |       |       ae542c10-ccaf-4bd9-8786-79ad1e41344b.vsidx
-|       |       c6f289aa-ddd1-46c6-bf22-e74f47eb0d73.vsidx
 |       |       
 |       \---v17
 |           |   Browse.VC.db
@@ -1040,6 +1040,7 @@ C:.
 |   |   !fs.bat
 |   |   analysis_1.md
 |   |   analysis_2.md
+|   |   antivirus.md
 |   |   Coding_rules.md
 |   |   Current_summary.md
 |   |   file_structure.md
