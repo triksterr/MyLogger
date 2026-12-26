@@ -34,6 +34,11 @@ Thumbs.db
 __pycache__/
 doc/file_structure.md.bak
 
+# Ярлыки и временные файлы рабочей папки
+*.lnk
+*.url
+_*.cmd
+
 # BriefMaker: сгенерированные брифы
 doc/code/
 .briefs/

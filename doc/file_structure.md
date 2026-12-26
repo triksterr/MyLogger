@@ -12,6 +12,7 @@ C:/Users/Alex/Documents/prog/mylogger
 |   AGENTS.md									# [RO]
 |   CMakeLists.txt
 |   CMakePresets.json
+|   LICENSE
 |   prj_path.bat
 |   README.md									# Стандартное описание проекта
 |   _del_log.cmd
@@ -103,6 +104,8 @@ C:/Users/Alex/Documents/prog/mylogger
 |   |   T-022-log-backup-pair.md
 |   |   T-026-log-file-control-log.md
 |   |   T-026-log-file-control.md
+|   |   T-027-github-hygiene-log.md
+|   |   T-027-github-hygiene.md
 |   |   _log-template.md							# [RO]
 |   |   _task-template.md							# [RO]
 |   |   _todo-template.md							# [RO]

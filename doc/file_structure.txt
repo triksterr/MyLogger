@@ -6,6 +6,7 @@ C:.
 |   AGENTS.md
 |   CMakeLists.txt
 |   CMakePresets.json
+|   LICENSE
 |   prj_path.bat
 |   README.md
 |   _del_log.cmd
@@ -1144,6 +1145,8 @@ C:.
 |   |   T-022-log-backup-pair.md
 |   |   T-026-log-file-control-log.md
 |   |   T-026-log-file-control.md
+|   |   T-027-github-hygiene-log.md
+|   |   T-027-github-hygiene.md
 |   |   _log-template.md
 |   |   _task-template.md
 |   |   _todo-template.md

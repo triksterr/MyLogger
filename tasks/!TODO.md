@@ -37,7 +37,7 @@
 
 ---
 
-Активная задача: -
+Активная задача: T-027-github-hygiene
 
 ## Реестр
 [ ] T-015-password-protection | P2 | Best-effort защита паролей (ES_PASSWORD, форматы исключения буфера) | зависит: T-010, T-014 | тест: -
@@ -70,6 +70,11 @@ file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-026-log-file-control.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-026-log-file-control.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-026-log-file-control-log.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-026-log-file-control-log.md
+[>] T-027-github-hygiene | P1 | Гигиена репозитория для GitHub: .gitignore, LICENSE (MIT), tests/manual_tests.md | зависит: - | тест: -
+file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-027-github-hygiene.md
+//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-027-github-hygiene.md
+file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-027-github-hygiene-log.md
+//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-027-github-hygiene-log.md
 
 ## Долгосрочные идеи (P3)
 [ ] T-020-win7-verify | P3 | Проверка работы и сборки на Windows 7 SP1 (ВМ) | зависит: T-019 | тест: - | создана: 2026-12-20
