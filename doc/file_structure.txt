@@ -27,14 +27,16 @@ C:.
 |   |   
 |   \---mylogger
 |       +---FileContentIndex
-|       |       0e6562cb-62bd-4a89-8334-59d69ed1d65e.vsidx
-|       |       2709a04d-58c1-4c1d-be41-cb10d3aa4ebe.vsidx
-|       |       5d0556d5-443d-4369-8599-ad48e25dc914.vsidx
-|       |       c23fba7f-c624-48be-b45d-78821d0733b6.vsidx
+|       |       20b7ce10-94a7-48ef-bc9c-ac9e2a630848.vsidx
+|       |       371101c3-32dd-4fe3-8620-851d26805df6.vsidx
+|       |       5399bdb2-648d-45e8-8bba-d9c1cb8782ba.vsidx
+|       |       81e9981a-c565-4cbe-bfa7-5d0cf7487795.vsidx
 |       |       fec70516-beba-41dc-aea7-26af4189bc74.vsidx
 |       |       
 |       \---v17
 |           |   Browse.VC.db
+|           |   Browse.VC.db-shm
+|           |   Browse.VC.db-wal
 |           |   DocumentLayout.backup.json
 |           |   DocumentLayout.json
 |           |   Solution.VC.db
@@ -76,7 +78,7 @@ C:.
 |           |               
 |           \---TestStore
 |               \---0
-|                       009.testlog
+|                       010.testlog
 |                       testlog.manifest
 |                       
 +---build
@@ -1159,8 +1161,6 @@ C:.
 |   |   T-022-log-backup-pair.md
 |   |   T-026-log-file-control-log.md
 |   |   T-026-log-file-control.md
-|   |   T-028-readme-github-log.md
-|   |   T-028-readme-github.md
 |   |   _log-template.md
 |   |   _task-template.md
 |   |   _todo-template.md
@@ -1212,6 +1212,8 @@ C:.
 |           T-025-manual-test-fixes.md
 |           T-027-github-hygiene-log.md
 |           T-027-github-hygiene.md
+|           T-028-readme-github-log.md
+|           T-028-readme-github.md
 |           
 +---tests
 |       BlockBuffer_test.cpp

@@ -106,8 +106,6 @@ C:/Users/Alex/Documents/prog/mylogger
 |   |   T-022-log-backup-pair.md
 |   |   T-026-log-file-control-log.md
 |   |   T-026-log-file-control.md
-|   |   T-028-readme-github-log.md
-|   |   T-028-readme-github.md
 |   |   _log-template.md							# [RO]
 |   |   _task-template.md							# [RO]
 |   |   _todo-template.md							# [RO]
@@ -159,6 +157,8 @@ C:/Users/Alex/Documents/prog/mylogger
 |           T-025-manual-test-fixes.md
 |           T-027-github-hygiene-log.md
 |           T-027-github-hygiene.md
+|           T-028-readme-github-log.md
+|           T-028-readme-github.md
 |           
 +---tests											# ** Тесты
 |       BlockBuffer_test.cpp

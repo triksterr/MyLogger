@@ -37,7 +37,7 @@
 
 ---
 
-Активная задача: T-028-readme-github
+Активная задача: -
 
 ## Реестр
 [ ] T-026-log-file-control | P3 | Контроль внешнего изменения/удаления файла лога (обнаружение и переоткрытие, best-effort) | зависит: T-014 | тест: -
@@ -45,11 +45,6 @@ file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-026-log-file-control.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-026-log-file-control.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-026-log-file-control-log.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-026-log-file-control-log.md
-[>] T-028-readme-github | P2 | Полноценный README для GitHub (включая английскую версию) | зависит: T-015, T-016 | тест: -
-file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-028-readme-github.md
-//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-028-readme-github.md
-file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-028-readme-github-log.md
-//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-028-readme-github-log.md
 
 ## Долгосрочные идеи (P3)
 [ ] T-020-win7-verify | P3 | Проверка работы и сборки на Windows 7 SP1 (ВМ) | зависит: T-019 | тест: - | создана: 2026-12-20
@@ -80,4 +75,5 @@ T-015-password-protection | P2 | Best-effort защита паролей (ES_PAS
 T-018-readme | P2 | Переписать README (возможности, формат, сборка, ограничения) | выполнена: 2026-12-26
 T-019-release-workflow | P2 | GitHub Actions: автоматический релиз по тегам vN.N.N (как в BriefMaker) | выполнена: 2026-12-26
 T-027-github-hygiene | P1 | Гигиена репозитория для GitHub: .gitignore, LICENSE (MIT), tests/manual_tests.md | выполнена: 2026-12-26
+T-028-readme-github | P2 | Полноценный README для GitHub (включая английскую версию) | выполнена: 2026-12-26
 
