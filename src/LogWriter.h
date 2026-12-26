@@ -4,8 +4,10 @@
 #pragma once
 
 #include <atomic>
+#include <condition_variable>
 #include <cstdint>
 #include <functional>
+#include <mutex>
 #include <string>
 #include <string_view>
 #include <thread>
@@ -25,7 +27,8 @@ enum class WriterEventType : std::uint8_t
     Key,
     MouseButton,
     Clipboard,
-    FlushActiveBlock
+    FlushActiveBlock,
+    FlushActiveBlockSync
 };
 
 /// @brief POD-событие, передаваемое от UI-потока к потоку-писателю.
@@ -131,6 +134,11 @@ public:
     /// @return true при успешной постановке запроса в очередь.
     bool flushActiveBlock();
 
+    /// @brief Синхронно закрывает активный блок и сбрасывает файл на диск (перед открытием лога).
+    /// @param timeoutMs Таймаут ожидания завершения сброса, мс (по умолчанию 2000).
+    /// @return true, если сброс выполнен до истечения таймаута.
+    bool flushActiveBlockAndWait(std::uint32_t timeoutMs = 2000);
+
     /// @brief Количество событий, отброшенных очередью при переполнении.
     size_t droppedEventCount() const noexcept;
 
@@ -158,5 +166,8 @@ private:
     WriterCore m_core;
     LogFile m_logFile;
     std::thread m_thread;
+    std::mutex m_flushMutex;
+    std::condition_variable m_flushCv;
+    bool m_flushDone = false;
 };
 }

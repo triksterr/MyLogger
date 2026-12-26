@@ -242,6 +242,23 @@ TEST(LogWriterTests, Should_ApplyLayoutSwitcherCorrections_When_BackspaceAndText
     EXPECT_EQ(readAllBytes(file.path()), expected);
 }
 
+// flushActiveBlockAndWait синхронно закрывает активный блок и сбрасывает файл на диск.
+TEST(LogWriterTests, Should_FlushActiveBlockSynchronously_When_FlushAndWaitCalled)
+{
+    TempFile file;
+    LogWriter writer(translateTestKey);
+
+    ASSERT_EQ(writer.start(file.path(), "1.0.0", kCreatedAt), LogWriterStatus::Success);
+    ASSERT_TRUE(writer.postEvent(makeKey(2, kEventTime, 1000)));
+    ASSERT_TRUE(writer.flushActiveBlockAndWait(2000));
+
+    const std::string expected = std::string(kUtf8Bom) + kHeader
+        + "25.12.2026 11:00:05\r\nA\r\n\r\n";
+    EXPECT_EQ(readAllBytes(file.path()), expected);
+
+    writer.stop();
+}
+
 // Игнорируемые события не создают блок; в файле остаётся только шапка.
 TEST(LogWriterTests, Should_NotCreateBlock_When_TranslatorReturnsIgnore)
 {

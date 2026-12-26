@@ -70,6 +70,8 @@ C:/Users/Alex/Documents/prog/mylogger
 |       LogFile.h
 |       LogFormatter.cpp
 |       LogFormatter.h
+|       LogOpener.cpp
+|       LogOpener.h
 |       LogPath.cpp
 |       LogPath.h
 |       LogWriter.cpp
@@ -161,6 +163,7 @@ C:/Users/Alex/Documents/prog/mylogger
 |       KeyConverter_test.cpp
 |       LogFile_test.cpp
 |       LogFormatter_test.cpp
+|       LogOpener_test.cpp
 |       LogPath_test.cpp
 |       LogWriter_test.cpp
 |       manual_tests.md

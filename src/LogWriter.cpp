@@ -4,6 +4,7 @@
 #include "LogWriter.h"
 
 #include <algorithm>
+#include <chrono>
 #include <new>
 #include <utility>
 
@@ -191,6 +192,41 @@ bool LogWriter::flushActiveBlock()
     return true;
 }
 
+bool LogWriter::flushActiveBlockAndWait(std::uint32_t timeoutMs)
+{
+    if (!m_running.load(std::memory_order_acquire))
+    {
+        return false;
+    }
+
+    {
+        std::lock_guard<std::mutex> lock(m_flushMutex);
+        m_flushDone = false;
+    }
+
+    WriterEvent event;
+    event.type = WriterEventType::FlushActiveBlockSync;
+    if (!m_queue.tryPush(event))
+    {
+        return false;
+    }
+
+    const HANDLE wakeEvent = m_wakeEvent.load(std::memory_order_acquire);
+    if (wakeEvent != nullptr)
+    {
+        SetEvent(wakeEvent);
+    }
+
+    std::unique_lock<std::mutex> lock(m_flushMutex);
+    return m_flushCv.wait_for(
+        lock,
+        std::chrono::milliseconds(timeoutMs),
+        [this]()
+        {
+            return m_flushDone;
+        });
+}
+
 size_t LogWriter::droppedEventCount() const noexcept
 {
     return m_queue.droppedCount();
@@ -276,6 +312,18 @@ bool LogWriter::processEvent(const WriterEvent& event)
     {
         m_core.flushActiveBlock();
         return flushCompletedBlocks();
+    }
+
+    if (event.type == WriterEventType::FlushActiveBlockSync)
+    {
+        m_core.flushActiveBlock();
+        const bool isFlushed = flushCompletedBlocks();
+        {
+            std::lock_guard<std::mutex> lock(m_flushMutex);
+            m_flushDone = true;
+        }
+        m_flushCv.notify_all();
+        return isFlushed;
     }
 
     if (event.type == WriterEventType::Clipboard)

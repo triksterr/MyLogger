@@ -15,6 +15,7 @@
 #include "KeyConverter.h"
 #include "KeyboardHook.h"
 #include "LogFormatter.h"
+#include "LogOpener.h"
 #include "LogPath.h"
 #include "LogWriter.h"
 #include "MouseHook.h"
@@ -131,7 +132,7 @@ private:
     /// @return true, если окно создано.
     bool createHiddenWindow(std::wstring& errorMessage, unsigned long& errorCode);
 
-    /// @brief Обрабатывает двойной клик/Open file (заглушка до T-016).
+    /// @brief Обрабатывает двойной клик/Open file: flush лога и открытие в редакторе.
     void handleOpenFile();
 
     /// @brief Пробрасывает ошибку записи из потока-писателя в UI-поток через PostMessage.
@@ -162,6 +163,7 @@ private:
     KeyboardHook m_keyboardHook;               // Хук клавиатуры.
     MouseHook m_mouseHook;                     // Хук мыши.
     TrayIcon m_tray;                           // Иконка приложения в трее.
+    std::wstring m_logPath;                    // Полный путь к файлу лога.
     UINT m_taskbarCreatedMessage = 0;          // Зарегистрированное сообщение TaskbarCreated.
     bool m_classRegistered = false;            // Класс окна зарегистрирован этим объектом.
     bool m_keyboardEnabled = true;             // Состояние канала клавиатуры (сессия).
@@ -245,7 +247,22 @@ bool Application::createHiddenWindow(std::wstring& errorMessage, unsigned long& 
 
 void Application::handleOpenFile()
 {
-    // Заглушка до T-016: открытие файла лога в редакторе по умолчанию.
+    if (m_logPath.empty())
+    {
+        return;
+    }
+
+    // Перед открытием активный блок и файл лога должны быть сброшены на диск.
+    if (!m_writer.flushActiveBlockAndWait())
+    {
+        showWarning(L"Failed to flush the log file before opening.");
+        return;
+    }
+
+    if (openLogFile(m_logPath) != LogOpenStatus::Success)
+    {
+        showWarning(L"Failed to open the log file in the default editor.");
+    }
 }
 
 void Application::reportWriterError(LogFileStatus status)
@@ -435,6 +452,7 @@ int Application::run()
         showFatalError(message, logPath.errorCode);
         return 1;
     }
+    m_logPath = logPath.path;
 
     const StartupDialogResult dialogResult = showStartupDialog(
         m_instance,
@@ -452,7 +470,7 @@ int Application::run()
     }
 
     std::wstring errorMessage;
-    unsigned long errorCode = 0;
+    unsigned long errorCode = 0;;
     if (!createHiddenWindow(errorMessage, errorCode))
     {
         showFatalError(errorMessage, errorCode);
