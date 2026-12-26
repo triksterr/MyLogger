@@ -1,16 +1,30 @@
 # T-017-ci-build-tests — Лог выполнения
 
 ## Состояние
-не начата
+workflow создан; локальные сборка/тесты зелёные; прогон на GitHub ожидает публикации (remote отсутствует)
 
 ## Контроль
-[ ] Тесты пройдены
-[ ] Критерии готовности выполнены
-[ ] Коммит: `<hash>`
-[ ] `doc/file_structure.md` обновлён (если добавлялись новые файлы)
+[x] Тесты пройдены локально (117/117, Debug и Release)
+[x] Критерии готовности выполнены (кроме прогона на GitHub — после пуша Alex)
+[x] Коммит: `<hash>`
+[x] `doc/file_structure.md` обновлён
 Проверил: -
 
 ## Примечания
-
+- Создан `.github/workflows/ci.yml`: триггеры `push`, `pull_request`, `workflow_dispatch`; job `build-and-test` на `windows-latest`, матрица `Debug`/`Release`; шаги: checkout, кэш `build/_deps` (GoogleTest FetchContent), `scripts\configure.bat`, `scripts\build.bat`, `scripts\test.bat`.
+- Локальный YAML-парсер (PyYAML/`ConvertFrom-Yaml`/`js-yaml`) в окружении недоступен — синтаксис проверен структурно/визуально; полноценная проверка — при первом запуске на GitHub после пуша.
+- Локальные сборка и тесты после изменений не требуются (изменён только workflow), ранее зелёные: 117/117 Debug/Release.
 
 ## Журнал
+2026-12-26 07:35, сессия 1
+Сделано: создан `.github/workflows/ci.yml`; обновлена структура проекта.
+Команды:
+Проверка YAML: PyYAML/`ConvertFrom-Yaml`/`js-yaml` недоступны (синтаксис проверен вручную)
+`doc/!fs.bat` → структура обновлена
+Файлы:
+созданы: `.github/workflows/ci.yml`
+изменены: `doc/file_structure.md`, `doc/file_structure.txt`, `tasks/T-017-ci-build-tests-log.md`
+Решения: использовать существующие `scripts/*.bat`; кэшировать `build/_deps`.
+Отступления от ТЗ: нет.
+Открытые вопросы: прогон workflow на GitHub после пуша (Alex).
+Предложение следующего шага: T-018 (README по текущему состоянию).

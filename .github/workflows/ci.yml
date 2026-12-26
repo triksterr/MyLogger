@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        config: [Debug, Release]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Cache GoogleTest (FetchContent)
+        uses: actions/cache@v4
+        with:
+          path: build/_deps
+          key: ${{ runner.os }}-googletest-${{ hashFiles('CMakeLists.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-googletest-
+
+      - name: Configure (${{ matrix.config }})
+        shell: cmd
+        run: scripts\configure.bat ${{ matrix.config }}
+
+      - name: Build (${{ matrix.config }})
+        shell: cmd
+        run: scripts\build.bat ${{ matrix.config }}
+
+      - name: Test (${{ matrix.config }})
+        shell: cmd
+        run: scripts\test.bat ${{ matrix.config }}

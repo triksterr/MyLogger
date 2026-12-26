@@ -19,6 +19,10 @@ C:/Users/Alex/Documents/prog/mylogger
 |   _MyLogger_Release.exe.lnk
 |   _Read_keylog.txt.lnk
 |   
++---.github
+|   +---workflows
+|           ci.yml
+|           
 +---doc											# ** Текущая проектная документация
 |       !fs.bat									# [RO]
 |       analysis_1.md							# [RO]

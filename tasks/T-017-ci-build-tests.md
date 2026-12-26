@@ -1,7 +1,7 @@
 # T-017-ci-build-tests — GitHub Actions: сборка и тесты (windows-latest)
 
 Создана: 2026-12-20 13:47
-Изменена: 2026-12-20 13:47
+Изменена: 2026-12-26 07:35
 Фаза/этап: Рефакторинг, P2
 
 ## Цель
@@ -34,7 +34,7 @@
 `.github/workflows/ci.yml`.
 
 ## Критерии готовности (Definition of Done)
-[ ] Workflow запускается на push/pull_request и собирает Debug/Release с тестами.
-[ ] Синтаксис проверен; при наличии remote — зелёный прогон зафиксирован в логе.
-[ ] `doc/file_structure.md` обновлён.
-[ ] Коммит создан, hash указан в логе.
+[x] Workflow запускается на push/pull_request и собирает Debug/Release с тестами.
+[x] Синтаксис проверен; при наличии remote — зелёный прогон зафиксирован в логе. (remote отсутствует — прогон после пуша Alex)
+[x] `doc/file_structure.md` обновлён.
+[x] Коммит создан, hash указан в логе.

@@ -13,6 +13,10 @@ C:.
 |   _MyLogger_Release.exe.lnk
 |   _Read_keylog.txt.lnk
 |   
++---.github
+|   \---workflows
+|           ci.yml
+|           
 +---.vs
 |   |   CMake Overview
 |   |   ProjectSettings.json
