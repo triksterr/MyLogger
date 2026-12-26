@@ -50,31 +50,11 @@ file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-016-open-log-file.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-016-open-log-file.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-016-open-log-file-log.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-016-open-log-file-log.md
-[?] T-017-ci-build-tests | P2 | GitHub Actions: сборка и тесты (windows-latest) | зависит: T-014 | тест: +
-file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-017-ci-build-tests.md
-//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-017-ci-build-tests.md
-file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-017-ci-build-tests-log.md
-//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-017-ci-build-tests-log.md
-[?] T-018-readme | P2 | Переписать README (возможности, формат, сборка, ограничения) | зависит: T-015, T-016 | тест: +
-file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-018-readme.md
-//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-018-readme.md
-file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-018-readme-log.md
-//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-018-readme-log.md
-[?] T-019-release-workflow | P2 | GitHub Actions: автоматический релиз по тегам v* (как в BriefMaker) | зависит: T-017, T-018 | тест: +
-file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-019-release-workflow.md
-//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-019-release-workflow.md
-file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-019-release-workflow-log.md
-//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-019-release-workflow-log.md
 [ ] T-026-log-file-control | P3 | Контроль внешнего изменения/удаления файла лога (обнаружение и переоткрытие, best-effort) | зависит: T-014 | тест: -
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-026-log-file-control.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-026-log-file-control.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-026-log-file-control-log.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-026-log-file-control-log.md
-[?] T-027-github-hygiene | P1 | Гигиена репозитория для GitHub: .gitignore, LICENSE (MIT), tests/manual_tests.md | зависит: - | тест: +
-file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-027-github-hygiene.md
-//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-027-github-hygiene.md
-file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-027-github-hygiene-log.md
-//link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-027-github-hygiene-log.md
 
 ## Долгосрочные идеи (P3)
 [ ] T-020-win7-verify | P3 | Проверка работы и сборки на Windows 7 SP1 (ВМ) | зависит: T-019 | тест: - | создана: 2026-12-20
@@ -99,4 +79,8 @@ T-014-integrate-pipeline | P1 | Интеграция пайплайна: хук 
 T-024-caramba-switcher | P1 | Учёт Caramba Switcher: правки раскладки (Backspace/Delete и синтетический повторный ввод) в LL-хуке | выполнена: 2026-12-25
 T-025-manual-test-fixes | P1 | Исправления по ручным тестам: Shift+Enter, переводы строк, синхронизация Shift/CapsLock, служебные комбинации | выполнена: 2026-12-26
 T-023-pvs-fixes | P2 | Исправление замечаний PVS-Studio по собственному коду (V565, V809, V802, V1048) | выполнена: 2026-12-25
+T-017-ci-build-tests | P2 | GitHub Actions: сборка и тесты (windows-latest) | выполнена: 2026-12-26
+T-018-readme | P2 | Переписать README (возможности, формат, сборка, ограничения) | выполнена: 2026-12-26
+T-019-release-workflow | P2 | GitHub Actions: автоматический релиз по тегам v* (как в BriefMaker) | выполнена: 2026-12-26
+T-027-github-hygiene | P1 | Гигиена репозитория для GitHub: .gitignore, LICENSE (MIT), tests/manual_tests.md | выполнена: 2026-12-26
 

@@ -95,12 +95,6 @@ C:/Users/Alex/Documents/prog/mylogger
 |   |   T-015-password-protection.md
 |   |   T-016-open-log-file-log.md
 |   |   T-016-open-log-file.md
-|   |   T-017-ci-build-tests-log.md
-|   |   T-017-ci-build-tests.md
-|   |   T-018-readme-log.md
-|   |   T-018-readme.md
-|   |   T-019-release-workflow-log.md
-|   |   T-019-release-workflow.md
 |   |   T-020-win7-verify-log.md
 |   |   T-020-win7-verify.md
 |   |   T-021-installer-autostart-log.md
@@ -109,8 +103,6 @@ C:/Users/Alex/Documents/prog/mylogger
 |   |   T-022-log-backup-pair.md
 |   |   T-026-log-file-control-log.md
 |   |   T-026-log-file-control.md
-|   |   T-027-github-hygiene-log.md
-|   |   T-027-github-hygiene.md
 |   |   _log-template.md							# [RO]
 |   |   _task-template.md							# [RO]
 |   |   _todo-template.md							# [RO]
@@ -144,12 +136,20 @@ C:/Users/Alex/Documents/prog/mylogger
 |           T-013-tray-icon.md
 |           T-014-integrate-pipeline-log.md
 |           T-014-integrate-pipeline.md
+|           T-017-ci-build-tests-log.md
+|           T-017-ci-build-tests.md
+|           T-018-readme-log.md
+|           T-018-readme.md
+|           T-019-release-workflow-log.md
+|           T-019-release-workflow.md
 |           T-023-pvs-fixes-log.md
 |           T-023-pvs-fixes.md
 |           T-024-caramba-switcher-log.md
 |           T-024-caramba-switcher.md
 |           T-025-manual-test-fixes-log.md
 |           T-025-manual-test-fixes.md
+|           T-027-github-hygiene-log.md
+|           T-027-github-hygiene.md
 |           
 +---tests											# ** Тесты
 |       BlockBuffer_test.cpp
