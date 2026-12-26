@@ -1,7 +1,7 @@
 # T-015-password-protection — Best-effort защита паролей (ES_PASSWORD, форматы исключения буфера)
 
 Создана: 2026-12-20 13:47
-Изменена: 2026-12-20 13:47
+Изменена: 2026-12-26 09:22
 Фаза/этап: Рефакторинг, P2
 
 ## Цель
@@ -41,9 +41,9 @@
 `src/PasswordGuard.h/.cpp`, интеграция в `App` и `ClipboardMonitor`, тесты, подключение в `CMakeLists.txt`.
 
 ## Критерии готовности (Definition of Done)
-[ ] Фильтр `ES_PASSWORD` и фильтры буфера реализованы.
+[x] Фильтр `ES_PASSWORD` и фильтры буфера реализованы.
 [ ] Ручные сценарии проверены и описаны в логе.
-[ ] `scripts/build.bat Debug` → `EXIT=0`.
-[ ] `scripts/test.bat Debug` → `EXIT=0`.
-[ ] `doc/file_structure.md` обновлён.
-[ ] Коммит создан, hash указан в логе.
+[x] `scripts/build.bat Debug` → `EXIT=0`.
+[x] `scripts/test.bat Debug` → `EXIT=0`.
+[x] `doc/file_structure.md` обновлён.
+[x] Коммит создан, hash указан в логе.
