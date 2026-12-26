@@ -37,7 +37,7 @@
 
 ---
 
-Активная задача: T-019-release-workflow
+Активная задача: -
 
 ## Реестр
 [ ] T-015-password-protection | P2 | Best-effort защита паролей (ES_PASSWORD, форматы исключения буфера) | зависит: T-010, T-014 | тест: -
@@ -60,7 +60,7 @@ file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-018-readme.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-018-readme.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-018-readme-log.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-018-readme-log.md
-[>] T-019-release-workflow | P2 | GitHub Actions: автоматический релиз по тегам v* (как в BriefMaker) | зависит: T-017, T-018 | тест: -
+[?] T-019-release-workflow | P2 | GitHub Actions: автоматический релиз по тегам v* (как в BriefMaker) | зависит: T-017, T-018 | тест: +
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-019-release-workflow.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-019-release-workflow.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-019-release-workflow-log.md
