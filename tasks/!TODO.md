@@ -40,7 +40,7 @@
 Активная задача: T-015-password-protection
 
 ## Реестр
-[>] T-015-password-protection | P2 | Best-effort защита паролей (ES_PASSWORD, форматы исключения буфера) | зависит: T-010, T-014 | тест: -
+[?] T-015-password-protection | P2 | Best-effort защита паролей (ES_PASSWORD, форматы исключения буфера) | зависит: T-010, T-014 | тест: +
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-015-password-protection.md
 //link:C:\Users\Alex\Documents\prog\mylogger\tasks\T-015-password-protection.md
 file://C:\Users\Alex\Documents\prog\mylogger\tasks\T-015-password-protection-log.md
