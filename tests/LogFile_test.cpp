@@ -113,6 +113,23 @@ TEST(LogFileTests, Should_WriteBomAndHeader_When_ExistingFileEmpty)
     EXPECT_EQ(readAllBytes(file.path()), expected);
 }
 
+// Файл, содержащий только UTF-8 BOM, считается пустым: шапка дописывается после BOM без дублирования BOM.
+TEST(LogFileTests, Should_WriteHeaderAfterBom_When_ExistingFileContainsOnlyBom)
+{
+    TempFile file("bom_only");
+    writeRawBytes(file.path(), kUtf8Bom);
+    LogFile log;
+
+    ASSERT_EQ(log.open(file.path(), "1.0.0", kCreatedAt), LogFileStatus::Success);
+    ASSERT_EQ(log.writeBlock(kFirstBlockAt, u8"Текст"), LogFileStatus::Success);
+    log.close();
+
+    const std::string expected = std::string(kUtf8Bom)
+        + "MyLogger 1.0.0\r\nFile created: 20.12.2026 10:00:00\r\n\r\n"
+        + "20.12.2026 10:00:05\r\n" + u8"Текст" + "\r\n\r\n";
+    EXPECT_EQ(readAllBytes(file.path()), expected);
+}
+
 // Несколько блоков разделяются ровно одной пустой строкой, переводы строк — CRLF.
 TEST(LogFileTests, Should_SeparateMultipleBlocksByEmptyLine_When_Written)
 {

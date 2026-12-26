@@ -8,7 +8,7 @@
 Исправить замечания ручного прогона: считать `Shift+Enter` как `Enter`; не писать блоки только из переводов строк и схлопывать/обрезать переводы строк; устранить «залипание» Shift/CapsLock за счёт синхронизации состояния с ОС; проверить и покрыть тестами игнорирование всех служебных комбинаций.
 
 ## Область (scope)
-Создавать/изменять: `src/KeyConverter.h`, `src/KeyConverter.cpp`, `src/WriterCore.h`, `src/WriterCore.cpp`, `src/KeyboardHook.h`, `src/KeyboardHook.cpp`, `src/MouseHook.h`, `src/MouseHook.cpp`, `src/App.cpp` (при необходимости), `tests/KeyConverter_test.cpp`, `tests/WriterCore_test.cpp`, `tests/KeyboardHook_test.cpp`, `tests/MouseHook_test.cpp`, `tests/WriterCore_test.cpp`, `doc/Requirements.md`, при необходимости вспомогательные файлы `src/*.h/.cpp`, `CMakeLists.txt`.
+Создавать/изменять: `src/KeyConverter.h`, `src/KeyConverter.cpp`, `src/WriterCore.h`, `src/WriterCore.cpp`, `src/KeyboardHook.h`, `src/KeyboardHook.cpp`, `src/MouseHook.h`, `src/MouseHook.cpp`, `src/LogFile.h`, `src/LogFile.cpp`, `src/App.cpp` (при необходимости), `tests/KeyConverter_test.cpp`, `tests/WriterCore_test.cpp`, `tests/KeyboardHook_test.cpp`, `tests/MouseHook_test.cpp`, `tests/LogFile_test.cpp`, `doc/Requirements.md`, при необходимости вспомогательные файлы `src/*.h/.cpp`, `CMakeLists.txt`.
 **Не трогать!**: файлы с текстом `READONLY!`/«ТОЛЬКО ДЛЯ ЧТЕНИЯ!» в заголовке или с пометкой `[RO]` в файле `doc/file_structure.md`, а также `scripts/`, `tasks/!TODO.md`, шаблоны `tasks/_*-template.md`, файлы других задач.
 
 ## Контекст и ссылки

@@ -66,6 +66,27 @@ std::string determineLeadingSeparator(const std::filesystem::path& filePath)
 
     return std::string(kCrlf) + std::string(kCrlf);
 }
+
+/// @brief Проверяет, что файл содержит только UTF-8 BOM (3 байта).
+/// @param filePath Путь к файлу (проверяется при размере 3 байта).
+/// @return true, если содержимое файла — ровно BOM.
+bool fileContainsOnlyBom(const std::filesystem::path& filePath)
+{
+    std::ifstream input(filePath, std::ios::binary);
+    if (!input.is_open())
+    {
+        return false;
+    }
+
+    char bytes[3] = {};
+    input.read(bytes, 3);
+    if (input.gcount() != 3)
+    {
+        return false;
+    }
+
+    return std::string_view(bytes, 3) == kUtf8Bom;
+}
 }
 
 LogFile::~LogFile()
@@ -103,7 +124,10 @@ LogFileStatus LogFile::open(const std::wstring& filePath, std::string_view versi
         }
     }
 
-    const bool needsHeader = !exists || fileSize == 0;
+    const bool existsAndHasOnlyBom = exists && fileSize == static_cast<uintmax_t>(kUtf8Bom.size())
+        && fileContainsOnlyBom(path);
+    const bool needsBom = !exists || fileSize == 0;
+    const bool needsHeader = needsBom || existsAndHasOnlyBom;
     std::string leadingSeparator;
     if (!needsHeader)
     {
@@ -118,9 +142,12 @@ LogFileStatus LogFile::open(const std::wstring& filePath, std::string_view versi
 
     if (needsHeader)
     {
-        const std::string bom(kUtf8Bom);
         const std::string header = formatHeader(version, createdAt);
-        m_stream.write(bom.data(), static_cast<std::streamsize>(bom.size()));
+        if (needsBom)
+        {
+            const std::string bom(kUtf8Bom);
+            m_stream.write(bom.data(), static_cast<std::streamsize>(bom.size()));
+        }
         m_stream.write(header.data(), static_cast<std::streamsize>(header.size()));
         if (!m_stream.good())
         {
